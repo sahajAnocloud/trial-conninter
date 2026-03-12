@@ -1,0 +1,95 @@
+{
+  "query": "*[_type==\"post\"]{title,slug,mainImage}",
+  "result": [
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "revolutionizing-diagnostics-the-rise-of-ai-in-healthcare"
+      },
+      "title": "Revolutionizing Diagnostics: The Rise of AI in Healthcare"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "telemedicine-101-a-patient-s-guide-to-virtual-healthcare"
+      },
+      "title": "Telemedicine 101: A Patient's Guide to Virtual Healthcare"
+    },
+    {
+      "mainImage": {
+        "_type": "image",
+        "asset": {
+          "_ref": "image-70eaefc4d521ca4f5fdd5ba939d22956a3953a1a-2816x1536-png",
+          "_type": "reference"
+        }
+      },
+      "slug": {
+        "_type": "slug",
+        "current": "how-digital-scheduling-is-transforming-patient-doctor-meetings"
+      },
+      "title": "How Digital Scheduling is Transforming Patient-Doctor Meetings"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "your-path-to-wellness-a-preventive-care-checklist-for-every-age"
+      },
+      "title": "Your Path to Wellness: A Preventive Care Checklist for Every Age"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "protecting-patient-privacy-in-the-cloud-a-comprehensive-guide-to-healthcare-data-security"
+      },
+      "title": "Protecting Patient Privacy in the Cloud: A Comprehensive Guide to Healthcare Data Security"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "telemedicine-101-a-beginner-s-guide-to-virtual-healthcare"
+      },
+      "title": "Telemedicine 101: A Beginner's Guide to Virtual Healthcare"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "revolutionizing-healthcare-the-future-of-ai"
+      },
+      "title": "Revolutionizing Healthcare: The Future of AI"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "revolutionizing-diagnostics-how-ai-is-transforming-early-disease-detection"
+      },
+      "title": "Revolutionizing Diagnostics: How AI is Transforming Early Disease Detection"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "revitalizing-healthcare-smart-automation-to-combat-clinician-burnout"
+      },
+      "title": "Revitalizing Healthcare: Smart Automation to Combat Clinician Burnout"
+    },
+    {
+      "mainImage": null,
+      "slug": {
+        "_type": "slug",
+        "current": "revolutionizing-healthcare-5-reasons-hospitals-are-switching-to-smart-appointment-systems"
+      },
+      "title": "Revolutionizing Healthcare: 5 Reasons Hospitals Are Switching to Smart Appointment Systems"
+    }
+  ],
+  "syncTags": [
+    "s1:Olc4RQ"
+  ],
+  "ms": 5
+}

@@ -11,6 +11,16 @@ export default defineType({
             type: 'string',
         }),
         defineField({
+            name: 'seoTitle',
+            title: 'SEO Title (Meta Title)',
+            type: 'string',
+        }),
+        defineField({
+            name: 'seoDescription',
+            title: 'SEO Description (Meta Description)',
+            type: 'text',
+        }),
+        defineField({
             name: 'slug',
             title: 'Slug',
             type: 'slug',
@@ -55,6 +65,17 @@ export default defineType({
             name: 'excerpt',
             title: 'Excerpt',
             type: 'text',
+        }),
+        defineField({
+            name: 'readTime',
+            title: 'Read Time (e.g. 5 min)',
+            type: 'string',
+        }),
+        defineField({
+            name: 'tags',
+            title: 'Tags',
+            type: 'array',
+            of: [{ type: 'string' }],
         }),
         defineField({
             name: 'body',

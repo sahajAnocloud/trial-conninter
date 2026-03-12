@@ -10,23 +10,30 @@
     },
     "dependencies": {
         "@portabletext/react": "^3.0.11",
+        "@sanity/client": "^7.16.0",
+        "@sanity/icons": "^3.7.4",
         "@sanity/image-url": "^1.0.2",
         "axios": "^1.7.2",
         "firebase": "^10.12.2",
         "framer-motion": "^12.34.3",
         "gray-matter": "^4.0.3",
+        "groq-sdk": "^0.37.0",
         "lucide-react": "^0.395.0",
         "marked": "^17.0.3",
         "next": "^14.2.35",
+        "next-auth": "^4.24.13",
         "next-sanity": "^8.2.0",
         "react": "^18.3.0",
         "react-dom": "^18.3.0",
-        "sanity": "^3.36.0"
+        "sanity": "^3.36.0",
+        "styled-components": "^6.3.11",
+        "window-size": "^1.1.1"
     },
     "devDependencies": {
         "@types/node": "^20",
         "@types/react": "^18",
         "@types/react-dom": "^18",
+        "@types/styled-components": "^5.1.36",
         "eslint": "^8",
         "eslint-config-next": "^14.2.35",
         "typescript": "^5"

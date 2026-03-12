@@ -107,7 +107,14 @@ body {
   overflow-x: hidden;
 }
 
-h1, h2, h3, h4, h5, h6, .headline, .heading {
+h1,
+h2,
+h3,
+h4,
+h5,
+h6,
+.headline,
+.heading {
   font-family: var(--font-primary);
   font-weight: 700;
 }
@@ -510,6 +517,7 @@ select {
 
 .card-hover-effect:hover {
   border-color: transparent;
-  box-shadow: 0 0 0 2px #006677; /* Deep green + deep blue mixture */
+  box-shadow: 0 0 0 2px #006677;
+  /* Deep green + deep blue mixture */
   transform: translateY(-4px);
 }

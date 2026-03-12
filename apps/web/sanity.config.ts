@@ -1,6 +1,8 @@
 import { defineConfig } from 'sanity'
 import { structureTool } from 'sanity/structure'
 import { schema } from './sanity/schema'
+import { aiAgentPlugin } from './sanity/plugins/AIAgentTool'
+import { StudioNavbar } from './sanity/components/StudioNavbar'
 
 export default defineConfig({
   basePath: '/admin',
@@ -10,4 +12,12 @@ export default defineConfig({
   plugins: [
     structureTool(),
   ],
+  tools: [
+    aiAgentPlugin,
+  ],
+  studio: {
+    components: {
+      navbar: StudioNavbar,
+    },
+  },
 })
