@@ -8,17 +8,18 @@
 }
 
 .nav {
-    padding: 8px 0;
+    padding: 0;
     transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .inner {
-    padding: 0 32px 0 0;
+    padding: 0 24px;
     /* leftest */
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 16px;
     width: 100%;
+    min-height: 34px; /* Absolute minimum height */
 }
 
 /* Scrolled State */
@@ -44,7 +45,8 @@
     text-decoration: none;
     flex-shrink: 0;
     margin-right: auto;
-    margin-left: -40px; /* Reduced negative margin to give more space */
+    margin-left: 60px; /* Precise shift */
+    /* Reduced negative margin further to avoid dipping */
     transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
     position: relative;
     overflow: visible;
@@ -59,12 +61,12 @@
 /* Heartbeat Waveform SVG */
 .heartbeatWave {
     position: absolute;
-    bottom: 18px;
+    bottom: 2px;
     left: 0;
     right: 0;
     margin: 0 auto;
-    width: 250px;
-    height: 35px;
+    width: 180px;
+    height: 25px;
     opacity: 0;
     transition: opacity 0.4s ease;
     pointer-events: none;
@@ -78,14 +80,15 @@
 
 .logoInverted,
 .logoScrolled {
-    filter: brightness(0) invert(1) drop-shadow(0 0 8px rgba(255, 255, 255, 0.2));
+    filter: brightness(0) invert(1);
     transition: all 0.4s ease;
-    transform: scale(1.15); /* Make logo 15% larger */
+    transform: scale(1.0);
+    /* Remove the large scale */
 }
 
 .header.scrolled .logoInverted,
 .header.scrolled .logoScrolled {
-    transform: scale(1); /* Shrink back slightly on scroll */
+    transform: scale(1);
 }
 
 @keyframes waveFlow {
@@ -116,20 +119,21 @@
 .links {
     display: flex;
     align-items: center;
-    gap: 32px;
+    gap: 20px;
     list-style: none;
+    margin-right: 40px; /* Slight shift away from actions */
 }
 
 .links a {
-    font-size: 13px;
-    font-weight: 600;
-    color: rgba(255, 255, 255, 0.85);
+    font-size: 11px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.9);
     text-decoration: none;
     text-transform: uppercase;
-    letter-spacing: 0.8px;
+    letter-spacing: 0.5px;
     transition: all 0.3s ease;
     display: block;
-    padding: 4px 0;
+    padding: 0;
 }
 
 .header.scrolled .links a {
@@ -178,7 +182,7 @@
 }
 
 .signInBtn {
-    font-size: 13px;
+    font-size: 11px;
     font-weight: 700;
     color: white;
     text-decoration: none;
@@ -257,6 +261,7 @@
         opacity: 0;
         backdrop-filter: blur(0);
     }
+
     to {
         opacity: 1;
         backdrop-filter: blur(15px);
@@ -314,6 +319,7 @@
     }
 
     .hamburger span {
-        background: white !important; /* Force white on mobile for contrast */
+        background: white !important;
+        /* Force white on mobile for contrast */
     }
 }

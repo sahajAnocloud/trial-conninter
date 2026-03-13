@@ -5,6 +5,7 @@ import { useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
+import BookingForm from '@/components/BookingForm/BookingForm';
 import styles from './page.module.css';
 
 const HOSPITAL = {
@@ -140,19 +141,12 @@ export default function HospitalDetailPage() {
                         </div>
                     </div>
 
-                    {/* Confirmation modal */}
+                    {/* Detailed Booking Form */}
                     {confirmSlot && (
-                        <div className={styles.overlay} onClick={() => setConfirmSlot(null)}>
-                            <div className={styles.confirmModal} onClick={e => e.stopPropagation()}>
-                                <h3>Confirm Booking</h3>
-                                <p>You are booking a slot at <strong>{HOSPITAL.name}</strong></p>
-                                <p className={styles.slotBig}>🕐 {confirmSlot} – {day}</p>
-                                <div className={styles.confirmActions}>
-                                    <button className="btn-secondary" onClick={() => setConfirmSlot(null)}>Cancel</button>
-                                    <button className="btn-primary" onClick={() => { alert('Slot booked! Check My Visits.'); setConfirmSlot(null); }}>Confirm Booking</button>
-                                </div>
-                            </div>
-                        </div>
+                        <BookingForm 
+                            hospitalName={HOSPITAL.name} 
+                            onClose={() => setConfirmSlot(null)} 
+                        />
                     )}
                 </div>
             </main>

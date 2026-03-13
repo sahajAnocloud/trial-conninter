@@ -2,6 +2,7 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
+import BookingForm from '@/components/BookingForm/BookingForm';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import styles from './page.module.css';
@@ -20,6 +21,7 @@ const hospitals = [
 export default function HospitalsPage() {
     const [city, setCity] = useState('All');
     const [query, setQuery] = useState('');
+    const [bookingHospital, setBookingHospital] = useState<string | null>(null);
 
     const filtered = hospitals.filter(
         (h) =>
@@ -82,11 +84,27 @@ export default function HospitalsPage() {
                                     <span className={styles.slotDot} />
                                     Next slot: {h.nextSlot}
                                 </div>
+                                <button 
+                                    className="btn-primary" 
+                                    style={{ width: '100%', marginTop: '12px', fontSize: '13px', padding: '10px' }}
+                                    onClick={(e) => {
+                                        e.preventDefault();
+                                        setBookingHospital(h.name);
+                                    }}
+                                >
+                                    Book Now
+                                </button>
                             </Link>
                         ))}
                     </div>
                 </div>
             </main>
+            {bookingHospital && (
+                <BookingForm 
+                    hospitalName={bookingHospital} 
+                    onClose={() => setBookingHospital(null)} 
+                />
+            )}
             <Footer />
         </>
     );

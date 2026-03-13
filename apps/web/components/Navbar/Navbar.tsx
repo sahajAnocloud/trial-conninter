@@ -30,8 +30,8 @@ export default function Navbar() {
                         <Image
                             src="/LOGO CON.png"
                             alt="Conninter Logo"
-                            width={240}
-                            height={64}
+                            width={110}
+                            height={26}
                             style={{ objectFit: 'contain', maxWidth: '100%', height: 'auto' }}
                             className={scrolled ? styles.logoScrolled : styles.logoInverted}
                             priority
@@ -72,7 +72,7 @@ export default function Navbar() {
                         <li><Link href="/hospitals">Hospitals</Link></li>
                         <li><Link href="/#how-it-works">How It Works</Link></li>
                         <li><Link href="/blog">Blog</Link></li>
-                        <li><Link href="/#partners">Partners</Link></li>
+                        <li><Link href="/partners">Partners</Link></li>
                     </ul>
 
                     {/* CTA */}
@@ -80,7 +80,7 @@ export default function Navbar() {
                         <Link href="/auth" className={styles.signInBtn}>
                             Sign In
                         </Link>
-                        <Link href="/auth" className="btn-primary" style={{ fontSize: 13, padding: '8px 18px', fontWeight: 600 }}>
+                        <Link href="/auth" className="btn-primary" style={{ fontSize: 11, padding: '4px 12px', fontWeight: 700 }}>
                             Get Started
                         </Link>
                     </div>

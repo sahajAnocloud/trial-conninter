@@ -125,6 +125,7 @@
     margin-bottom: var(--space-6);
     color: #ffffff;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+    min-height: calc(3.15 * clamp(42px, 5.5vw, 68px)); /* Space for 3 lines to prevent shifts */
 }
 
 .sub {
@@ -133,6 +134,7 @@
     margin-bottom: var(--space-8);
     max-width: 480px;
     line-height: 1.7;
+    min-height: calc(2 * 1.7 * 18px); /* Space for 2 lines */
 }
 
 .ctas {
