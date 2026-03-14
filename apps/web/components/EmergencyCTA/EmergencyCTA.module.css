@@ -1,7 +1,7 @@
 .cta {
     position: relative;
     padding: 100px 0;
-    background: var(--brand-primary);
+    background: linear-gradient(135deg, #001a66 0%, #003399 45%, #0a4aaa 100%);
     overflow: hidden;
 }
 
@@ -44,8 +44,8 @@
     width: 7px;
     height: 7px;
     border-radius: 50%;
-    background: #00c896;
-    box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.4);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
     animation: pulse 2s ease-in-out infinite;
 }
 
@@ -53,11 +53,11 @@
 
     0%,
     100% {
-        box-shadow: 0 0 0 3px rgba(0, 200, 150, 0.4);
+        box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.2);
     }
 
     50% {
-        box-shadow: 0 0 0 6px rgba(0, 200, 150, 0.15);
+        box-shadow: 0 0 0 8px rgba(255, 255, 255, 0);
     }
 }
 
@@ -84,30 +84,31 @@
     flex-wrap: wrap;
 }
 
-.callBtn {
+.whatsappBtn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
-    background: white;
-    color: var(--brand-primary);
+    gap: 12px;
+    background: #25D366;
+    color: white;
     font-size: 15px;
     font-weight: 700;
     padding: 14px 28px;
     border-radius: var(--radius-full);
     text-decoration: none;
     transition: all var(--transition-base);
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 8px 24px rgba(37, 211, 102, 0.25);
 }
 
-.callBtn:hover {
+.whatsappBtn:hover {
+    background: #128C7E;
     transform: translateY(-2px);
-    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.25);
+    box-shadow: 0 12px 32px rgba(37, 211, 102, 0.4);
 }
 
-.findBtn {
+.meetingBtn {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 12px;
     background: rgba(255, 255, 255, 0.12);
     color: white;
     font-size: 15px;
@@ -117,10 +118,13 @@
     text-decoration: none;
     border: 2px solid rgba(255, 255, 255, 0.4);
     transition: all var(--transition-base);
+    backdrop-filter: blur(5px);
 }
 
-.findBtn:hover {
-    background: rgba(255, 255, 255, 0.22);
+.meetingBtn:hover {
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-color: white;
     transform: translateY(-2px);
 }
 
@@ -196,7 +200,7 @@
     width: 8px;
     height: 8px;
     border-radius: 50%;
-    background: #00c896;
+    background: var(--brand-accent);
     animation: pulse 2s ease-in-out infinite;
 }
 

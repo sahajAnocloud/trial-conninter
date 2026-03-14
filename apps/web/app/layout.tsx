@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import './globals.css';
 import { AuthProvider } from '@/context/AuthContext';
 import NextAuthSessionProvider from '@/context/SessionProvider';
+import { LeadModalProvider } from '@/context/LeadModalContext';
+import { VideoModalProvider } from '@/context/VideoModalContext';
 
 export const metadata: Metadata = {
     title: {
@@ -41,7 +43,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
             </head>
             <body>
                 <NextAuthSessionProvider>
-                    <AuthProvider>{children}</AuthProvider>
+                    <AuthProvider>
+                        <VideoModalProvider>
+                            <LeadModalProvider>{children}</LeadModalProvider>
+                        </VideoModalProvider>
+                    </AuthProvider>
                 </NextAuthSessionProvider>
             </body>
         </html>
