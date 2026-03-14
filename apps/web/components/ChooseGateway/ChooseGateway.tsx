@@ -1,7 +1,6 @@
 'use client';
 
 import { useState } from 'react';
-import Link from 'next/link';
 import BenefitsModal from '@/components/BenefitsModal/BenefitsModal';
 import styles from './ChooseGateway.module.css';
 import { useScrollAnimation } from '@/hooks/useScrollAnimation';
