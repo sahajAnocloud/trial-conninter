@@ -28,7 +28,6 @@
     background: white;
     box-shadow: 0 15px 40px rgba(0, 51, 153, 0.1);
     z-index: 10;
-    transform: translateY(-4px);
 }
 
 .iconWrap {
@@ -69,11 +68,8 @@
 }
 
 .divider {
-    position: absolute;
-    right: 0;
-    top: 20%;
-    height: 60%;
     width: 1px;
+    margin: 32px 0;
     background: var(--neutral-200);
 }
 

@@ -62,7 +62,7 @@
 /* Heartbeat Waveform SVG */
 .heartbeatWave {
     position: absolute;
-    bottom: 0;
+    bottom: -12px;
     left: 50%;
     transform: translateX(-50%);
     width: 160px;
