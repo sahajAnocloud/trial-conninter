@@ -228,6 +228,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .about {
+        padding: 60px 0;
+    }
+}
+
 @media (max-width: 640px) {
     .featuresStrip {
         grid-template-columns: 1fr;

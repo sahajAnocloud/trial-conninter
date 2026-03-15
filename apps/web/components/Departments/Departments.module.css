@@ -219,6 +219,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .depts {
+        padding: 60px 0;
+    }
+}
+
 @media (max-width: 640px) {
     .mainGrid {
         gap: 16px;

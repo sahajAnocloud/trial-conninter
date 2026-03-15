@@ -187,3 +187,9 @@
         transform: scale(0.95);
     }
 }
+
+@media (max-width: 768px) {
+    .section {
+        padding: 60px var(--space-4);
+    }
+}

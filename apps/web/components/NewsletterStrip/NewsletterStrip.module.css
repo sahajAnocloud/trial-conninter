@@ -148,6 +148,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .strip {
+        padding: 60px 0;
+    }
+}
+
 @media (max-width: 640px) {
     .formCol {
         flex-direction: column;

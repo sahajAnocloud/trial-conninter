@@ -132,6 +132,7 @@ img,
 svg {
   display: block;
   max-width: 100%;
+  height: auto;
 }
 
 button {
@@ -337,18 +338,20 @@ select {
 .btn-primary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: 14px 28px;
   background: var(--brand-primary);
   color: white;
   border-radius: var(--radius-full);
   font-weight: 700;
-  font-size: 15px;
+  font-size: clamp(14px, 1.2vw, 15px);
   letter-spacing: 0.3px;
   transition: all var(--transition-base);
   cursor: pointer;
   border: 1.5px solid transparent;
   font-family: var(--font-primary);
+  min-height: 44px;
 }
 
 .btn-primary:hover {
@@ -365,6 +368,7 @@ select {
 .btn-secondary {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: 13px 28px;
   background: white;
@@ -372,10 +376,11 @@ select {
   border: 1.5px solid var(--brand-primary);
   border-radius: var(--radius-full);
   font-weight: 700;
-  font-size: 15px;
+  font-size: clamp(14px, 1.2vw, 15px);
   transition: all var(--transition-base);
   cursor: pointer;
   font-family: var(--font-primary);
+  min-height: 44px;
 }
 
 .btn-secondary:hover {
@@ -389,15 +394,17 @@ select {
 .btn-ghost {
   display: inline-flex;
   align-items: center;
+  justify-content: center;
   gap: var(--space-2);
   padding: 10px 20px;
   background: transparent;
   color: var(--neutral-900);
   border-radius: var(--radius-md);
   font-weight: 600;
-  font-size: 14px;
+  font-size: clamp(13px, 1vw, 14px);
   transition: all var(--transition-fast);
   cursor: pointer;
+  min-height: 44px;
 }
 
 .btn-ghost:hover {
@@ -416,6 +423,12 @@ select {
 @media (max-width: 768px) {
   .container {
     padding: 0 var(--space-4);
+  }
+}
+
+@media (max-width: 480px) {
+  .container {
+    padding: 0 var(--space-3);
   }
 }
 

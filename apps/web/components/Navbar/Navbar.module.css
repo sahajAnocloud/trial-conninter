@@ -326,3 +326,17 @@
         /* Force white on mobile for contrast */
     }
 }
+
+@media (max-width: 480px) {
+    .inner {
+        padding: 0 16px;
+    }
+
+    .mobileMenu {
+        padding: 80px 20px 30px;
+    }
+    
+    .logo {
+        max-width: 150px;
+    }
+}

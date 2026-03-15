@@ -278,6 +278,10 @@
 }
 
 @media (max-width: 768px) {
+    .section {
+        padding: 60px 0;
+    }
+
     .header {
         flex-direction: column;
         align-items: flex-start;

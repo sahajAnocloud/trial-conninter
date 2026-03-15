@@ -52,8 +52,8 @@
     color: white;
     font-size: 1.5rem;
     cursor: pointer;
-    width: 40px;
-    height: 40px;
+    width: 44px;
+    height: 44px;
     border-radius: 50%;
     display: flex;
     align-items: center;
@@ -92,8 +92,8 @@
     .closeBtn {
         top: 8px;
         right: 8px;
-        width: 36px;
-        height: 36px;
+        width: 44px;
+        height: 44px;
         font-size: 1.25rem;
     }
 }

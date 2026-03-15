@@ -409,4 +409,8 @@
         border-radius: var(--radius-lg);
         margin-bottom: var(--space-8);
     }
+    
+    .main {
+        padding-top: 60px;
+    }
 }

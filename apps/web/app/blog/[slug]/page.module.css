@@ -135,6 +135,9 @@
     .coverImage {
         height: 220px;
     }
+    .main {
+        padding-top: 60px;
+    }
 }
 
 /* ---- Content Body ---- */

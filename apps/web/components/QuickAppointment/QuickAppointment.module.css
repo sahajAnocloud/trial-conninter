@@ -40,6 +40,7 @@
     transition: all 0.2s ease;
     width: 100%;
     font-family: var(--font-primary);
+    min-height: 44px;
 }
 
 .item input:focus, .item select:focus {

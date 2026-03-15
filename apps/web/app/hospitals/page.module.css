@@ -203,6 +203,12 @@
     }
 }
 
+@media (max-width: 768px) {
+    .main {
+        padding-top: 60px;
+    }
+}
+
 @media (max-width: 640px) {
     .grid {
         grid-template-columns: 1fr;
