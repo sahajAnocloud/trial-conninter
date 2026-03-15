@@ -21,6 +21,17 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
         return () => window.removeEventListener('scroll', onScroll);
     }, []);
 
+    useEffect(() => {
+        if (menuOpen) {
+            document.body.style.overflow = 'hidden';
+        } else {
+            document.body.style.overflow = '';
+        }
+        return () => {
+            document.body.style.overflow = '';
+        };
+    }, [menuOpen]);
+
     return (
         <header className={`${styles.header} ${scrolled || alwaysSolid ? styles.scrolled : ''}`}>
             <nav className={styles.nav}>
@@ -28,11 +39,11 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                     {/* Logo */}
                     <Link href="/" className={styles.logo}>
                         <Image
-                            src="/LOGO CON.png"
+                            src="/LOGO (2).svg"
                             alt="Conninter Logo"
-                            width={110}
-                            height={26}
-                            style={{ objectFit: 'contain', maxWidth: '100%', height: 'auto' }}
+                            width={1465}
+                            height={600}
+                            style={{ objectFit: 'contain', height: '56px', width: 'auto', display: 'block' }}
                             className={scrolled || alwaysSolid ? styles.logoScrolled : styles.logoInverted}
                             priority
                         />
@@ -90,7 +101,6 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                         className={styles.hamburger}
                         onClick={() => setMenuOpen(!menuOpen)}
                         aria-label="Toggle menu"
-                        style={{ zIndex: 1001 }}
                     >
                         <span className={menuOpen ? styles.barOpen : ''} />
                         <span className={menuOpen ? styles.barOpen : ''} />
@@ -98,18 +108,43 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                     </button>
                 </div>
 
+                {/* Mobile Menu Overlay */}
+                <div 
+                    className={`${styles.menuOverlay} ${menuOpen ? styles.menuOverlayOpen : ''}`} 
+                    onClick={() => setMenuOpen(false)}
+                />
+
                 {/* Mobile Menu */}
-                {menuOpen && (
-                    <div className={styles.mobileMenu}>
-                        <Link href="/" onClick={() => setMenuOpen(false)}>Home</Link>
-                        <Link href="/hospitals" onClick={() => setMenuOpen(false)}>Hospitals</Link>
-                        <Link href="/#how-it-works" onClick={() => setMenuOpen(false)}>How It Works</Link>
-                        <Link href="/blog" onClick={() => setMenuOpen(false)}>Blog</Link>
-                        <Link href="/auth" className="btn-primary" onClick={() => setMenuOpen(false)} style={{ color: 'white' }}>
-                            Get Started
-                        </Link>
+                <div className={`${styles.mobileMenu} ${menuOpen ? styles.mobileMenuOpen : ''}`}>
+                    <div className={styles.mobileMenuHeader}>
+                        <span style={{ fontSize: '18px', fontWeight: 700, color: 'var(--brand-primary)', textTransform: 'uppercase', letterSpacing: '1px' }}>Menu</span>
+                        <button className={styles.closeButton} onClick={() => setMenuOpen(false)} aria-label="Close menu">
+                            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <line x1="18" y1="6" x2="6" y2="18"></line>
+                                <line x1="6" y1="6" x2="18" y2="18"></line>
+                            </svg>
+                        </button>
                     </div>
-                )}
+                    <div className={styles.mobileMenuContent}>
+                        <Link href="/hospitals" onClick={() => setMenuOpen(false)}>
+                            <span>Hospitals</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </Link>
+                        <Link href="/#how-it-works" onClick={() => setMenuOpen(false)}>
+                            <span>How It Works</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </Link>
+                        <Link href="/blog" onClick={() => setMenuOpen(false)}>
+                            <span>Blog</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </Link>
+                        
+                        <div className={styles.mobileMenuFooter}>
+                            <Link href="/auth" className={styles.mobileSignIn} onClick={() => setMenuOpen(false)}>Sign In</Link>
+                            <Link href="/auth" className="btn-primary" onClick={() => setMenuOpen(false)}>Get Started</Link>
+                        </div>
+                    </div>
+                </div>
             </nav>
         </header>
     );
