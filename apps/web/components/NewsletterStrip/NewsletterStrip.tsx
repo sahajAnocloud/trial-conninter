@@ -6,12 +6,35 @@ import styles from './NewsletterStrip.module.css';
 export default function NewsletterStrip() {
     const [email, setEmail] = useState('');
     const [submitted, setSubmitted] = useState(false);
+    const [loading, setLoading] = useState(false);
+    const [error, setError] = useState('');
 
-    const handleSubmit = (e: React.FormEvent) => {
+    const handleSubmit = async (e: React.FormEvent) => {
         e.preventDefault();
-        if (email) {
-            setSubmitted(true);
-            setEmail('');
+        if (!email || loading) return;
+
+        setLoading(true);
+        setError('');
+
+        try {
+            const res = await fetch('/api/newsletter', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email }),
+            });
+
+            const data = await res.json();
+
+            if (!res.ok) {
+                setError(data.error || 'Something went wrong. Please try again.');
+            } else {
+                setSubmitted(true);
+                setEmail('');
+            }
+        } catch {
+            setError('Network error. Please try again.');
+        } finally {
+            setLoading(false);
         }
     };
 
@@ -39,12 +62,18 @@ export default function NewsletterStrip() {
                             value={email}
                             onChange={(e) => setEmail(e.target.value)}
                             required
+                            disabled={loading}
                         />
-                        <button type="submit" className={styles.submitBtn}>
-                            Subscribe
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
-                                <path d="M5 12h14M12 5l7 7-7 7" />
-                            </svg>
+                        {error && (
+                            <p style={{ color: '#ef4444', fontSize: '0.8rem', marginTop: '4px' }}>{error}</p>
+                        )}
+                        <button type="submit" className={styles.submitBtn} disabled={loading}>
+                            {loading ? 'Subscribing…' : 'Subscribe'}
+                            {!loading && (
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M5 12h14M12 5l7 7-7 7" />
+                                </svg>
+                            )}
                         </button>
                     </form>
                 ) : (

@@ -82,6 +82,20 @@ export default defineType({
             title: 'Body',
             type: 'blockContent',
         }),
+        defineField({
+            name: 'views',
+            title: 'Views',
+            type: 'number',
+            initialValue: 0,
+            readOnly: true,
+        }),
+        defineField({
+            name: 'likes',
+            title: 'Likes',
+            type: 'number',
+            initialValue: 0,
+            readOnly: true,
+        }),
     ],
 
     preview: {

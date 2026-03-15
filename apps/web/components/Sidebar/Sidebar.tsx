@@ -2,10 +2,8 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { useAuth } from '@/context/AuthContext';
-import { signOut } from 'firebase/auth';
-import { auth } from '@/lib/firebase';
 import api from '@/lib/api';
 import styles from './Sidebar.module.css';
 
@@ -19,6 +17,7 @@ const nav = [
 
 export default function Sidebar() {
     const pathname = usePathname();
+    const router = useRouter();
     const { user, token } = useAuth();
     const [isAdmin, setIsAdmin] = useState(false);
 
@@ -36,6 +35,13 @@ export default function Sidebar() {
                 .catch(() => setIsAdmin(false));
         }
     }, [token]);
+
+    const handleSignOut = () => {
+        localStorage.removeItem('conninter_token');
+        router.push('/');
+        // In a real app with state management, you'd clear the user state here via context/redux
+        window.location.reload(); 
+    };
 
     const isActive = (href: string, exact?: boolean) =>
         exact ? pathname === href : pathname.startsWith(href);
@@ -102,9 +108,10 @@ export default function Sidebar() {
             </div>
 
             {/* Sign out */}
-            <button className={styles.signout} onClick={() => signOut(auth)}>
+            <button className={styles.signout} onClick={handleSignOut}>
                 <span>↩</span> Sign Out
             </button>
         </aside>
     );
 }
+

@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import styles from './Navbar.module.css';
 
-export default function Navbar() {
+export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
 
@@ -22,7 +22,7 @@ export default function Navbar() {
     }, []);
 
     return (
-        <header className={`${styles.header} ${scrolled ? styles.scrolled : ''}`}>
+        <header className={`${styles.header} ${scrolled || alwaysSolid ? styles.scrolled : ''}`}>
             <nav className={styles.nav}>
                 <div className={styles.inner}>
                     {/* Logo */}
@@ -33,7 +33,7 @@ export default function Navbar() {
                             width={110}
                             height={26}
                             style={{ objectFit: 'contain', maxWidth: '100%', height: 'auto' }}
-                            className={scrolled ? styles.logoScrolled : styles.logoInverted}
+                            className={scrolled || alwaysSolid ? styles.logoScrolled : styles.logoInverted}
                             priority
                         />
                         {/* Heartbeat Waveform */}
@@ -80,7 +80,7 @@ export default function Navbar() {
                         <Link href="/auth" className={styles.signInBtn}>
                             Sign In
                         </Link>
-                        <Link href="/auth" className="btn-primary" style={{ fontSize: 11, padding: '4px 12px', fontWeight: 700 }}>
+                        <Link href="/auth" className="btn-primary">
                             Get Started
                         </Link>
                     </div>

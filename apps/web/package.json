@@ -15,7 +15,6 @@
         "@sanity/image-url": "^1.0.2",
         "axios": "^1.7.2",
         "better-sqlite3": "^11.3.0",
-        "firebase": "^10.12.2",
         "framer-motion": "^12.34.3",
         "gray-matter": "^4.0.3",
         "groq-sdk": "^0.37.0",

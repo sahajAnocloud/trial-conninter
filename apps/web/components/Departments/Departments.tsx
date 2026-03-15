@@ -93,7 +93,7 @@ const sideDepts = [
 
 export default function Departments() {
     return (
-        <section className={styles.depts}>
+        <section id="how-it-works" className={styles.depts}>
             <div className={styles.container}>
                 <div className={styles.header}>
                     <span className="section-eyebrow">Integrated Operations</span>

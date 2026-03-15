@@ -26,7 +26,7 @@ const slides = [
     },
     {
         id: 3,
-        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?q=80&w=2053&auto=format&fit=crop',
+        image: '/images/hero/third.png',
         alt: 'Modern hospital environment',
         position: 'center',
         headline: 'Secure & Compliant Visitor Management',
@@ -99,9 +99,10 @@ export default function HeroSlider() {
                         fill
                         style={{ objectFit: 'cover', objectPosition: slide.position || 'center' }}
                         priority={index === 0}
+                        unoptimized={true}
                     />
                     <div className={styles.overlay} />
-                    
+
                     <div className={`container ${styles.contentContainer}`}>
                         <div className={styles.contentCol}>
                             <div className={`badge badge-blue ${styles.pillBadge}`}>
@@ -133,7 +134,7 @@ export default function HeroSlider() {
                                 }}>
                                     Explore Hospitals
                                 </Link>
-                                <button 
+                                <button
                                     onClick={openVideo}
                                     style={{
                                         display: 'inline-flex',

@@ -34,8 +34,8 @@ export default function Footer() {
                             <Image
                                 src="/logo.png"
                                 alt="Conninter Logo"
-                                width={450}
-                                height={120}
+                                width={300}
+                                height={100}
                                 style={{ objectFit: 'contain' }}
                             />
                         </Link>
@@ -57,9 +57,25 @@ export default function Footer() {
                             </span>
                         </div>
                         <div className={styles.social}>
-                            <a href="#" aria-label="LinkedIn" className={styles.socialLink}>in</a>
-                            <a href="#" aria-label="Twitter" className={styles.socialLink}>𝕏</a>
-                            <a href="#" aria-label="Instagram" className={styles.socialLink}>ig</a>
+                            <a href="https://www.linkedin.com/company/conninter/posts/?feedView=all" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className={styles.socialLink}>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                                    <rect x="2" y="9" width="4" height="12" />
+                                    <circle cx="4" cy="4" r="2" />
+                                </svg>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Twitter" className={styles.socialLink}>
+                                <svg width="16" height="16" viewBox="0 0 1200 1227" fill="none" xmlns="http://www.w3.org/2000/svg">
+                                    <path d="M714.163 519.284L1160.89 0H1055.03L667.137 450.887L357.328 0H0L468.492 681.821L0 1226.37H105.866L515.491 750.218L842.672 1226.37H1200L714.137 519.284H714.163ZM569.165 687.828L521.697 619.934L144.011 79.6944H306.615L611.412 515.685L658.88 583.579L1055.08 1150.3H892.476L569.165 687.854V687.828Z" fill="currentColor" />
+                                </svg>
+                            </a>
+                            <a href="#" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className={styles.socialLink}>
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                    <rect x="2" y="2" width="20" height="20" rx="5" ry="5" />
+                                    <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z" />
+                                    <line x1="17.5" y1="6.5" x2="17.51" y2="6.5" />
+                                </svg>
+                            </a>
                         </div>
                     </div>
 

@@ -29,7 +29,8 @@ const POSTS_QUERY = `*[_type == "post" && !(_id in path("drafts.**")) && defined
     publishedAt,
     excerpt,
     readTime,
-    tags
+    tags,
+    views
 }`;
 
 async function getPosts() {
@@ -47,22 +48,20 @@ export default async function BlogPage() {
 
   return (
     <>
-      <Navbar />
+      <Navbar alwaysSolid />
       <main className={styles.main}>
         <div className="container">
-          <div className={styles.header}>
-            <div className="badge badge-purple" style={{ marginBottom: 16 }}>Blog & Insights</div>
-            <h1 className={styles.title}>Healthcare <span className="gradient-text">Intelligence</span></h1>
-            <p className={styles.subtitle}>Industry trends, product updates, and case studies from our network of 120+ hospitals.</p>
+          <div className={`${styles.header} animate-fade-in-up`}>
+            <h1 className={styles.title}>Conninter Blog</h1>
+            <p className={styles.subtitle}>Clinical updates, medical knowledge, and career guidance for doctors and healthcare professionals</p>
+            <p className={styles.description}>
+              The Conninter Blog features expert-written articles covering the latest in medical science, treatment updates,
+              disease conditions, healthcare trends, and career advice—carefully curated to support the clinical practice, learning,
+              and professional growth of doctors and healthcare professionals.
+            </p>
           </div>
 
-          <div className={styles.catRow}>
-            {CATEGORIES.map((c) => (
-              <button key={c} className={`${styles.cat} ${c === 'All' ? styles.catActive : ''}`}>{c}</button>
-            ))}
-          </div>
-
-          <BlogListClient posts={posts} />
+          <BlogListClient posts={posts} categories={CATEGORIES} />
         </div>
       </main>
       <Footer />

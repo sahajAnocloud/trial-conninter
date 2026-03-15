@@ -6,6 +6,7 @@ import BookingForm from '@/components/BookingForm/BookingForm';
 import Navbar from '@/components/Navbar/Navbar';
 import Footer from '@/components/Footer/Footer';
 import styles from './page.module.css';
+import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 const CITIES = ['All', 'Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hyderabad', 'Pune'];
 
@@ -31,11 +32,11 @@ export default function HospitalsPage() {
 
     return (
         <>
-            <Navbar />
+            <Navbar alwaysSolid />
             <main className={styles.main}>
                 <div className="container">
                     {/* Header */}
-                    <div className={styles.header}>
+                    <div className={`${styles.header} animate-fade-in-up`}>
                         <div className="badge badge-blue" style={{ marginBottom: 12 }}>Hospital Directory</div>
                         <h1 className={styles.title}>Find <span className="gradient-text">Partner Hospitals</span></h1>
                         <p className={styles.subtitle}>Search and book slots at 120+ verified partner hospitals across India.</p>
@@ -61,42 +62,7 @@ export default function HospitalsPage() {
                     {/* Results */}
                     <p className={styles.count}>{filtered.length} hospitals found</p>
 
-                    <div className={styles.grid}>
-                        {filtered.map((h) => (
-                            <Link key={h.id} href={`/hospitals/${h.id}`} className={styles.card}>
-                                <div className={styles.cardTop}>
-                                    <div className={styles.hosAvatar}>{h.name[0]}</div>
-                                    <span className={`badge badge-${h.tier === 'Premium' ? 'blue' : 'green'}`}>{h.tier}</span>
-                                </div>
-                                <h2 className={styles.hosName}>{h.name}</h2>
-                                <p className={styles.hosCity}>📍 {h.city}</p>
-                                <div className={styles.specs}>
-                                    <span>⭐ {h.rating}</span>
-                                    <span>🛏 {h.beds} beds</span>
-                                </div>
-                                <div className={styles.specialities}>
-                                    {h.specialities.slice(0, 2).map((s) => (
-                                        <span key={s} className={styles.specialityPill}>{s}</span>
-                                    ))}
-                                    {h.specialities.length > 2 && <span className={styles.specialityPill}>+{h.specialities.length - 2}</span>}
-                                </div>
-                                <div className={styles.slot}>
-                                    <span className={styles.slotDot} />
-                                    Next slot: {h.nextSlot}
-                                </div>
-                                <button 
-                                    className="btn-primary" 
-                                    style={{ width: '100%', marginTop: '12px', fontSize: '13px', padding: '10px' }}
-                                    onClick={(e) => {
-                                        e.preventDefault();
-                                        setBookingHospital(h.name);
-                                    }}
-                                >
-                                    Book Now
-                                </button>
-                            </Link>
-                        ))}
-                    </div>
+                    <HospitalGrid hospitals={filtered} setBookingHospital={setBookingHospital} />
                 </div>
             </main>
             {bookingHospital && (
@@ -107,5 +73,53 @@ export default function HospitalsPage() {
             )}
             <Footer />
         </>
+    );
+}
+
+function HospitalGrid({ hospitals, setBookingHospital }: { hospitals: any[], setBookingHospital: (name: string) => void }) {
+    const revealRef = useScrollAnimation();
+
+    return (
+        <div className={styles.grid} ref={revealRef as any}>
+            {hospitals.map((h, index) => (
+                <Link 
+                    key={h.id} 
+                    href={`/hospitals/${h.id}`} 
+                    className={`${styles.card} glass-card card-hover-effect reveal-up`}
+                    style={{ transitionDelay: `${index * 50}ms` }}
+                >
+                    <div className={styles.cardTop}>
+                        <div className={styles.hosAvatar}>{h.name[0]}</div>
+                        <span className={`badge badge-${h.tier === 'Premium' ? 'blue' : 'green'}`}>{h.tier}</span>
+                    </div>
+                    <h2 className={styles.hosName}>{h.name}</h2>
+                    <p className={styles.hosCity}>📍 {h.city}</p>
+                    <div className={styles.specs}>
+                        <span>⭐ {h.rating}</span>
+                        <span>🛏 {h.beds} beds</span>
+                    </div>
+                    <div className={styles.specialities}>
+                        {h.specialities.slice(0, 2).map((s: any) => (
+                            <span key={s} className={styles.specialityPill}>{s}</span>
+                        ))}
+                        {h.specialities.length > 2 && <span className={styles.specialityPill}>+{h.specialities.length - 2}</span>}
+                    </div>
+                    <div className={styles.slot}>
+                        <span className={styles.slotDot} />
+                        Next slot: {h.nextSlot}
+                    </div>
+                    <button 
+                        className="btn-primary" 
+                        style={{ width: '100%', marginTop: '12px', fontSize: '13px', padding: '10px' }}
+                        onClick={(e) => {
+                            e.preventDefault();
+                            setBookingHospital(h.name);
+                        }}
+                    >
+                        Book Now
+                    </button>
+                </Link>
+            ))}
+        </div>
     );
 }

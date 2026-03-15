@@ -1,38 +1,26 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { client } from '@/sanity/lib/client';
+import { urlForImage } from '@/sanity/lib/image';
 import styles from './BlogInsightsSection.module.css';
 
-const insights = [
-    {
-        title: 'The Future of Hospital Visitor Management',
-        excerpt: 'Discover how digital systems are replacing logbooks, improving security, and streamlining patient check-ins across India\'s top hospitals.',
-        category: 'Industry Trends',
-        date: 'Oct 12, 2023',
-        image: 'https://images.unsplash.com/photo-1551076805-e1869033e561?q=80&w=1033&auto=format&fit=crop',
-        readTime: '5 min read',
-        slug: '/blog/future-of-vms'
-    },
-    {
-        title: 'Best Practices for Medical Representatives',
-        excerpt: 'How to maximize your doctor visits through efficient scheduling platforms, follow-up tools, and smart territory planning.',
-        category: 'Best Practices',
-        date: 'Nov 04, 2023',
-        image: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?q=80&w=1170&auto=format&fit=crop',
-        readTime: '7 min read',
-        slug: '/blog/med-rep-best-practices'
-    },
-    {
-        title: 'Integrating DMS with Existing Healthcare Infrastructure',
-        excerpt: 'A technical deep-dive into connecting modern Delivery Management Systems with legacy hospital databases and workflows.',
-        category: 'Expert Opinions',
-        date: 'Dec 18, 2023',
-        image: 'https://images.unsplash.com/photo-1542744173-8e7e53415bb0?q=80&w=2070&auto=format&fit=crop',
-        readTime: '10 min read',
-        slug: '/blog/dms-integration'
-    }
-];
+async function getLatestPosts() {
+    const query = `*[_type == "post"] | order(publishedAt desc) [0...3] {
+        title,
+        "slug": slug.current,
+        mainImage,
+        excerpt,
+        publishedAt,
+        readTime,
+        "category": categories[0]->title
+    }`;
+    const posts = await client.fetch(query);
+    return posts;
+}
 
-export default function BlogInsightsSection() {
+export default async function BlogInsightsSection() {
+    const posts = await getLatestPosts();
+
     return (
         <section className={styles.section}>
             <div className={`container ${styles.container}`}>
@@ -53,35 +41,47 @@ export default function BlogInsightsSection() {
                 </div>
 
                 <div className={styles.grid}>
-                    {insights.map((post, index) => (
-                        <Link href={post.slug} key={index} className={`${styles.card} card-hover-effect`}>
-                            <div className={styles.imageWrapper}>
-                                <Image
-                                    src={post.image}
-                                    alt={post.title}
-                                    fill
-                                    style={{ objectFit: 'cover' }}
-                                />
-                                <div className={styles.categoryBadge}>{post.category}</div>
-                            </div>
-                            <div className={styles.content}>
-                                <div className={styles.meta}>
-                                    <span>{post.date}</span>
-                                    <span className={styles.dot}>•</span>
-                                    <span>{post.readTime}</span>
+                    {posts.map((post: any, index: number) => {
+                        const publishDate = post.publishedAt 
+                            ? new Date(post.publishedAt).toLocaleDateString('en-US', {
+                                month: 'short',
+                                day: 'numeric',
+                                year: 'numeric'
+                              })
+                            : 'Coming Soon';
+
+                        return (
+                            <Link href={`/blog/${post.slug}`} key={index} className={`${styles.card} card-hover-effect`}>
+                                <div className={styles.imageWrapper}>
+                                    {post.mainImage && (
+                                        <Image
+                                            src={urlForImage(post.mainImage).url()}
+                                            alt={post.title}
+                                            fill
+                                            style={{ objectFit: 'cover' }}
+                                        />
+                                    )}
+                                    {post.category && <div className={styles.categoryBadge}>{post.category}</div>}
                                 </div>
-                                <h3 className={styles.cardTitle}>{post.title}</h3>
-                                <p className={styles.cardExcerpt}>{post.excerpt}</p>
-                                <div className={styles.readMore}>
-                                    Read Article
-                                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                                        <line x1="5" y1="12" x2="19" y2="12"></line>
-                                        <polyline points="12 5 19 12 12 19"></polyline>
-                                    </svg>
+                                <div className={styles.content}>
+                                    <div className={styles.meta}>
+                                        <span>{publishDate}</span>
+                                        <span className={styles.dot}>•</span>
+                                        <span>{post.readTime || '5 min read'}</span>
+                                    </div>
+                                    <h3 className={styles.cardTitle}>{post.title}</h3>
+                                    <p className={styles.cardExcerpt}>{post.excerpt}</p>
+                                    <div className={styles.readMore}>
+                                        Read Article
+                                        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                            <line x1="5" y1="12" x2="19" y2="12"></line>
+                                            <polyline points="12 5 19 12 12 19"></polyline>
+                                        </svg>
+                                    </div>
                                 </div>
-                            </div>
-                        </Link>
-                    ))}
+                            </Link>
+                        );
+                    })}
                 </div>
             </div>
         </section>

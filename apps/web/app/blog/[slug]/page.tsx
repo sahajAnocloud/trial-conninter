@@ -1,7 +1,11 @@
 import { client } from '@/sanity/lib/client';
 import { groq } from 'next-sanity';
+import Navbar from '@/components/Navbar/Navbar';
+import Footer from '@/components/Footer/Footer';
 import BlogPostClient from './BlogPostClient';
-// ... other imports
+import styles from './page.module.css';
+
+export const revalidate = 60;
 
 export default async function BlogPostPage({ params }: { params: { slug: string } }) {
   const query = groq`*[_type == "post" && !(_id in path("drafts.**")) && slug.current == $slug][0] {
@@ -9,20 +13,36 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     "slug": slug.current,
     "author": author->name,
     "authorImage": author->image.asset->url,
+    "category": categories[0]->title,
     "mainImage": mainImage.asset->url,
     publishedAt,
     excerpt,
-    body
+    readTime,
+    tags,
+    body,
+    views,
+    likes
   }`;
 
-  const post = await client.fetch(query, { slug: params.slug });
+  const relatedQuery = groq`*[_type == "post" && !(_id in path("drafts.**")) && slug.current != $slug && defined(slug.current)] | order(publishedAt desc) [0...3] {
+    title,
+    "slug": slug.current,
+    "author": author->name,
+    "mainImage": mainImage.asset->url,
+    excerpt
+  }`;
+
+  const [post, relatedPosts] = await Promise.all([
+    client.fetch(query, { slug: params.slug }),
+    client.fetch(relatedQuery, { slug: params.slug }),
+  ]);
 
   if (!post) return null;
 
   // JSON-LD Structured Data
   const jsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'MedicalWebPage', // Specialized for healthcare
+    '@type': 'MedicalWebPage',
     'mainEntityOfPage': {
       '@type': 'WebPage',
       '@id': `https://conninter.com/blog/${post.slug}`,
@@ -31,32 +51,27 @@ export default async function BlogPostPage({ params }: { params: { slug: string 
     'description': post.excerpt,
     'image': post.mainImage,
     'datePublished': post.publishedAt,
-    'dateModified': post._updatedAt || post.publishedAt,
     'author': {
       '@type': 'Person',
       'name': post.author || 'Conninter Editorial Team',
-      'image': post.authorImage,
     },
     'publisher': {
       '@type': 'Organization',
       'name': 'Conninter',
-      'logo': {
-        '@type': 'ImageObject',
-        'url': 'https://conninter.com/logo.png', // Update to your actual logo
-      },
     },
   };
 
   return (
-    <section>
-      {/* Add the JSON-LD to the head of the page */}
+    <>
+      <Navbar alwaysSolid />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
       />
-
-      {/* Your existing BlogPostClient and UI components */}
-      <BlogPostClient post={post} />
-    </section>
+      <main className={styles.main}>
+        <BlogPostClient post={post} relatedPosts={relatedPosts} />
+      </main>
+      <Footer />
+    </>
   );
 }

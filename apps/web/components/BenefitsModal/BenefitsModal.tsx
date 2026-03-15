@@ -8,10 +8,11 @@ interface BenefitsModalProps {
     description: string;
     benefits: string[];
     color: string;
+    iconPath: string;
     onClose: () => void;
 }
 
-export default function BenefitsModal({ title, description, benefits, color, onClose }: BenefitsModalProps) {
+export default function BenefitsModal({ title, description, benefits, color, iconPath, onClose }: BenefitsModalProps) {
     // Close on escape key
     useEffect(() => {
         const handleEsc = (e: KeyboardEvent) => {
@@ -38,9 +39,8 @@ export default function BenefitsModal({ title, description, benefits, color, onC
                 
                 <div className={styles.header}>
                     <div className={styles.iconCircle} style={{ backgroundColor: color + '15', color: color }}>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-                            <polyline points="22 4 12 14.01 9 11.01" />
+                        <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                            <path d={iconPath} />
                         </svg>
                     </div>
                     <h2 className={styles.title}>{title}</h2>

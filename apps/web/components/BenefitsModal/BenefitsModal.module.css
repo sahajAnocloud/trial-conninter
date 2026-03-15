@@ -4,29 +4,31 @@
     left: 0;
     right: 0;
     bottom: 0;
-    background: rgba(0, 0, 0, 0.4);
-    backdrop-filter: blur(8px);
+    background: rgba(15, 23, 42, 0.4);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
     z-index: 2500;
     display: flex;
     align-items: center;
     justify-content: center;
-    padding: 20px;
-    animation: fadeIn 0.3s ease;
+    padding: 16px;
+    animation: fadeIn 0.4s ease-out;
 }
 
 .modal {
-    background: white;
+    background: rgba(255, 255, 255, 0.95);
     width: 100%;
-    max-width: 500px;
-    max-height: calc(100vh - 40px);
-    border-radius: 28px;
-    padding: 0; /* Padding moved to children for better scroll behavior */
+    max-width: 520px;
+    max-height: calc(100vh - 32px);
+    border-radius: 32px;
+    padding: 0;
     position: relative;
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.3);
-    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04), inset 0 0 0 1px rgba(255, 255, 255, 0.2);
+    animation: slideUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
     display: flex;
     flex-direction: column;
     overflow: hidden;
+    border: 1px solid rgba(226, 232, 240, 0.8);
 }
 
 .closeBtn {
@@ -147,7 +149,8 @@
 .benefitText {
     font-size: 0.95rem;
     font-weight: 600;
-    color: #2d3748;
+    color: #334155;
+    line-height: 1.4;
 }
 
 .footer {
@@ -167,10 +170,44 @@
 
 @media (max-width: 640px) {
     .modal {
-        padding: 30px 20px;
+        max-height: calc(100vh - 20px);
+        border-radius: 24px;
+    }
+    
+    .header {
+        padding: 48px 24px 20px;
+    }
+
+    .content {
+        padding: 0 24px;
+    }
+
+    .footer {
+        padding: 20px 24px 32px;
     }
     
     .title {
         font-size: 1.25rem;
+        margin-bottom: 12px;
+    }
+
+    .iconCircle {
+        width: 56px;
+        height: 56px;
+        margin-bottom: 16px;
+    }
+
+    .closeBtn {
+        top: 16px;
+        right: 16px;
+    }
+    
+    .benefitItem {
+        padding: 10px;
+        gap: 12px;
+    }
+
+    .benefitText {
+        font-size: 0.9rem;
     }
 }
