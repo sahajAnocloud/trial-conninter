@@ -3,7 +3,7 @@ import styles from './PartnersSection.module.css';
 
 const partners = [
     {
-        name: 'ANOcloud',
+        name: 'AnoCloud',
         logo: 'https://images.unsplash.com/photo-1544197150-b99a580bb7a8?w=128&h=128&fit=crop&auto=format',
         description: 'Providing elastic healthcare cloud infrastructure and secure data hosting solutions.',
         type: 'Infrastructure',

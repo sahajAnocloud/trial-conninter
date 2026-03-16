@@ -336,6 +336,7 @@ select {
 
 /* Buttons */
 .btn-primary {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -347,16 +348,32 @@ select {
   font-weight: 700;
   font-size: clamp(14px, 1.2vw, 15px);
   letter-spacing: 0.3px;
-  transition: all var(--transition-base);
+  transition: box-shadow var(--transition-base), transform var(--transition-base);
   cursor: pointer;
   border: 1.5px solid transparent;
   font-family: var(--font-primary);
   min-height: 44px;
+  overflow: hidden;
+  z-index: 0;
+}
+
+.btn-primary::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, #A4D65E 0%, #003399 100%);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  border-radius: inherit;
+  z-index: -1;
+}
+
+.btn-primary:hover::before {
+  opacity: 1;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: var(--gradient-hover);
   color: white;
   box-shadow: 0 8px 28px rgba(0, 51, 153, 0.35);
 }

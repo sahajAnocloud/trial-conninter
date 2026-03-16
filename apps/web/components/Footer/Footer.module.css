@@ -29,8 +29,6 @@
     display: inline-flex;
     align-items: center;
     text-decoration: none;
-    /* make logo white for visibility on dark bg */
-    filter: brightness(0) invert(1);
     margin-left: -5px;
 }
 

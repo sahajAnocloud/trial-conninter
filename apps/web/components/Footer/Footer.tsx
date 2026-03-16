@@ -32,10 +32,10 @@ export default function Footer() {
                     <div className={styles.brand}>
                         <Link href="/" className={styles.logo}>
                             <Image
-                                src="/logo.png"
+                                src="/LOGO (2).svg"
                                 alt="Conninter Logo"
-                                width={300}
-                                height={100}
+                                width={160}
+                                height={52}
                                 style={{ objectFit: 'contain' }}
                             />
                         </Link>
