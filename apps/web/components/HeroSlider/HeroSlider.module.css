@@ -39,6 +39,7 @@
     from {
         transform: scale(1);
     }
+
     to {
         transform: scale(1.15);
     }
@@ -95,6 +96,7 @@
         opacity: 0;
         transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
@@ -125,7 +127,7 @@
     margin-bottom: var(--space-6);
     color: #ffffff;
     text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
-    min-height: calc(3.15 * clamp(42px, 5.5vw, 68px)); /* Space for 3 lines to prevent shifts */
+    min-height: calc(3.15 * clamp(42px, 5.5vw, 68px));
 }
 
 .sub {
@@ -134,7 +136,7 @@
     margin-bottom: var(--space-8);
     max-width: 480px;
     line-height: 1.7;
-    min-height: calc(2 * 1.7 * 18px); /* Space for 2 lines */
+    min-height: calc(2 * 1.7 * 18px);
 }
 
 .ctas {
@@ -187,28 +189,29 @@
     left: 50%;
     transform: translateX(-50%);
     display: flex;
-    gap: var(--space-2);
+    gap: 14px;
     z-index: 10;
 }
 
 .indicator {
-    width: 32px;
-    height: 4px;
-    border-radius: 2px;
-    background: rgba(255, 255, 255, 0.35);
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.25);
     border: none;
     cursor: pointer;
     padding: 0;
-    transition: all var(--transition-base);
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
 }
 
 .indicator:hover {
-    background: rgba(255, 255, 255, 0.65);
+    background: rgba(255, 255, 255, 0.6);
 }
 
 .indicator.activeIndicator {
-    background: white;
-    width: 52px;
+    background: #ffffff;
+    transform: scale(1.2);
+    box-shadow: 0 0 8px 1px rgba(255, 255, 255, 0.9);
 }
 
 .exploreBtn:hover {
@@ -233,7 +236,9 @@
 }
 
 @media (max-width: 768px) {
-    .hero, .heroSkeleton {
+
+    .hero,
+    .heroSkeleton {
         height: 100vh;
         min-height: 560px;
     }
@@ -289,7 +294,7 @@
         align-items: stretch;
     }
 
-    .ctas > * {
+    .ctas>* {
         width: 100%;
         justify-content: center;
     }

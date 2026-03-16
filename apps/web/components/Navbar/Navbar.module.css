@@ -15,7 +15,7 @@
 .inner {
     max-width: 1280px;
     margin: 0 auto;
-    padding: 0 var(--space-6);
+    padding: 0 16px 0 24px;
     display: flex;
     align-items: center;
     gap: 32px;
@@ -35,7 +35,7 @@
 }
 
 .header.scrolled .inner {
-    padding: 0 var(--space-6);
+    padding: 0 16px 0 24px;
     gap: 24px;
 }
 
@@ -165,57 +165,46 @@
     display: flex;
     align-items: center;
     gap: 16px;
+    margin-left: auto;
 }
 
-.actions :global(.btn-primary) {
+/* Unified Button Styling for Sign In and Get Started */
+.actions :global(.btn-primary),
+.signInBtn {
     font-size: 13px !important;
     font-weight: 700 !important;
-    padding: 8px 18px !important;
-    border-radius: var(--radius-full, 50px) !important;
-    height: auto !important;
-    line-height: normal !important;
+    padding: 10px 22px !important;
+    border-radius: 50px !important;
     display: inline-flex !important;
     align-items: center !important;
     justify-content: center !important;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
     background: white !important;
-    color: var(--brand-primary) !important;
-}
-
-.actions :global(.btn-primary):hover {
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: 0 8px 25px rgba(255, 255, 255, 0.25);
-    background: var(--brand-secondary);
-    color: #003399;
-}
-
-.signInBtn {
-    font-size: 13px;
-    font-weight: 700;
-    color: white;
+    color: #003399 !important;
+    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1) !important;
+    border: 1.5px solid transparent !important;
     text-decoration: none;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    padding: 8px 18px;
-    border-radius: var(--radius-full);
-    border: 1.5px solid rgba(255, 255, 255, 0.3);
-    background: rgba(255, 255, 255, 0.05);
-    backdrop-filter: blur(8px);
-    -webkit-backdrop-filter: blur(8px);
+    height: 42px !important;
+    white-space: nowrap;
 }
 
+/* Hover State - Forced Priority */
+.actions :global(.btn-primary):hover,
+.signInBtn:hover,
+.header.scrolled .actions :global(.btn-primary):hover,
+.header.scrolled .signInBtn:hover {
+    transform: scale(1.05) translateY(-2px) !important;
+    box-shadow: 0 8px 25px rgba(0, 51, 153, 0.25) !important;
+    background: linear-gradient(135deg, #A4D65E 0%, #003399 100%) !important;
+    color: #003399 !important;
+    border-color: #A4D65E !important;
+    opacity: 1 !important;
+}
+
+/* Scrolled State Base (Ensuring it doesn't break hover) */
+.header.scrolled .actions :global(.btn-primary),
 .header.scrolled .signInBtn {
-    color: white;
-    /* Ensure white text on dark blue scrolled bg */
-    border-color: rgba(255, 255, 255, 0.4);
-    background: rgba(255, 255, 255, 0.1);
-}
-
-.signInBtn:hover {
-    background: rgba(255, 255, 255, 0.15);
-    color: white;
-    border-color: rgba(255, 255, 255, 0.8);
-    transform: scale(1.05) translateY(-2px);
-    box-shadow: 0 4px 15px rgba(255, 255, 255, 0.1);
+    background: white !important;
+    color: #003399 !important;
 }
 
 /* Hamburger */
@@ -417,5 +406,31 @@
 
     .hamburger {
         display: flex;
+    }
+}
+
+@media (max-width: 480px) {
+    .inner {
+        height: 64px;
+        padding: 0 16px 0 14px;
+    }
+
+    .logo {
+        margin-left: -14px;
+    }
+
+    .logoInverted,
+    .logoScrolled {
+        width: 190px !important;
+        max-height: 44px;
+    }
+
+    .hamburger span {
+        width: 20px;
+        height: 2px;
+    }
+
+    .hamburger {
+        gap: 4px;
     }
 }

@@ -10,49 +10,49 @@ const gateways = [
         title: 'Hospitals, Clinics & Healthcare Providers',
         description: 'Command center for facility management and visitor logistics.',
         benefits: [
-            'Know your visitors', 
-            'Know your delivery load', 
+            'Know your visitors',
+            'Know your delivery load',
             'Get operational insights',
-            'Smart Appointment Control', 
-            'Automated Visitor Logs', 
+            'Smart Appointment Control',
+            'Automated Visitor Logs',
             'Staff Coordination Tools'
         ],
         iconPath: 'M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h2m-2 0h-5m-9 0H3m2 0h5M9 7h1m-1 4h1m4-4h1m-1 4h1m-5 10v-5a1 1 0 011-1h2a1 1 0 011 1v5m-4 0h4',
         href: '/hospitals',
         color: '#003399',
-        linkText: 'Access Hospital Portal'
+        linkText: 'Read More'
     },
     {
         title: 'Distributors, Suppliers & Vendors',
         description: 'Optimize supply chain visibility and streamline hospital deliveries.',
         benefits: [
-            'No more waiting for delviery', 
-            'schedule your delivery in advance', 
+            'No more waiting for delviery',
+            'schedule your delivery in advance',
             'Book your delivery slots in advance',
-            'Direct Stock Updates', 
-            'Real-time Delivery Tracking', 
+            'Direct Stock Updates',
+            'Real-time Delivery Tracking',
             'Digital Invoicing Flow'
         ],
         iconPath: 'M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z',
         href: '#',
         color: '#5a9e1a',
-        linkText: 'Access Distributor Portal'
+        linkText: 'Read More'
     },
     {
         title: 'Medical & Industry Representatives',
         description: 'Bridge the gap with HCPs through prioritized scheduling.',
         benefits: [
-            'Preschedule your meeting with your Customer', 
-            'Know HCPs availability', 
+            'Preschedule your meeting with your Customer',
+            'Know HCPs availability',
             'Hassle free scheduled deliveries to hospital',
-            'Priority Slot Booking', 
-            'Doctor Availability Feeds', 
+            'Priority Slot Booking',
+            'Doctor Availability Feeds',
             'Automated Visit Reminders'
         ],
         iconPath: 'M12 4.354a4 4 0 110 5.292M15 21H3v-1a6 6 0 0112 0v1zm0 0h6v-1a6 6 0 00-9-5.197M13 7a4 4 0 11-8 0 4 4 0 018 0z',
         href: '#',
         color: '#003399',
-        linkText: 'Access MedRep Portal'
+        linkText: 'Read More'
     }
 ];
 
@@ -93,9 +93,9 @@ export default function ChooseGateway() {
                                 ))}
                             </ul>
 
-                            <button 
+                            <button
                                 onClick={() => setSelectedGateway(gateway)}
-                                className="btn-primary" 
+                                className="btn-primary"
                                 style={{ marginTop: 'auto', alignSelf: 'flex-start', background: gateway.color, padding: '10px 20px', border: 'none', cursor: 'pointer' }}
                             >
                                 {gateway.linkText}
@@ -106,7 +106,7 @@ export default function ChooseGateway() {
             </div>
 
             {selectedGateway && (
-                <BenefitsModal 
+                <BenefitsModal
                     title={selectedGateway.title}
                     description={selectedGateway.description}
                     benefits={selectedGateway.benefits}
