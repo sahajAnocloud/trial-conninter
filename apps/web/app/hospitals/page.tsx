@@ -25,7 +25,7 @@ interface Hospital {
 
 const CITIES = ['All', 'Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hyderabad', 'Pune'];
 
-// Featured hospitals - handpicked for homepage display
+const UN_IMG = 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=80';
 const featuredHospitals: Hospital[] = [
     {
         id: '1',
@@ -41,7 +41,7 @@ const featuredHospitals: Hospital[] = [
         nextSlot: 'Today, 2:30 PM',
         tier: 'Premium',
         status: 'Active',
-        image: '/hospitals/apollo.jpg',
+        image: UN_IMG,
     },
     {
         id: '2',
@@ -57,7 +57,7 @@ const featuredHospitals: Hospital[] = [
         nextSlot: 'Today, 4:00 PM',
         tier: 'Premium',
         status: 'Active',
-        image: '/hospitals/sakra.jpg',
+        image: UN_IMG,
     },
     {
         id: '3',
@@ -73,7 +73,7 @@ const featuredHospitals: Hospital[] = [
         nextSlot: 'Tomorrow, 11:30 AM',
         tier: 'Partner',
         status: 'Active',
-        image: '/hospitals/manipal.jpg',
+        image: UN_IMG,
     },
     {
         id: '4',
@@ -89,7 +89,7 @@ const featuredHospitals: Hospital[] = [
         nextSlot: 'Tomorrow, 10:00 AM',
         tier: 'Premium',
         status: 'Active',
-        image: '/hospitals/fortis.jpg',
+        image: UN_IMG,
     },
 ];
 
@@ -110,7 +110,7 @@ const hospitals = [
         nextSlot: 'Mar 18, 9:00 AM',
         tier: 'Partner' as const,
         status: 'Active' as const,
-        image: '/hospitals/narayana.jpg',
+        image: UN_IMG,
     },
     {
         id: '6',
@@ -126,7 +126,7 @@ const hospitals = [
         nextSlot: 'Mar 19, 3:00 PM',
         tier: 'Partner' as const,
         status: 'Active' as const,
-        image: '/hospitals/aster.jpg',
+        image: UN_IMG,
     },
 ];
 
@@ -176,7 +176,7 @@ function StatusBadge({ status }: { status: string }) {
 
 function FeaturedHospitalCard({ h, onBook }: { h: Hospital; onBook: () => void }) {
     return (
-        <div className={styles.featuredCard}>
+        <div className={styles.featuredCard} onClick={onBook}>
             {/* Background Image */}
             <div className={styles.cardImageContainer}>
                 <img
@@ -189,27 +189,45 @@ function FeaturedHospitalCard({ h, onBook }: { h: Hospital; onBook: () => void }
                     }}
                 />
                 <div className={styles.cardOverlay} />
+                <div className={styles.trustBar}>
+                    <div className={styles.trustItem}>🏥 {h.beds}+ Beds</div>
+                    <div className={styles.trustItem}>⏱️ {h.experience}</div>
+                </div>
             </div>
 
             {/* Content */}
             <div className={styles.featuredCardContent}>
+                <div className={styles.hospitalInitial}>{h.name.charAt(0)}</div>
+
                 <div className={styles.cardHeader}>
-                    <div className={styles.hospitalInitial}>{h.name.charAt(0)}</div>
-                    <div>
+                    <div className={styles.topLeftInfo}>
+                        <div /> {/* Spacer for floating initial */}
+                        <div className={styles.slotInfo}>
+                            <span className={styles.lightningIcon}>⚡</span> {h.nextSlot}
+                        </div>
+                    </div>
+                    <div className={styles.badgeStack}>
                         <StatusBadge status={h.status} />
                         <div className={styles.tierBadge}>{h.tier}</div>
                     </div>
                 </div>
 
-                <h3 className={styles.featuredHospitalName}>{h.name}</h3>
-                <p className={styles.hospitalLocation}>{h.city}</p>
+                <div className={styles.accreditations}>
+                    <span className={styles.accPill}>NABH Accredited</span>
+                    <span className={styles.accPill}>JCI Gold</span>
+                </div>
+
+                <div style={{ marginTop: 4 }}>
+                    <h3 className={styles.featuredHospitalName}>{h.name}</h3>
+                    <p className={styles.hospitalLocation}>{h.city}</p>
+                </div>
 
                 <p className={styles.hospitalServices}>
-                    <strong>Services Offered:</strong> {h.specialities.slice(0, 2).join(', ')}
+                    <strong>Specialties:</strong> {h.specialities.slice(0, 3).join(' • ')}
                 </p>
 
                 <div className={styles.cardFooter}>
-                    <button className={styles.learnMoreBtn} onClick={onBook}>
+                    <button className={styles.learnMoreBtn}>
                         Learn More About Us →
                     </button>
                     <div className={styles.rating}>

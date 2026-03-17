@@ -9,44 +9,58 @@ const CITIES = ['All Cities', 'Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hydera
 
 const partners = [
     {
-        name: 'Sakra World', initials: 'S', color: '#0a84ff', cities: ['Bengaluru'], tier: 'Premium', status: 'Empaneled', group: 'Sakra', specialties: ['Cardiology', 'Orthopedics', 'General'], hasSlots: true,
-        image: 'https://images.pexels.com/photos/4108480/pexels-photo-4108480.jpeg'
+        headline: 'Premier Maternity Hospital',
+        cities: ['Lucknow'],
+        badge: '🏥 Pre-Deployment',
+        description: 'Customizing our neonatal and maternal care modules for their specialist staff.',
+        imageText: 'COMING SOON',
+        buttonText: 'GET UPDATES',
+        image: '/images/Hospital-Partners/Partner1.png'
     },
     {
-        name: 'Apollo Hospitals', initials: 'A', color: '#e84040', cities: ['Chennai', 'Hyderabad', 'Bengaluru', 'Delhi'], tier: 'Premium', status: 'Empaneled', group: 'Apollo', specialties: ['Oncology', 'Neurology', 'Cardiology'], hasSlots: true,
-        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=400&h=400&fit=crop'
+        headline: 'Next-Gen Research Institute',
+        cities: ['Mumbai'],
+        badge: '🔬 Data Migration',
+        description: 'Securely transferring decades of clinical trial data into the new ecosystem.',
+        imageText: 'IN PROGRESS',
+        buttonText: 'LEARN MORE ABOUT US',
+        image: '/images/Hospital-Partners/Partner2.png'
     },
     {
-        name: 'Fortis Healthcare', initials: 'F', color: '#003399', cities: ['Delhi', 'Mumbai', 'Bengaluru', 'Chennai'], tier: 'Premium', status: 'Empaneled', group: 'Fortis', specialties: ['Cardiac Sciences', 'Kidney Transplant'], hasSlots: false,
-        image: 'https://images.pexels.com/photos/7335565/pexels-photo-7335565.jpeg'
+        headline: 'Advanced Pediatric Clinics',
+        cities: ['Pune'],
+        badge: '🧒 UX Testing',
+        description: 'Running usability trials with pediatricians to refine the interface for maximum efficiency.',
+        imageText: 'PARTNER ONBOARDING',
+        buttonText: 'STAY TUNED',
+        image: '/images/Hospital-Partners/Partner3.png'
     },
     {
-        name: 'Max Super Specialty', initials: 'M', color: '#0a84ff', cities: ['Delhi', 'Gurugram'], tier: 'Premium', status: 'Upcoming', group: 'Max', specialties: ['Minimal Access', 'Robotic Surgery'], hasSlots: true,
-        image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=400&h=400&fit=crop'
+        headline: 'National Cardiac Center',
+        cities: ['Kolkata'],
+        badge: '❤️ Go-Live Prep',
+        description: 'Training specialized staff and finalizing real-time telemetry integrations. Launching soon.',
+        imageText: 'REVEALED SHORTLY',
+        buttonText: 'GET UPDATES',
+        image: '/images/Hospital-Partners/Partner4.png'
     },
     {
-        name: 'Medanta', initials: 'M', color: '#10b981', cities: ['Gurugram', 'Lucknow'], tier: 'Premium', status: 'Upcoming', group: 'Medanta', specialties: ['Heart Institute', 'Liver Transplant'], hasSlots: true,
-        image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=400&h=400&fit=crop'
+        headline: 'Metropolitan Surgical Wing',
+        cities: ['Bengaluru', 'Hyderabad'],
+        badge: '⏱️ Final Audit',
+        description: 'Ensuring 100% compliance and zero-latency performance across operating theaters.',
+        imageText: 'STAY TUNED',
+        buttonText: 'LEARN MORE',
+        image: '/images/Hospital-Partners/Partner5.png'
     },
     {
-        name: 'Manipal Hospital', initials: 'M', color: '#A4D65E', cities: ['Bengaluru', 'Mumbai', 'Delhi'], tier: 'Partner', status: 'Empaneled', group: 'Manipal', specialties: ['Emergency Medicine', 'Pediatrics'], hasSlots: false,
-        image: 'https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg'
-    },
-    {
-        name: 'Columbia Asia', initials: 'C', color: '#f4a100', cities: ['Bengaluru', 'Pune'], tier: 'Partner', status: 'Empaneled', group: 'India Health', specialties: ['Gastroenterology', 'Bariatric'], hasSlots: true,
-        image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D'
-    },
-    {
-        name: 'Narayana Health', initials: 'N', color: '#0a84ff', cities: ['Bengaluru', 'Kolkata', 'Delhi'], tier: 'Partner', status: 'Empaneled', group: 'Narayana', specialties: ['Cardiac Surgery', 'Bone Marrow'], hasSlots: false,
-        image: 'https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=400&h=400&fit=crop'
-    },
-    {
-        name: 'Aster Hospitals', initials: 'A', color: '#e84040', cities: ['Bengaluru', 'Hyderabad'], tier: 'Partner', status: 'Empaneled', group: 'Aster DM', specialties: ['Endocrinology', 'Urology'], hasSlots: true,
-        image: 'https://images.pexels.com/photos/668298/pexels-photo-668298.jpeg'
-    },
-    {
-        name: 'Global Hospitals', initials: 'G', color: '#003399', cities: ['Mumbai', 'Chennai', 'Hyderabad'], tier: 'Partner', status: 'Empaneled', group: 'IHH', specialties: ['Lungs Transplant', 'Hepatology'], hasSlots: true,
-        image: 'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=400&h=400&fit=crop'
+        headline: 'Global Transplant Hospital',
+        cities: ['Chennai'],
+        badge: '🌍 Discovery Phase',
+        description: 'Initial architectural planning to support complex international logistics and data.',
+        imageText: 'COMING SOON',
+        buttonText: 'STAY TUNED',
+        image: '/images/Hospital-Partners/Partner6.png'
     },
 ];
 
@@ -60,9 +74,9 @@ export default function HospitalRibbon() {
     const filtered = partners.filter(
         (h) =>
             (city === 'All Cities' || h.cities.includes(city)) &&
-            (h.name.toLowerCase().includes(query.toLowerCase()) ||
-                h.group.toLowerCase().includes(query.toLowerCase()) ||
-                h.specialties.some(s => s.toLowerCase().includes(query.toLowerCase())))
+            (h.headline.toLowerCase().includes(query.toLowerCase()) ||
+                h.description.toLowerCase().includes(query.toLowerCase()) ||
+                h.imageText.toLowerCase().includes(query.toLowerCase()))
     );
 
     const isFiltered = query || city !== 'All Cities';
@@ -110,27 +124,20 @@ export default function HospitalRibbon() {
                     {filtered.length === 0 ? (
                         <p className={styles.empty}>No hospitals found. Try a different city or search.</p>
                     ) : (
-                        filtered.map((h) => (
-                            <Link key={h.name} href="/hospitals" className={styles.resultCard}>
-                                <div className={styles.cardLeft}>
-                                    <div className={styles.resultAvatar} style={{ background: h.color }}>{h.initials}</div>
-                                    <div className={styles.badgeWrap}>
-                                        <span className={styles.cardTier} data-tier={h.tier}>{h.tier}</span>
-                                        <span className={styles.statusLabel} data-status={h.status}>{h.status}</span>
-                                    </div>
-                                </div>
-                                <div className={styles.resultBody}>
-                                    <p className={styles.hosName}>{h.name}</p>
-                                    <p className={styles.hosCities}>{h.cities.join(', ')}</p>
-                                </div>
+                        filtered.map((h, i) => (
+                            <Link key={i} href="/hospitals" className={styles.resultCard}>
                                 <div className={styles.resultImageWrap}>
                                     <Image
                                         src={h.image}
-                                        alt={h.name}
+                                        alt={h.headline}
                                         width={64}
                                         height={64}
                                         className={styles.resultImage}
                                     />
+                                </div>
+                                <div className={styles.resultBody}>
+                                    <p className={styles.hosName}>{h.headline}</p>
+                                    <p className={styles.hosCities}>{h.badge}</p>
                                 </div>
                             </Link>
                         ))
@@ -144,46 +151,28 @@ export default function HospitalRibbon() {
                     <div className={styles.ribbon}>
                         {marqueeItems.map((h, i) => (
                             <div key={i} className={styles.card}>
-                                <div className={styles.cardLeft}>
-                                    <div className={styles.cardAvatar} style={{ background: h.color }}>
-                                        {h.initials}
-                                        {h.hasSlots && <div className={styles.slotPulse} title="Live Slots Available" />}
-                                    </div>
-                                    <div className={styles.cardBadgeRow}>
-                                        <span className={styles.cardTier} data-tier={h.tier}>{h.tier}</span>
-                                        <span className={styles.hospitalStatus} data-status={h.status}>{h.status}</span>
-                                    </div>
-                                </div>
-                                <div className={styles.cardBody}>
-                                    <p className={styles.cardName}>{h.name}</p>
-                                    <p className={styles.cardCity}>{h.cities[0]}</p>
-                                </div>
-                                <div className={styles.cardMeta}>
-                                    <div className={styles.gatedOverlay}>
-                                        <Link href="/signin" className={styles.signupLock}>
-                                            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.5">
-                                                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
-                                            </svg>
-                                            Signup to View
-                                        </Link>
-                                    </div>
-                                </div>
-                                <div className={styles.cardImagePlaceholder}>
-                                    {h.image ? (
-                                        <Image
-                                            src={h.image}
-                                            alt={h.name}
-                                            width={100}
-                                            height={100}
-                                            className={styles.cardImage}
-                                        />
-                                    ) : (
-                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5">
-                                            <path d="M19 3H5a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V5a2 2 0 0 0-2-2Z" />
-                                            <path d="M3 9h18M9 21V9" />
-                                            <circle cx="16" cy="15" r="2" />
+                                <div className={styles.cardHeader}>
+                                    <Image
+                                        src={h.image}
+                                        alt={h.headline}
+                                        fill
+                                        className={styles.cardImageBlurred}
+                                        sizes="(max-width: 768px) 100vw, 320px"
+                                    />
+                                    <div className={styles.cardImageOverlay}>
+                                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className={styles.overlayIcon}>
+                                            <rect x="3" y="4" width="18" height="18" rx="2" ry="2"></rect><line x1="16" y1="2" x2="16" y2="6"></line><line x1="8" y1="2" x2="8" y2="6"></line><line x1="3" y1="10" x2="21" y2="10"></line>
                                         </svg>
-                                    )}
+                                        <span>{h.imageText}</span>
+                                    </div>
+                                </div>
+                                <div className={styles.cardContent}>
+                                    <div className={styles.cardBadge}>{h.badge}</div>
+                                    <h3 className={styles.cardHeadline}>{h.headline}</h3>
+                                    <p className={styles.cardDescription}>{h.description}</p>
+                                    <Link href="/signin" className={styles.cardButton}>
+                                        {h.buttonText}
+                                    </Link>
                                 </div>
                             </div>
                         ))}
