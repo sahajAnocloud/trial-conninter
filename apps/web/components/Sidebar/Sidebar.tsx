@@ -57,11 +57,11 @@ export default function Sidebar() {
             {/* Profile */}
             <div className={styles.profile}>
                 <div className={styles.avatar}>
-                    {user?.phoneNumber?.slice(-2) ?? 'U'}
+                    {user?.name?.charAt(0)?.toUpperCase() ?? 'U'}
                 </div>
                 <div className={styles.profileInfo}>
-                    <p className={styles.profileName}>{user?.displayName ?? 'User'}</p>
-                    <p className={styles.profilePhone}>{user?.phoneNumber ?? ''}</p>
+                    <p className={styles.profileName}>{user?.name ?? 'User'}</p>
+                    <p className={styles.profilePhone}>{user?.email ?? user?.phone ?? ''}</p>
                 </div>
             </div>
 

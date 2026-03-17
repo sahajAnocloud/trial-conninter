@@ -3,11 +3,18 @@
 import { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
+import { useAuth } from '@/context/AuthContext';
 import styles from './Navbar.module.css';
 
 export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean }) {
     const [scrolled, setScrolled] = useState(false);
     const [menuOpen, setMenuOpen] = useState(false);
+    const { user } = useAuth();
+
+    const handleSignOut = () => {
+        localStorage.removeItem('conninter_token');
+        window.location.href = '/';
+    };
 
     useEffect(() => {
         const onScroll = () => {
@@ -88,12 +95,29 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
 
                     {/* CTA */}
                     <div className={styles.actions}>
-                        <Link href="/auth" className={styles.signInBtn}>
-                            Sign In
-                        </Link>
-                        <Link href="/auth" className="btn-primary">
-                            Get Started
-                        </Link>
+                        {user ? (
+                            <>
+                                <Link href="/dashboard" className={styles.signInBtn}>
+                                    Dashboard
+                                </Link>
+                                <button
+                                    onClick={handleSignOut}
+                                    className="btn-primary"
+                                    style={{ cursor: 'pointer', border: 'none' }}
+                                >
+                                    Sign Out
+                                </button>
+                            </>
+                        ) : (
+                            <>
+                                <Link href="/auth" className={styles.signInBtn}>
+                                    Sign In
+                                </Link>
+                                <Link href="/auth" className="btn-primary">
+                                    Get Started
+                                </Link>
+                            </>
+                        )}
                     </div>
 
                     {/* Hamburger */}
@@ -140,8 +164,23 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                         </Link>
                         
                         <div className={styles.mobileMenuFooter}>
-                            <Link href="/auth" className={styles.mobileSignIn} onClick={() => setMenuOpen(false)}>Sign In</Link>
-                            <Link href="/auth" className="btn-primary" onClick={() => setMenuOpen(false)}>Get Started</Link>
+                            {user ? (
+                                <>
+                                    <Link href="/dashboard" className={styles.mobileSignIn} onClick={() => setMenuOpen(false)}>Dashboard</Link>
+                                    <button
+                                        onClick={() => { setMenuOpen(false); handleSignOut(); }}
+                                        className="btn-primary"
+                                        style={{ cursor: 'pointer', border: 'none' }}
+                                    >
+                                        Sign Out
+                                    </button>
+                                </>
+                            ) : (
+                                <>
+                                    <Link href="/auth" className={styles.mobileSignIn} onClick={() => setMenuOpen(false)}>Sign In</Link>
+                                    <Link href="/auth" className="btn-primary" onClick={() => setMenuOpen(false)}>Get Started</Link>
+                                </>
+                            )}
                         </div>
                     </div>
                 </div>

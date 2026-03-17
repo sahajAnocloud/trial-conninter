@@ -1,14 +1,9 @@
-.shell {
-    display: flex;
-    min-height: 100vh;
-    background: var(--neutral-0);
-}
-
 .main {
-    flex: 1;
-    min-width: 0;
-    padding: var(--space-8);
-    overflow-y: auto;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: var(--space-8) var(--space-6);
+    min-height: 80vh;
 }
 
 @media (max-width: 768px) {
@@ -42,4 +37,8 @@
     border-top-color: var(--brand-primary);
     border-radius: 50%;
     animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+    to { transform: rotate(360deg); }
 }

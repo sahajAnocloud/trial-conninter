@@ -1,42 +1,25 @@
 import { NextResponse } from 'next/server';
 
-
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-    const {
-        hcp_id,
-        user_name,
-        user_email,
-        user_phone,
-        meeting_with,
-        requested_date,
-        requested_time,
-        contact_method,
-        notes
-    } = body || {};
-
-    if (!user_name || !user_email || !user_phone || !meeting_with || !requested_date || !requested_time) {
-        return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
-    }
-
-    // For now, just log the meeting request
-    // In a real app, you'd store this in a database table
-    console.log('Meeting request:', {
-        hcp_id,
-        user_name,
-        user_email,
-        user_phone,
-        meeting_with,
-        requested_date,
-        requested_time,
-        contact_method,
-        notes,
+        
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const res = await fetch(`${backendUrl}/api/meeting-requests`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
         });
 
-        return NextResponse.json({ success: true, message: 'Meeting request submitted' });
+        const data = await res.json();
+        
+        if (!res.ok) {
+            return NextResponse.json({ error: data.message || 'Failed to submit meeting request' }, { status: res.status });
+        }
+
+        return NextResponse.json(data);
     } catch (err) {
-        console.error('Error processing meeting request', err);
+        console.error('Error proxying meeting request:', err);
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

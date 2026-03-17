@@ -1,15 +1,8 @@
 import { NextResponse } from 'next/server';
 
-interface SignUpRequest {
-    name: string;
-    email: string;
-    phone: string;
-    password: string;
-}
-
 export async function POST(request: Request) {
     try {
-        const body: SignUpRequest = await request.json();
+        const body = await request.json();
         const { name, email, phone, password } = body;
 
         if (!name || !email || !phone || !password) {
@@ -26,29 +19,29 @@ export async function POST(request: Request) {
             );
         }
 
-        // TODO: Implement actual user creation with database
-        // TODO: Check for duplicate email/phone
-        // For now, mock user creation
-        console.log('Sign up attempt:', { name, email, phone });
-
-        // Mock successful sign up
-        const token = 'mock-token-' + Date.now();
-
-        return NextResponse.json({
-            success: true,
-            token,
-            user: {
-                id: 'user-' + Date.now(),
-                name,
-                email,
-                phone,
-            },
+        // Forward to the Node.js backend
+        const backendRes = await fetch('http://localhost:5000/api/auth/signup', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ name, email, phone, password }),
         });
+
+        const data = await backendRes.json();
+
+        if (!backendRes.ok) {
+            return NextResponse.json(
+                { error: data.message || 'Sign up failed' },
+                { status: backendRes.status }
+            );
+        }
+
+        return NextResponse.json(data, { status: 201 });
+
     } catch (err) {
-        console.error('Sign up error:', err);
+        console.error('Sign up proxy error:', err);
         return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
+            { error: 'Unable to connect to the server. Please make sure the backend is running.' },
+            { status: 503 }
         );
     }
 }

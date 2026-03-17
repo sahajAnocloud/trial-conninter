@@ -1,42 +1,25 @@
 import { NextResponse } from 'next/server';
-import { writeClient } from '../../../sanity/lib/client';
 
-export async function POST(req: Request) {
+export async function POST(request: Request) {
     try {
-        const { email } = await req.json();
-
-        if (!email || typeof email !== 'string') {
-            return NextResponse.json({ error: 'A valid email is required.' }, { status: 400 });
-        }
-
-        const trimmedEmail = email.trim().toLowerCase();
-
-        // Basic email format check
-        const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-        if (!emailRegex.test(trimmedEmail)) {
-            return NextResponse.json({ error: 'Invalid email format.' }, { status: 400 });
-        }
-
-        // Check for duplicates
-        const existing = await writeClient.fetch(
-            `*[_type == "subscriber" && email == $email][0]{ _id }`,
-            { email: trimmedEmail }
-        );
-
-        if (existing) {
-            return NextResponse.json({ error: 'This email is already subscribed.' }, { status: 409 });
-        }
-
-        // Create the subscriber document
-        await writeClient.create({
-            _type: 'subscriber',
-            email: trimmedEmail,
-            subscribedAt: new Date().toISOString(),
+        const body = await request.json();
+        
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const res = await fetch(`${backendUrl}/api/newsletter`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
         });
 
-        return NextResponse.json({ success: true });
-    } catch (error) {
-        console.error('Newsletter subscribe error:', error);
-        return NextResponse.json({ error: 'Internal Server Error' }, { status: 500 });
+        const data = await res.json();
+        
+        if (!res.ok) {
+            return NextResponse.json({ error: data.message || 'Failed to subscribe' }, { status: res.status });
+        }
+
+        return NextResponse.json(data);
+    } catch (err) {
+        console.error('Error proxying newsletter request:', err);
+        return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

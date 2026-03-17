@@ -1,13 +1,8 @@
 import { NextResponse } from 'next/server';
 
-interface SignInRequest {
-    identifier: string;
-    password: string;
-}
-
 export async function POST(request: Request) {
     try {
-        const body: SignInRequest = await request.json();
+        const body = await request.json();
         const { identifier, password } = body;
 
         if (!identifier || !password) {
@@ -17,27 +12,30 @@ export async function POST(request: Request) {
             );
         }
 
-        // TODO: Implement actual authentication with database
-        // For now, mock authentication
-        console.log('Sign in attempt:', { identifier });
-
-        // Mock successful sign in
-        const token = 'mock-token-' + Date.now();
-
-        return NextResponse.json({
-            success: true,
-            token,
-            user: {
-                id: 'user-' + Date.now(),
-                identifier,
-                displayName: 'User Name',
-            },
+        // Forward to the Node.js backend
+        // The backend uses "email" field for login
+        const backendRes = await fetch('http://localhost:5000/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ email: identifier, password }),
         });
+
+        const data = await backendRes.json();
+
+        if (!backendRes.ok) {
+            return NextResponse.json(
+                { error: data.message || 'Invalid email or password' },
+                { status: backendRes.status }
+            );
+        }
+
+        return NextResponse.json(data, { status: 200 });
+
     } catch (err) {
-        console.error('Sign in error:', err);
+        console.error('Sign in proxy error:', err);
         return NextResponse.json(
-            { error: 'Internal server error' },
-            { status: 500 }
+            { error: 'Unable to connect to the server. Please make sure the backend is running.' },
+            { status: 503 }
         );
     }
 }

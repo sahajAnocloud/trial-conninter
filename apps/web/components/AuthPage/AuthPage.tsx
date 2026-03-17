@@ -108,8 +108,8 @@ export default function AuthPage() {
             const data = await res.json();
             localStorage.setItem('conninter_token', data.token);
 
-            // Mock successful sign in - redirect to dashboard
-            router.push('/dashboard');
+            // Full reload so AuthContext re-reads the fresh token from localStorage
+            window.location.href = '/dashboard';
         } catch (err) {
             setError(err instanceof Error ? err.message : 'An error occurred');
         } finally {
@@ -142,8 +142,8 @@ export default function AuthPage() {
             const data = await res.json();
             localStorage.setItem('conninter_token', data.token);
 
-            // Mock successful sign up - redirect to dashboard
-            router.push('/dashboard');
+            // Full reload so AuthContext re-reads the fresh token from localStorage
+            window.location.href = '/dashboard';
         } catch (err) {
             setError(err instanceof Error ? err.message : 'An error occurred');
         } finally {
@@ -274,12 +274,17 @@ export default function AuthPage() {
 
                             <div className={styles.divider}>OR</div>
 
-                            <button type="button" className={styles.socialBtn} disabled={loading}>
+                            <a
+                                href={`https://wa.me/${process.env.NEXT_PUBLIC_WHATSAPP_NUMBER || '919876543210'}?text=${encodeURIComponent('Hi Conninter! I want to sign in to my account. Please assist me.')}`}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                className={styles.socialBtn}
+                            >
                                 <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
                                     <path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.974.529 1.961.812 3.149.813 3.181 0 5.767-2.585 5.767-5.766 0-3.181-2.587-5.765-5.767-5.765zm3.374 8.203c-.147.414-.744.757-1.025.77-.323.015-.739.045-1.121-.144l-.087-.043c-1.397-.686-2.316-2.102-2.386-2.196-.07-.094-.567-.754-.567-1.442 0-.688.361-1.026.491-1.166.13-.14.28-.175.373-.175h.262c.084 0 .197-.031.291.196.114.275.39.95.424 1.02.034.07.056.152.012.242-.045.09-.074.152-.148.243-.074.093-.153.208-.218.269-.074.068-.152.142-.066.291.086.148.383.633.821 1.023.564.502 1.037.658 1.186.732.148.075.234.062.321-.038.087-.1.373-.434.472-.584.099-.151.198-.126.335-.075.137.05.867.411 1.018.486.15.075.25.111.285.174.035.063.035.364-.112.778zM12 2C6.477 2 2 6.477 2 12c0 1.891.524 3.662 1.435 5.176L2 22l5.011-1.315c1.472.846 3.176 1.315 4.989 1.315 5.523 0 10-4.477 10-10S17.523 2 12 2zm0 18c-1.63 0-3.156-.47-4.444-1.276l-.319-.199-2.983.782.796-2.911-.218-.348C4.033 14.851 3.5 13.487 3.5 12c0-4.687 3.813-8.5 8.5-8.5s8.5 3.813 8.5 8.5-3.813 8.5-8.5 8.5z" />
                                 </svg>
                                 Sign in with WhatsApp
-                            </button>
+                            </a>
                         </form>
                     )}
 

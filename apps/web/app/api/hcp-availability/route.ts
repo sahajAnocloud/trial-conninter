@@ -1,35 +1,43 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
 
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { hospital_id, department, hcp_name, available_date, available_time } = body || {};
+        
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const res = await fetch(`${backendUrl}/api/hcp-availability`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
 
-        if (!hospital_id || !department || !hcp_name || !available_date || !available_time) {
-            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        const data = await res.json();
+        
+        if (!res.ok) {
+            return NextResponse.json({ error: data.message || 'Failed to add HCP availability' }, { status: res.status });
         }
 
-        const db = getDb();
-        const stmt = db.prepare(
-            'INSERT INTO hcp_availability (hospital_id, department, hcp_name, available_date, available_time) VALUES (?, ?, ?, ?, ?)'
-        );
-        const result = stmt.run(hospital_id, department, hcp_name, available_date, available_time);
-
-        return NextResponse.json({ success: true, id: result.lastInsertRowid });
+        return NextResponse.json(data);
     } catch (err) {
-        console.error('Error adding HCP availability', err);
+        console.error('Error proxying HCP availability request:', err);
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
 
 export async function GET() {
     try {
-        const db = getDb();
-        const rows = db.prepare('SELECT * FROM hcp_availability ORDER BY available_date, available_time').all();
-        return NextResponse.json(rows);
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const res = await fetch(`${backendUrl}/api/hcp-availability`);
+
+        const data = await res.json();
+        
+        if (!res.ok) {
+            return NextResponse.json({ error: data.message || 'Failed to fetch HCP availability' }, { status: res.status });
+        }
+
+        return NextResponse.json(data);
     } catch (err) {
-        console.error('Error fetching HCP availability', err);
+        console.error('Error proxying HCP availability fetch:', err);
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }

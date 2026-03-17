@@ -1,24 +1,25 @@
 import { NextResponse } from 'next/server';
-import { getDb } from '@/lib/db';
 
 export async function POST(request: Request) {
     try {
         const body = await request.json();
-        const { name, email, phone, company, message } = body || {};
+        
+        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const res = await fetch(`${backendUrl}/api/leads`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(body)
+        });
 
-        if (!name || !email || !phone || !company) {
-            return NextResponse.json({ error: 'Missing required fields' }, { status: 400 });
+        const data = await res.json();
+        
+        if (!res.ok) {
+            return NextResponse.json({ error: data.message || 'Failed to save lead' }, { status: res.status });
         }
 
-        const db = getDb();
-        const stmt = db.prepare(
-            'INSERT INTO leads (name, email, phone, company, message) VALUES (?, ?, ?, ?, ?)'
-        );
-        const result = stmt.run(name, email, phone, company, message || null);
-
-        return NextResponse.json({ success: true, id: result.lastInsertRowid });
+        return NextResponse.json(data);
     } catch (err) {
-        console.error('Error saving lead', err);
+        console.error('Error proxying lead request:', err);
         return NextResponse.json({ error: 'Internal server error' }, { status: 500 });
     }
 }
