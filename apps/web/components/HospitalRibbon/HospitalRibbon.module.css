@@ -183,220 +183,130 @@
 /* ── Individual Hospital Card ── */
 .card {
     display: flex;
-    align-items: stretch;
-    gap: 16px;
+    flex-direction: column;
     background: #ffffff;
     border: 1px solid var(--neutral-200);
     box-shadow: var(--shadow-sm);
     border-radius: 18px;
-    padding: 14px 18px;
-    white-space: nowrap;
+    white-space: normal;
     flex-shrink: 0;
-    cursor: pointer;
-    width: 340px;
+    width: 330px;
     transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
     overflow: hidden;
     position: relative;
+    padding: 0;
+    gap: 0;
+    cursor: pointer;
 }
 
 .card:hover {
-    background: var(--neutral-50);
+    background: #ffffff;
     border-color: var(--brand-primary);
     transform: translateY(-3px);
     box-shadow: var(--shadow-md);
 }
 
-.card:hover .cardImage {
-    transform: scale(1.1);
-}
-
-/* ── Left column: avatar + badges stacked vertically ── */
-.cardLeft {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: 6px;
-    flex-shrink: 0;
-}
-
-.cardAvatar {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 14px;
-    font-weight: 800;
-    color: white;
-    flex-shrink: 0;
+.cardHeader {
     position: relative;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
-    z-index: 2;
-}
-
-.slotPulse {
-    position: absolute;
-    top: -4px;
-    right: -4px;
-    width: 12px;
-    height: 12px;
-    background: #10b981;
-    border: 2px solid #ffffff;
-    border-radius: 50%;
-}
-
-.slotPulse::after {
-    content: '';
-    position: absolute;
-    inset: -2px;
-    border-radius: 50%;
-    border: 2px solid #10b981;
-    animation: pulse 2s infinite;
-}
-
-@keyframes pulse {
-    0% {
-        transform: scale(1);
-        opacity: 1;
-    }
-
-    100% {
-        transform: scale(3);
-        opacity: 0;
-    }
-}
-
-.cardBody {
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-    flex: 1;
-    min-width: 0;
-    white-space: normal;
-}
-
-.cardName {
-    font-size: 14px;
-    font-weight: 700;
-    color: var(--neutral-900);
-    margin: 0;
-    white-space: normal;
-    line-height: 1.25;
-}
-
-.cardCity {
-    font-size: 11px;
-    color: var(--neutral-500);
-    margin: 0;
-    white-space: normal;
-}
-
-/* ── Hospital image on the right side of card ── */
-.cardImage {
+    height: 160px;
     width: 100%;
-    height: 100%;
-    object-fit: cover;
-    display: block;
-    transition: transform 0.4s ease;
-}
-
-.cardImagePlaceholder {
-    width: 85px;
-    min-width: 85px;
-    border-radius: 12px;
-    align-self: stretch;
-    flex-shrink: 0;
-    background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
-    display: flex;
-    align-items: center;
-    justify-content: center;
     overflow: hidden;
-    position: relative;
-    border: 1px solid rgba(0, 0, 0, 0.05);
+    background: var(--neutral-100);
 }
 
-.cardImagePlaceholder svg {
-    opacity: 0.35;
-    width: 28px;
-    height: 28px;
-    color: #6366f1;
+.cardImageBlurred {
+    object-fit: cover;
+    filter: blur(4px) brightness(0.65);
+    transition: transform 0.4s ease, filter 0.4s ease;
 }
 
-.cardBadgeRow {
+.card:hover .cardImageBlurred {
+    transform: scale(1.05);
+    filter: blur(3px) brightness(0.8);
+}
+
+.cardImageOverlay {
+    position: absolute;
+    inset: 0;
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 3px;
-}
-
-.cardTier {
-    font-size: 9px;
-    font-weight: 800;
-    text-transform: uppercase;
-    letter-spacing: 0.05em;
-    padding: 3px 6px;
-    border-radius: 6px;
-    margin-left: 0;
-    min-width: 54px;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
     justify-content: center;
-}
-
-.cardTier[data-tier="Premium"] {
-    background: #e0f2fe;
-    color: #0369a1;
-    border: 1px solid #bae6fd;
-}
-
-.cardTier[data-tier="Partner"] {
-    background: #f0fdf4;
-    color: #15803d;
-    border: 1px solid #bbf7d0;
-}
-
-.hospitalStatus {
-    font-size: 9px;
+    color: #ffffff;
     font-weight: 800;
+    font-size: 15px;
+    letter-spacing: 1.5px;
     text-transform: uppercase;
-    padding: 2px 6px;
-    border-radius: 6px;
-    letter-spacing: 0.05em;
-    min-width: 54px;
-    text-align: center;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.6);
+    z-index: 1;
+    gap: 12px;
 }
 
-.hospitalStatus[data-status="Empaneled"] {
-    background: #eff6ff;
-    color: #1d4ed8;
-    border: 1px solid #dbeafe;
+.overlayIcon {
+    opacity: 0.9;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.5));
 }
 
-.hospitalStatus[data-status="Upcoming"] {
-    background: #f5f3ff;
-    color: #6d28d9;
-    border: 1px solid #ede9fe;
-}
-
-.cardMeta {
-    position: absolute;
-    bottom: 10px;
-    left: 70px;
-    right: 110px;
-    z-index: 10;
+.cardContent {
+    padding: 24px 20px;
     display: flex;
-    justify-content: center;
-    pointer-events: none;
-    white-space: nowrap;
+    flex-direction: column;
+    flex: 1;
 }
 
-.card:hover .cardMeta {
-    pointer-events: auto;
+.cardBadge {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--brand-primary);
+    background: rgba(0, 51, 153, 0.08);
+    padding: 6px 12px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    align-self: flex-start;
+    margin-bottom: 16px;
+    letter-spacing: 0.25px;
+}
+
+.cardHeadline {
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--neutral-900);
+    line-height: 1.35;
+    margin: 0 0 10px 0;
+    font-family: var(--font-primary);
+}
+
+.cardDescription {
+    font-size: 13px;
+    color: var(--neutral-600);
+    line-height: 1.6;
+    margin: 0 0 24px 0;
+    flex-grow: 1;
+}
+
+.cardButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px 16px;
+    background: #003399;
+    color: #ffffff;
+    font-size: 12px;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    border-radius: 10px;
+    text-decoration: none;
+    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    border: none;
+}
+
+.cardButton:hover {
+    background: #002a80;
+    box-shadow: 0 6px 16px rgba(0, 51, 153, 0.25);
+    transform: translateY(-2px);
 }
 
 /* ── Tagline between ribbon and View All button ── */
@@ -444,42 +354,6 @@
     background: linear-gradient(270deg, transparent, #10b981);
 }
 
-.gatedOverlay {
-    opacity: 0;
-    transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
-    transform: translateY(12px) scale(0.9);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.card:hover .gatedOverlay {
-    opacity: 1;
-    transform: translateY(0) scale(1);
-}
-
-.signupLock {
-    font-size: 9px;
-    font-weight: 700;
-    color: white;
-    background: #003399;
-    padding: 4px 10px;
-    border-radius: 8px;
-    text-decoration: none;
-    display: flex;
-    align-items: center;
-    gap: 4px;
-    white-space: nowrap;
-    box-shadow: 0 4px 12px rgba(0, 51, 153, 0.3);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    transition: background 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
-}
-
-.signupLock:hover {
-    background: #002a80;
-    transform: translateY(-2px);
-    box-shadow: 0 10px 25px rgba(0, 51, 153, 0.4);
-}
 
 /* ── Filtered Results ── */
 .resultGrid {
