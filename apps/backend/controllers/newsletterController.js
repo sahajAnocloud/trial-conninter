@@ -23,4 +23,14 @@ const subscribe = async (req, res) => {
   }
 };
 
-module.exports = { subscribe };
+// GET /api/newsletter (For Admin Dashboard)
+const getAllSubscriptions = async (req, res) => {
+  try {
+    const subscriptions = await NewsletterSubscription.find().sort({ createdAt: -1 });
+    res.status(200).json(subscriptions);
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to fetch subscriptions' });
+  }
+};
+
+module.exports = { subscribe, getAllSubscriptions };

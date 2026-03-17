@@ -33,8 +33,8 @@ export default function VisitsPage() {
 
             {/* Filter tabs */}
             <div className={styles.tabs}>
-                {['All', 'Upcoming', 'Completed', 'Cancelled'].map((t) => (
-                    <button key={t} className={styles.tab}>{t}</button>
+                {['All', 'Upcoming', 'Completed', 'Cancelled'].map((t, i) => (
+                    <button key={t} className={`${styles.tab} ${i === 0 ? styles.tabActive : ''}`}>{t}</button>
                 ))}
             </div>
 

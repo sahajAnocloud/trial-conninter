@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './LeadModal.module.css';
 import { useLeadModal } from '@/context/LeadModalContext';
+import { useAuth } from '@/context/AuthContext';
 
 interface FormData {
     name: string;
@@ -14,6 +15,7 @@ interface FormData {
 
 export default function LeadModal() {
     const { close } = useLeadModal();
+    const { user } = useAuth();
     const [form, setForm] = useState<FormData>({
         name: '',
         email: '',
@@ -21,6 +23,18 @@ export default function LeadModal() {
         company: '',
         message: ''
     });
+
+    useEffect(() => {
+        if (user) {
+            setForm(prev => ({
+                ...prev,
+                name: user.name || prev.name,
+                email: user.email || prev.email,
+                phone: user.phone || prev.phone
+            }));
+        }
+    }, [user]);
+
     const [errors, setErrors] = useState<Partial<FormData>>({});
     const [submitting, setSubmitting] = useState(false);
     const [success, setSuccess] = useState(false);

@@ -23,7 +23,8 @@ const sendWelcomeEmail = async (user) => {
         <hr style="border:none;border-top:1px solid #e5e7eb;margin:20px 0;" />
         <p style="color:#374151;"><strong>— The Conninter Team</strong></p>
       </div>`,
-  });
+  }).then(() => console.log(`📧 Welcome email sent to ${user.email}`))
+    .catch(err => console.error(`❌ Welcome email FAILED to ${user.email}:`, err.message));
 };
 
 // ── Contact Notification (to admin) ─────────────────────────────────────────
@@ -43,7 +44,8 @@ const sendContactNotification = async (contact) => {
         </table>
         <p style="color:#6b7280;font-size:13px;margin-top:20px;">Submitted: ${new Date().toLocaleString('en-IN')}</p>
       </div>`,
-  });
+  }).then(() => console.log(`📬 Contact notification sent to admin: ${process.env.ADMIN_EMAIL}`))
+    .catch(err => console.error(`❌ Contact notification FAILED:`, err.message));
 };
 
 // ── Booking Confirmation (admin + user) ───────────────────────────────────────
@@ -65,7 +67,8 @@ const sendBookingConfirmation = async (booking) => {
           <tr style="background:#f9fafb;"><td style="padding:8px;font-weight:bold;">Department</td><td style="padding:8px;color:#6b7280;">${booking.department}</td></tr>
         </table>
       </div>`,
-  });
+  }).then(() => console.log(`🏥 Booking notification sent to admin: ${process.env.ADMIN_EMAIL}`))
+    .catch(err => console.error(`❌ Booking notification FAILED:`, err.message));
 
   // User confirmation email
   if (booking.email) {
@@ -88,4 +91,50 @@ const sendBookingConfirmation = async (booking) => {
   }
 };
 
-module.exports = { sendWelcomeEmail, sendContactNotification, sendBookingConfirmation };
+// ── Meeting Notification (to admin) ──────────────────────────────────────────
+const sendMeetingNotification = async (meeting) => {
+  await transporter.sendMail({
+    from: `"Conninter Website" <${process.env.EMAIL_USER}>`,
+    to: process.env.ADMIN_EMAIL,
+    subject: `🗓️ New Meeting Request — ${meeting.user_name}`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:30px;border:1px solid #e5e7eb;border-radius:8px;">
+        <h2 style="color:#1a56db;">New Meeting Requested</h2>
+        <table style="width:100%;border-collapse:collapse;">
+          <tr><td style="padding:8px;font-weight:bold;">Requested By</td><td style="padding:8px;color:#6b7280;">${meeting.user_name}</td></tr>
+          <tr style="background:#f9fafb;"><td style="padding:8px;font-weight:bold;">Meeting With</td><td style="padding:8px;color:#6b7280;">${meeting.meeting_with}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Date & Time</td><td style="padding:8px;color:#6b7280;">${meeting.requested_date} at ${meeting.requested_time}</td></tr>
+          <tr style="background:#f9fafb;"><td style="padding:8px;font-weight:bold;">Contact Method</td><td style="padding:8px;color:#6b7280;">${meeting.contact_method}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Phone/Email</td><td style="padding:8px;color:#6b7280;">${meeting.user_phone} / ${meeting.user_email}</td></tr>
+        </table>
+        <p style="color:#6b7280;font-size:13px;margin-top:20px;">Notes: ${meeting.notes || 'None'}</p>
+      </div>`,
+  });
+};
+
+// ── HCP Availability Registration (to admin) ──────────────────────────────────
+const sendHcpNotification = async (hcp) => {
+  await transporter.sendMail({
+    from: `"Conninter Website" <${process.env.EMAIL_USER}>`,
+    to: process.env.ADMIN_EMAIL,
+    subject: `👨‍⚕️ New HCP Availability Registered — ${hcp.hcp_name}`,
+    html: `
+      <div style="font-family:Arial,sans-serif;max-width:600px;margin:auto;padding:30px;border:1px solid #e5e7eb;border-radius:8px;">
+        <h2 style="color:#1a56db;">HCP Availability Added</h2>
+        <table style="width:100%;border-collapse:collapse;">
+          <tr><td style="padding:8px;font-weight:bold;">HCP Name</td><td style="padding:8px;color:#6b7280;">${hcp.hcp_name}</td></tr>
+          <tr style="background:#f9fafb;"><td style="padding:8px;font-weight:bold;">Department</td><td style="padding:8px;color:#6b7280;">${hcp.department}</td></tr>
+          <tr><td style="padding:8px;font-weight:bold;">Available Date</td><td style="padding:8px;color:#6b7280;">${hcp.available_date}</td></tr>
+          <tr style="background:#f9fafb;"><td style="padding:8px;font-weight:bold;">Available Time</td><td style="padding:8px;color:#6b7280;">${hcp.available_time}</td></tr>
+        </table>
+      </div>`,
+  });
+};
+
+module.exports = { 
+  sendWelcomeEmail, 
+  sendContactNotification, 
+  sendBookingConfirmation,
+  sendMeetingNotification,
+  sendHcpNotification
+};

@@ -40,7 +40,7 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
     }, [menuOpen]);
 
     return (
-        <header className={`${styles.header} ${scrolled || alwaysSolid ? styles.scrolled : ''}`}>
+        <header className={`${styles.header} ${scrolled || alwaysSolid ? styles.scrolled : ''} ${user ? styles.signedIn : ''}`}>
             <nav className={styles.nav}>
                 <div className={styles.inner}>
                     {/* Logo */}

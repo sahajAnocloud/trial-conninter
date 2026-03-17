@@ -3,6 +3,19 @@
 import { useState } from 'react';
 import Link from 'next/link';
 import { useAuth } from '@/context/AuthContext';
+import { 
+    Calendar, 
+    Truck, 
+    CheckCircle2, 
+    Bell, 
+    Hospital, 
+    User, 
+    ClipboardList, 
+    Search, 
+    ArrowRight,
+    Sparkles
+} from 'lucide-react';
+import Navbar from '@/components/Navbar/Navbar';
 import styles from './page.module.css';
 
 const DAYS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
@@ -22,10 +35,10 @@ const EVENTS: Record<number, { title: string; time: string; type: 'vms' | 'dms';
 };
 
 const QUICK_ACTIONS = [
-    { icon: '🏥', label: 'Book Hospital Visit', desc: 'Schedule a visit to any partner hospital', href: '/hospitals', accent: 'blue' },
-    { icon: '🚚', label: 'Track Delivery', desc: 'Check status of your medical deliveries', href: '/dashboard', accent: 'green' },
-    { icon: '👨‍⚕️', label: 'Find HCP', desc: 'Browse available healthcare professionals', href: '/dashboard/hcp-availability', accent: 'blue' },
-    { icon: '📋', label: 'My Reports', desc: 'View your visit history and reports', href: '/dashboard', accent: 'green' },
+    { icon: <Hospital size={24} />, label: 'Book Hospital Visit', desc: 'Schedule a visit to any partner hospital', href: '/hospitals', accent: 'blue' },
+    { icon: <Truck size={24} />, label: 'Track Delivery', desc: 'Check status of your medical deliveries', href: '/dashboard', accent: 'green' },
+    { icon: <Search size={24} />, label: 'Find HCP', desc: 'Browse available healthcare professionals', href: '/dashboard/hcp-availability', accent: 'blue' },
+    { icon: <ClipboardList size={24} />, label: 'My Reports', desc: 'View your visit history and reports', href: '/dashboard', accent: 'green' },
 ];
 
 export default function DashboardPage() {
@@ -50,14 +63,19 @@ export default function DashboardPage() {
     };
 
     return (
-        <div className={styles.page}>
+        <>
+            <Navbar alwaysSolid={true} />
+            <div className={styles.page}>
 
             {/* ── Hero Banner ── */}
             <div className={styles.heroBanner}>
                 <div className={styles.heroContent}>
-                    <span className={styles.heroEyebrow}>● DASHBOARD</span>
+                    <div className={styles.heroTag}>
+                        <Sparkles size={14} className={styles.sparkleIcon} />
+                        <span>DASHBOARD OVERVIEW</span>
+                    </div>
                     <h1 className={styles.heroTitle}>
-                        {greeting()}, {user?.name ?? 'there'} 👋
+                        {greeting()}, <span className="gradient-text-cyan">{user?.name ?? 'there'}</span>
                     </h1>
                     <p className={styles.heroSubtitle}>
                         Here's your healthcare coordination overview for today.
@@ -65,10 +83,12 @@ export default function DashboardPage() {
                 </div>
                 <div className={styles.heroActions}>
                     <Link href="/hospitals" className="btn-primary">
-                        ➕ Book Hospital Visit
+                        <Hospital size={18} />
+                        Book Hospital Visit
                     </Link>
                     <Link href="/dashboard/hcp-availability" className={styles.heroSecondaryBtn}>
-                        👨‍⚕️ Available HCPs
+                        <User size={18} />
+                        Available HCPs
                     </Link>
                 </div>
                 <div className={styles.heroBg} aria-hidden="true" />
@@ -77,10 +97,10 @@ export default function DashboardPage() {
             {/* ── Stats Row ── */}
             <div className={styles.statsRow}>
                 {[
-                    { label: 'Upcoming Visits', value: '3', icon: '📅', accent: 'blue', trend: '+2 this week' },
-                    { label: 'Deliveries This Month', value: '7', icon: '🚚', accent: 'green', trend: '3 in transit' },
-                    { label: 'Completed', value: '28', icon: '✅', accent: 'navy', trend: 'All time' },
-                    { label: 'Notifications', value: '3', icon: '🔔', accent: 'gold', trend: '2 unread' },
+                    { label: 'Upcoming Visits', value: '3', icon: <Calendar size={24} />, accent: 'blue', trend: '+2 this week' },
+                    { label: 'Deliveries This Month', value: '7', icon: <Truck size={24} />, accent: 'green', trend: '3 in transit' },
+                    { label: 'Completed', value: '28', icon: <CheckCircle2 size={24} />, accent: 'navy', trend: 'All time' },
+                    { label: 'Notifications', value: '3', icon: <Bell size={24} />, accent: 'gold', trend: '2 unread' },
                 ].map((s) => (
                     <div key={s.label} className={`${styles.statCard} ${styles[`stat_${s.accent}`]}`}>
                         <div className={styles.statIconBox}>{s.icon}</div>
@@ -139,7 +159,9 @@ export default function DashboardPage() {
 
                     {selectedEvents.length === 0 ? (
                         <div className={styles.noEvents}>
-                            <div className={styles.noEventsIcon}>📭</div>
+                            <div className={styles.noEventsIcon}>
+                                <ClipboardList size={48} strokeWidth={1} />
+                            </div>
                             <p className={styles.noEventsText}>No appointments scheduled for this day.</p>
                             <Link href="/hospitals" className="btn-primary" style={{ fontSize: 14, padding: '10px 22px' }}>
                                 Book a Hospital Visit
@@ -178,12 +200,13 @@ export default function DashboardPage() {
                                 <h4 className={styles.quickLabel}>{a.label}</h4>
                                 <p className={styles.quickDesc}>{a.desc}</p>
                             </div>
-                            <span className={styles.quickArrow}>→</span>
+                            <ArrowRight className={styles.quickArrow} size={20} />
                         </Link>
                     ))}
                 </div>
             </div>
 
         </div>
+        </>
     );
 }

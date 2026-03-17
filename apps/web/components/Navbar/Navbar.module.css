@@ -30,6 +30,11 @@
     border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+.header.signedIn {
+    background: var(--brand-primary);
+    box-shadow: 0 4px 25px rgba(0, 51, 153, 0.15);
+}
+
 .header.scrolled .nav {
     padding: 0px 0;
 }

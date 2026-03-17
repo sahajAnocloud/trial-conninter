@@ -1,7 +1,8 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './BookingForm.module.css';
+import { useAuth } from '@/context/AuthContext';
 
 interface BookingFormProps {
     hospitalName: string;
@@ -9,6 +10,7 @@ interface BookingFormProps {
 }
 
 export default function BookingForm({ hospitalName, onClose }: BookingFormProps) {
+    const { user } = useAuth();
     const [formData, setFormData] = useState({
         name: '',
         email: '',
@@ -18,6 +20,18 @@ export default function BookingForm({ hospitalName, onClose }: BookingFormProps)
         date: '',
         message: ''
     });
+
+    useEffect(() => {
+        if (user) {
+            setFormData(prev => ({
+                ...prev,
+                name: user.name || prev.name,
+                email: user.email || prev.email,
+                phone: user.phone || prev.phone
+            }));
+        }
+    }, [user]);
+
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState(false);

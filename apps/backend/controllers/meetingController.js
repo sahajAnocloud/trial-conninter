@@ -1,4 +1,5 @@
 const MeetingRequest = require('../models/MeetingRequest');
+const { sendMeetingNotification } = require('../utils/mailer');
 
 // POST /api/meeting-requests
 const createMeetingRequest = async (req, res) => {
@@ -21,10 +22,23 @@ const createMeetingRequest = async (req, res) => {
       message: 'Meeting request submitted successfully',
       meetingRequest
     });
+
+    // Notify Admin (Async)
+    sendMeetingNotification(meetingRequest).catch(err => console.error('Email notification failed:', err));
   } catch (error) {
     console.error('Meeting request error:', error);
     res.status(500).json({ success: false, message: 'Server error. Please try again.' });
   }
 };
 
-module.exports = { createMeetingRequest };
+// GET /api/meeting-requests (For Admin Dashboard)
+const getAllMeetings = async (req, res) => {
+  try {
+    const meetings = await MeetingRequest.find().sort({ createdAt: -1 });
+    res.status(200).json(meetings);
+  } catch (error) {
+    res.status(500).json({ success: false, message: 'Failed to fetch meetings' });
+  }
+};
+
+module.exports = { createMeetingRequest, getAllMeetings };

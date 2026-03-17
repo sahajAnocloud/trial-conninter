@@ -2,12 +2,13 @@
   "name": "conninter",
   "private": true,
   "workspaces": [
-    "apps/web"
+    "apps/web",
+    "apps/backend"
   ],
   "scripts": {
-    "dev": "npm --workspace=apps/web run dev",
-    "build": "npm --workspace=apps/web run build",
-    "lint": "npm --workspace=apps/web run lint"
+    "dev": "node scripts/dev.js",
+    "build": "npm run build --workspaces",
+    "lint": "npm run lint --workspaces"
   },
   "devDependencies": {
     "typescript": "^5.3.3"

@@ -1,4 +1,5 @@
 const HcpAvailability = require('../models/HcpAvailability');
+const { sendHcpNotification } = require('../utils/mailer');
 
 // POST /api/hcp-availability
 const addAvailability = async (req, res) => {
@@ -18,6 +19,9 @@ const addAvailability = async (req, res) => {
       message: 'HCP availability added successfully',
       availability
     });
+
+    // Notify Admin (Async)
+    sendHcpNotification(availability).catch(err => console.error('Email notification failed:', err));
   } catch (error) {
     console.error('HCP Availability error:', error);
     res.status(500).json({ success: false, message: 'Server error. Please try again.' });

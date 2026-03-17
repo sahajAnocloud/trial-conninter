@@ -6,16 +6,15 @@
 :root {
   /* Brand Colors – Conninter Navy & Neon */
   --brand-primary: #003399;
-  --brand-primary-dark: #002277;
-  --brand-primary-light: #1a5bcc;
+  --brand-primary-dark: #001a4d;
+  --brand-primary-light: #0055ff;
   --brand-secondary: #A4D65E;
-  /* Modern Healthcare Green */
-  --brand-secondary-dark: #8fc24d;
-  --brand-accent: #A4D65E;
-  --brand-warning: #f4a100;
-  --brand-error: #e84040;
+  --brand-accent: #00f2ff; /* Neon Cyan */
+  --brand-success: #3df06e;
+  --brand-warning: #ffb800;
+  --brand-error: #ff4d4d;
 
-  /* Neutral Palette */
+  /* Neutral Palette - Refined for Contrast */
   --neutral-0: #ffffff;
   --neutral-50: #f8fafc;
   --neutral-100: #f1f5f9;
@@ -26,36 +25,30 @@
   --neutral-600: #475569;
   --neutral-700: #334155;
   --neutral-800: #1e293b;
-  --neutral-900: #0a0a0a;
-  /* Black */
-  --neutral-950: #000000;
+  --neutral-900: #0f172a;
+  --neutral-950: #020617;
 
-  /* Gradients */
-  --gradient-hero: linear-gradient(135deg, #f0f4ff 0%, #ffffff 100%);
-  --gradient-card: linear-gradient(145deg, rgba(255, 255, 255, 1) 0%, rgba(248, 250, 252, 1) 100%);
-  --gradient-primary: linear-gradient(135deg, var(--brand-primary) 0%, var(--brand-primary-light) 100%);
-  --gradient-success: linear-gradient(135deg, var(--brand-secondary) 0%, #5cff3d 100%);
-  --gradient-cta: linear-gradient(135deg, #003399 0%, #1a5bcc 100%);
-  --gradient-hover: linear-gradient(135deg, #A4D65E 0%, #003399 100%);
+  /* Premium Gradients */
+  --gradient-premium: linear-gradient(135deg, #001a4d 0%, #003399 100%);
+  --gradient-neon: linear-gradient(135deg, #003399 0%, #00f2ff 100%);
+  --gradient-success: linear-gradient(135deg, #A4D65E 0%, #3df06e 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(255, 255, 255, 0.9) 0%, rgba(248, 250, 252, 0.9) 100%);
+  --gradient-glass: linear-gradient(135deg, rgba(255, 255, 255, 0.1) 0%, rgba(255, 255, 255, 0.05) 100%);
 
-  /* Shadows */
-  --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.04);
-  --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.06);
-  --shadow-md: 0 8px 24px rgba(0, 0, 0, 0.08);
-  --shadow-lg: 0 16px 48px rgba(0, 0, 0, 0.12);
-  --shadow-glow-blue: 0 0 40px rgba(0, 51, 153, 0.25);
-  --shadow-glow-green: 0 0 40px rgba(164, 214, 94, 0.35);
-  /* Soft Green Glow */
-  --shadow-glow-purple: 0 0 40px rgba(108, 92, 231, 0.25);
+  /* Neon Glows */
+  --glow-blue: 0 0 20px rgba(0, 51, 153, 0.3), 0 0 40px rgba(0, 85, 255, 0.15);
+  --glow-cyan: 0 0 20px rgba(0, 242, 255, 0.3), 0 0 40px rgba(0, 242, 255, 0.15);
+  --glow-green: 0 0 20px rgba(164, 214, 94, 0.3), 0 0 40px rgba(164, 214, 94, 0.15);
+  --glow-white: 0 0 20px rgba(255, 255, 255, 0.2);
 
   /* Glassmorphism */
-  --glass-bg: rgba(255, 255, 255, 0.75);
-  --glass-border: rgba(0, 0, 0, 0.08);
-  --glass-blur: blur(20px);
+  --glass-bg: rgba(255, 255, 255, 0.8);
+  --glass-border: rgba(255, 255, 255, 0.4);
+  --glass-blur: blur(12px);
 
   /* Typography */
   --font-primary: 'Montserrat', sans-serif;
-  --font-secondary: 'Montserrat', sans-serif;
+  --font-secondary: 'Inter', sans-serif;
 
   /* Spacing */
   --space-1: 4px;
@@ -305,6 +298,21 @@ select {
 /* Gradient Text */
 .gradient-text {
   background: linear-gradient(135deg, #003399 0%, #1a6aff 60%, #0a84ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.gradient-text-cyan {
+  background: linear-gradient(135deg, #00f2ff 0%, #00d4ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  filter: drop-shadow(0 0 8px rgba(0, 242, 255, 0.4));
+}
+
+.gradient-text-neon {
+  background: linear-gradient(135deg, #A4D65E 0%, #00f2ff 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;

@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import styles from './ScheduleMeetingModal.module.css';
 import { useScheduleMeetingModal } from '@/context/ScheduleMeetingModalContext';
+import { useAuth } from '@/context/AuthContext';
 
 interface FormData {
     name: string;
@@ -17,6 +18,7 @@ interface FormData {
 
 export default function ScheduleMeetingModal() {
     const { close } = useScheduleMeetingModal();
+    const { user } = useAuth();
     const [form, setForm] = useState<FormData>({
         name: '',
         email: '',
@@ -27,6 +29,18 @@ export default function ScheduleMeetingModal() {
         contactMethod: 'WhatsApp',
         message: ''
     });
+
+    useEffect(() => {
+        if (user) {
+            setForm(prev => ({
+                ...prev,
+                name: user.name || prev.name,
+                email: user.email || prev.email,
+                phone: user.phone || prev.phone
+            }));
+        }
+    }, [user]);
+
     const [errors, setErrors] = useState<Partial<FormData>>({});
     const [submissionError, setSubmissionError] = useState<string | null>(null);
     const [submitting, setSubmitting] = useState(false);
