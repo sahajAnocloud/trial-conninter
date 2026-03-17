@@ -15,7 +15,7 @@ const partners = [
         description: 'Customizing our neonatal and maternal care modules for their specialist staff.',
         imageText: 'COMING SOON',
         buttonText: 'GET UPDATES',
-        image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033842?w=400&h=400&fit=crop'
+        image: '/images/Hospital-Partners/Partner1.png'
     },
     {
         headline: 'Next-Gen Research Institute',
@@ -24,7 +24,7 @@ const partners = [
         description: 'Securely transferring decades of clinical trial data into the new ecosystem.',
         imageText: 'IN PROGRESS',
         buttonText: 'LEARN MORE ABOUT US',
-        image: 'https://images.pexels.com/photos/263402/pexels-photo-263402.jpeg'
+        image: '/images/Hospital-Partners/Partner2.png'
     },
     {
         headline: 'Advanced Pediatric Clinics',
@@ -33,7 +33,7 @@ const partners = [
         description: 'Running usability trials with pediatricians to refine the interface for maximum efficiency.',
         imageText: 'PARTNER ONBOARDING',
         buttonText: 'STAY TUNED',
-        image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1170&auto=format&fit=crop'
+        image: '/images/Hospital-Partners/Partner3.png'
     },
     {
         headline: 'National Cardiac Center',
@@ -42,7 +42,7 @@ const partners = [
         description: 'Training specialized staff and finalizing real-time telemetry integrations. Launching soon.',
         imageText: 'REVEALED SHORTLY',
         buttonText: 'GET UPDATES',
-        image: 'https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=400&h=400&fit=crop'
+        image: '/images/Hospital-Partners/Partner4.png'
     },
     {
         headline: 'Metropolitan Surgical Wing',
@@ -51,7 +51,7 @@ const partners = [
         description: 'Ensuring 100% compliance and zero-latency performance across operating theaters.',
         imageText: 'STAY TUNED',
         buttonText: 'LEARN MORE',
-        image: 'https://images.pexels.com/photos/668298/pexels-photo-668298.jpeg'
+        image: '/images/Hospital-Partners/Partner5.png'
     },
     {
         headline: 'Global Transplant Hospital',
@@ -60,43 +60,7 @@ const partners = [
         description: 'Initial architectural planning to support complex international logistics and data.',
         imageText: 'COMING SOON',
         buttonText: 'STAY TUNED',
-        image: 'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=400&h=400&fit=crop'
-    },
-    {
-        headline: 'Advanced Pediatric Clinics',
-        cities: ['Pune'],
-        badge: '🧒 UX Testing',
-        description: 'Running usability trials with pediatricians to refine the interface for maximum efficiency.',
-        imageText: 'PARTNER ONBOARDING',
-        buttonText: 'STAY TUNED',
-        image: 'https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b?q=80&w=1170&auto=format&fit=crop'
-    },
-    {
-        headline: 'National Cardiac Center',
-        cities: ['Kolkata'],
-        badge: '❤️ Go-Live Prep',
-        description: 'Training specialized staff and finalizing real-time telemetry integrations. Launching soon.',
-        imageText: 'REVEALED SHORTLY',
-        buttonText: 'GET UPDATES',
-        image: 'https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=400&h=400&fit=crop'
-    },
-    {
-        headline: 'Metropolitan Surgical Wing',
-        cities: ['Bengaluru', 'Hyderabad'],
-        badge: '⏱️ Final Audit',
-        description: 'Ensuring 100% compliance and zero-latency performance across operating theaters.',
-        imageText: 'STAY TUNED',
-        buttonText: 'LEARN MORE',
-        image: 'https://images.pexels.com/photos/668298/pexels-photo-668298.jpeg'
-    },
-    {
-        headline: 'Global Transplant Hospital',
-        cities: ['Chennai'],
-        badge: '🌍 Discovery Phase',
-        description: 'Initial architectural planning to support complex international logistics and data.',
-        imageText: 'COMING SOON',
-        buttonText: 'STAY TUNED',
-        image: 'https://images.unsplash.com/photo-1632833239869-a37e3a5806d2?w=400&h=400&fit=crop'
+        image: '/images/Hospital-Partners/Partner6.png'
     },
 ];
 

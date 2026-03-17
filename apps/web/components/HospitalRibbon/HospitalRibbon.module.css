@@ -184,14 +184,15 @@
 .card {
     display: flex;
     flex-direction: column;
-    background: #ffffff;
-    border: 1px solid var(--neutral-200);
-    box-shadow: var(--shadow-sm);
-    border-radius: 18px;
+    background: rgba(255, 255, 255, 0.95);
+    backdrop-filter: blur(8px);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 20px rgba(13, 35, 102, 0.05);
+    border-radius: 20px;
     white-space: normal;
     flex-shrink: 0;
-    width: 330px;
-    transition: background 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+    width: 320px;
+    transition: all 0.4s cubic-bezier(0.165, 0.84, 0.44, 1);
     overflow: hidden;
     position: relative;
     padding: 0;
@@ -202,8 +203,8 @@
 .card:hover {
     background: #ffffff;
     border-color: var(--brand-primary);
-    transform: translateY(-3px);
-    box-shadow: var(--shadow-md);
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: 0 12px 40px rgba(13, 35, 102, 0.12);
 }
 
 .cardHeader {
@@ -255,17 +256,41 @@
 }
 
 .cardBadge {
-    font-size: 11px;
-    font-weight: 700;
+    font-size: 10px;
+    font-weight: 800;
     color: var(--brand-primary);
-    background: rgba(0, 51, 153, 0.08);
+    background: rgba(0, 51, 153, 0.06);
     padding: 6px 12px;
     border-radius: 8px;
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    margin-bottom: 16px;
-    letter-spacing: 0.25px;
+    margin-bottom: 12px;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    position: relative;
+    overflow: hidden;
+}
+
+.cardBadge::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 200%;
+    height: 100%;
+    background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.4),
+        transparent
+    );
+    animation: marqueeShimmer 3s infinite;
+}
+
+@keyframes marqueeShimmer {
+    0% { transform: translateX(-150%) skewX(-20deg); }
+    100% { transform: translateX(150%) skewX(-20deg); }
 }
 
 .cardHeadline {
@@ -291,22 +316,23 @@
     justify-content: center;
     width: 100%;
     padding: 12px 16px;
-    background: #003399;
+    background: linear-gradient(135deg, #003399 0%, #0044cc 100%);
     color: #ffffff;
     font-size: 12px;
     font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.5px;
-    border-radius: 10px;
+    letter-spacing: 1px;
+    border-radius: 12px;
     text-decoration: none;
-    transition: background 0.2s ease, box-shadow 0.2s ease, transform 0.2s ease;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
     border: none;
+    box-shadow: 0 4px 12px rgba(0, 51, 153, 0.15);
 }
 
 .cardButton:hover {
-    background: #002a80;
-    box-shadow: 0 6px 16px rgba(0, 51, 153, 0.25);
     transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 51, 153, 0.25);
+    background: linear-gradient(135deg, #0044cc 0%, #0055ee 100%);
 }
 
 /* ── Tagline between ribbon and View All button ── */
