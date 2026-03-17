@@ -9,9 +9,8 @@ import { useScrollAnimation } from '@/hooks/useScrollAnimation';
 
 export default function PartnersPage() {
     const { open } = useLeadModal();
-    const heroRef = useScrollAnimation();
     const ctaRef = useScrollAnimation();
-    
+
     return (
         <>
             <Navbar alwaysSolid />
@@ -25,10 +24,10 @@ export default function PartnersPage() {
                         </p>
                     </div>
                 </div>
-                
+
                 <PartnersSection />
 
-                <section className={styles.ctaSection} ref={ctaRef as any}>
+                <section className={styles.ctaSection} ref={ctaRef as React.RefObject<HTMLElement>}>
                     <div className="container">
                         <div className={`${styles.ctaCard} glass-card card-hover-effect reveal-up`}>
                             <h2>Want to partner with us?</h2>

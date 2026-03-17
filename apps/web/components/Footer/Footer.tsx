@@ -129,7 +129,7 @@ export default function Footer() {
             <div className={styles.bottom}>
                 <div className={styles.bottomInner}>
                     <p>© {new Date().getFullYear()} Conninter Technologies Pvt. Ltd. All rights reserved.</p>
-                    <p className={styles.tagRight}>Made with ❤️ for Indian Healthcare</p>
+                    <p className={styles.tagRight}>Made with ❤️ for Indian Healthcare by AnoCloud</p>
                 </div>
             </div>
         </footer>

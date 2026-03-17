@@ -44,8 +44,12 @@ export default function HcpAvailability() {
                     hcp_id: slot.id,
                     user_name: 'Demo User', // TODO: Get from auth context
                     user_email: 'demo@example.com', // TODO: Get from auth context
+                    user_phone: '0000000000', // TODO: Get from auth context
+                    meeting_with: slot.hcp_name,
                     requested_date: slot.available_date,
-                    requested_time: slot.available_time
+                    requested_time: slot.available_time,
+                    contact_method: 'WhatsApp',
+                    notes: ''
                 })
             });
             if (!res.ok) throw new Error('Failed to request meeting');

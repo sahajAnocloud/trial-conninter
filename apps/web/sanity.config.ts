@@ -6,7 +6,7 @@ import { StudioNavbar } from './sanity/components/StudioNavbar'
 
 export default defineConfig({
   basePath: '/admin',
-  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID as string || 'YOUR_PROJECT_ID',
+  projectId: process.env.NEXT_PUBLIC_SANITY_PROJECT_ID as string || 'sor7rfbm',
   dataset: process.env.NEXT_PUBLIC_SANITY_DATASET as string || 'production',
   schema,
   plugins: [
