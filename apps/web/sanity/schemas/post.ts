@@ -57,6 +57,13 @@ export default defineType({
             of: [{ type: 'reference', to: { type: 'category' } }],
         }),
         defineField({
+            name: 'isFeatured',
+            title: 'Featured Post',
+            type: 'boolean',
+            description: 'Toggle to feature this post. If multiple are featured, the latest one is highlighted at the top.',
+            initialValue: false,
+        }),
+        defineField({
             name: 'publishedAt',
             title: 'Published at',
             type: 'datetime',

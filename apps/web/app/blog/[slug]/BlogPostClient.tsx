@@ -5,7 +5,10 @@ import { motion } from 'framer-motion';
 import { PortableText } from '@portabletext/react';
 import { RichTextComponents } from '@/components/RichTextComponents';
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './page.module.css';
+import { ArticleProgressBar } from './ArticleProgressBar';
+import { StickyArticleHeader } from './StickyArticleHeader';
 
 interface BlogPostClientProps {
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
@@ -16,24 +19,19 @@ interface BlogPostClientProps {
 
 // Social icons
 const FacebookIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
 );
 const LinkedinIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
         <circle cx="4" cy="4" r="2" />
     </svg>
 );
 const TwitterIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
-    </svg>
-);
-const WhatsAppIcon = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M11.996 0A12.043 12.043 0 00.375 16.32L0 24l7.989-2.093a12.016 12.016 0 004.007.697h.005c6.64 0 12.043-5.395 12.043-12.035C24 3.793 20.84 0 11.996 0zm0 20.24h-.005a9.98 9.98 0 01-5.088-1.385l-.365-.217-3.784.991.998-3.687-.238-.38a9.96 9.96 0 01-1.531-5.322c0-5.503 4.485-9.982 9.996-9.982 2.668 0 5.176 1.04 7.058 2.923A9.988 9.988 0 0122.023 10.24c0 5.498-4.484 9.999-10.027 10zM17.48 14.15c-.299-.15-1.782-.88-2.062-.98-.28-.1-.482-.15-.684.15-.201.299-.785.98-.96 1.18-.176.2-.353.224-.652.074-1.637-.822-2.73-1.523-3.79-3.26-.176-.298-.016-.459.133-.61.134-.134.3-.3.45-.45.151-.15.201-.25.301-.4.1-.15.051-.282-.025-.432-.075-.15-.685-1.65-.938-2.26-.245-.595-.494-.515-.685-.525-.176-.01-.377-.01-.58-.01-.2 0-.528.075-.803.375-.276.3-.1055 1.15-.1055 1.15s1.254 2.45 2.862 4.595c1.176 1.571 3.238 4.248 5.485 5.567.9.528 1.62.83 2.185 1.05.91.36 1.735.31 2.38.19.72-.135 2.215-.906 2.53-1.78.315-.875.315-1.625.215-1.78-.1-.15-.35-.24-.65-.39z" />
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
     </svg>
 );
 
@@ -41,7 +39,6 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
     const [likeCount, setLikeCount] = useState<number>(post.likes ?? 0);
     const [hasLiked, setHasLiked] = useState(false);
     const [liking, setLiking] = useState(false);
-    const [scrollProgress, setScrollProgress] = useState(0);
 
     const fadeIn = {
         hidden: { opacity: 0, y: 20 },
@@ -58,19 +55,6 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
         }).catch(() => { /* silent fail */ });
     }, [post.slug]);
 
-    // Scroll progress tracker
-    useEffect(() => {
-        const handleScroll = () => {
-            const totalScroll = document.documentElement.scrollTop;
-            const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-            if (windowHeight === 0) return;
-            const scroll = totalScroll / windowHeight;
-            setScrollProgress(scroll * 100);
-        };
-        window.addEventListener('scroll', handleScroll);
-        return () => window.removeEventListener('scroll', handleScroll);
-    }, []);
-
     // Read localStorage to see if this post was already liked
     useEffect(() => {
         if (!post.slug) return;
@@ -80,42 +64,58 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
 
     const handleLike = async () => {
         if (hasLiked || liking || !post.slug) return;
-        setLiking(true);
+        
+        // Optimistic UI
+        setHasLiked(true);
+        setLikeCount(prev => prev + 1);
+        localStorage.setItem(`liked:${post.slug}`, 'true');
+
         try {
             const res = await fetch('/api/blog/like', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({ slug: post.slug }),
             });
-            if (res.ok) {
+            if (!res.ok) {
+                // Rollback if failed
+                setHasLiked(false);
+                setLikeCount(prev => prev - 1);
+                localStorage.removeItem(`liked:${post.slug}`);
+            } else {
                 const data = await res.json();
-                setLikeCount(data.likes ?? likeCount + 1);
-                setHasLiked(true);
-                localStorage.setItem(`liked:${post.slug}`, 'true');
+                if (data.likes !== undefined) {
+                    setLikeCount(data.likes);
+                }
             }
-        } catch { /* silent fail */ }
-        finally { setLiking(false); }
+        } catch {
+            // Rollback if failed
+            setHasLiked(false);
+            setLikeCount(prev => prev - 1);
+            localStorage.removeItem(`liked:${post.slug}`);
+        }
+    };
+
+    const blogComponents = {
+        ...RichTextComponents,
+        types: {
+            ...RichTextComponents.types,
+            keyTakeaways: ({ value }: any) => (
+                <div className={styles.keyTakeaways}>
+                    <div className={styles.keyTakeawaysLabel}>KEY TAKEAWAYS</div>
+                    <ul>
+                        {(value.items || value.list || []).map((item: any, i: number) => (
+                            <li key={i}>{typeof item === 'string' ? item : (item.text || JSON.stringify(item))}</li>
+                        ))}
+                    </ul>
+                </div>
+            )
+        }
     };
 
     return (
         <article className={styles.article}>
-            {/* Reading Progress Bar */}
-            <div style={{
-                position: 'fixed',
-                top: 0,
-                left: 0,
-                height: '4px',
-                width: '100%',
-                backgroundColor: 'transparent',
-                zIndex: 9999
-            }}>
-                <div style={{
-                    height: '100%',
-                    width: `${scrollProgress}%`,
-                    backgroundColor: 'var(--brand-primary)',
-                    transition: 'width 0.1s ease-out'
-                }} />
-            </div>
+            <ArticleProgressBar />
+            <StickyArticleHeader title={post.title} readTime={post.readTime} />
 
             {/* Post Header */}
             <motion.header
@@ -154,9 +154,6 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
                         <a className={styles.socialIcon} aria-label="Share on Twitter" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://conninter.com/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer">
                             <TwitterIcon />
                         </a>
-                        <a className={styles.socialIcon} aria-label="Share on WhatsApp" href={`https://api.whatsapp.com/send?text=${encodeURIComponent(post.title + ' https://conninter.com/blog/' + post.slug)}`} target="_blank" rel="noopener noreferrer">
-                            <WhatsAppIcon />
-                        </a>
                     </div>
                 </div>
             </motion.header>
@@ -170,8 +167,14 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
                     variants={fadeIn}
                     transition={{ duration: 0.5, delay: 0.15 }}
                 >
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={post.mainImage} alt={post.title} className={styles.coverImage} />
+                    <Image 
+                        src={post.mainImage} 
+                        alt={post.title} 
+                        fill
+                        priority
+                        sizes="(max-width: 1200px) 100vw, 1200px"
+                        className={styles.coverImage} 
+                    />
                 </motion.div>
             )}
 
@@ -185,44 +188,28 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
             >
                 <PortableText
                     value={post.body}
-                    components={RichTextComponents}
+                    components={blogComponents}
                 />
             </motion.div>
 
-            {/* Like Button */}
             <motion.div
-                style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '2rem 0' }}
+                className={styles.likeSection}
                 initial="hidden"
                 animate="visible"
                 variants={fadeIn}
                 transition={{ duration: 0.5, delay: 0.35 }}
+                style={{ margin: '2rem 0' }}
             >
                 <button
                     onClick={handleLike}
                     disabled={hasLiked || liking}
                     title={hasLiked ? 'You already liked this post' : 'Like this post'}
-                    style={{
-                        display: 'inline-flex',
-                        alignItems: 'center',
-                        gap: '8px',
-                        padding: '10px 20px',
-                        borderRadius: '50px',
-                        border: hasLiked ? '1.5px solid #e05c7a' : '1.5px solid var(--neutral-300, #d1d5db)',
-                        background: hasLiked ? '#fdf2f5' : 'transparent',
-                        color: hasLiked ? '#e05c7a' : 'var(--neutral-500, #6b7280)',
-                        fontSize: '0.9rem',
-                        fontWeight: 600,
-                        cursor: hasLiked ? 'default' : 'pointer',
-                        transition: 'all 0.2s ease',
-                        opacity: liking ? 0.6 : 1,
-                    }}
+                    className={`${styles.likeButton} ${hasLiked ? styles.liked : ''}`}
                 >
-                    <span style={{ fontSize: '1.1rem' }}>{hasLiked ? '❤️' : '🤍'}</span>
-                    {likeCount > 0 ? `${likeCount} ${likeCount === 1 ? 'Like' : 'Likes'}` : 'Like this post'}
+                    <span className={styles.heartIcon}>{hasLiked ? '❤️' : '🤍'}</span>
+                    {likeCount > 0 && <span>{likeCount}</span>}
+                    {hasLiked ? 'Liked' : 'Like'}
                 </button>
-                {hasLiked && (
-                    <span style={{ fontSize: '0.82rem', color: '#e05c7a' }}>Thanks for the like!</span>
-                )}
             </motion.div>
 
             {/* Tags */}
@@ -256,12 +243,14 @@ export default function BlogPostClient({ post, relatedPosts = [] }: BlogPostClie
                     <div className={styles.relatedGrid}>
                         {relatedPosts.slice(0, 3).map((rp: any) => (
                             <Link key={rp.slug} href={`/blog/${rp.slug}`} className={styles.relatedCard}>
-                                {rp.mainImage && (
-                                    <div className={styles.relatedImageWrap}>
-                                        {/* eslint-disable-next-line @next/next/no-img-element */}
+                                <div className={styles.relatedImageWrap}>
+                                    {rp.mainImage && rp.mainImage.length > 0 ? (
+                                        // eslint-disable-next-line @next/next/no-img-element
                                         <img src={rp.mainImage} alt={rp.title} className={styles.relatedImage} />
-                                    </div>
-                                )}
+                                    ) : (
+                                        <div className={styles.imagePlaceholder} />
+                                    )}
+                                </div>
                                 <div className={styles.relatedContent}>
                                     {rp.author && <p className={styles.relatedAuthor}>By: {rp.author}</p>}
                                     <h3 className={styles.relatedPostTitle}>{rp.title}</h3>

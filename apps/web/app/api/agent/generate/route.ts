@@ -81,31 +81,56 @@ Return ONLY a valid JSON object — no markdown fences, no extra text — matchi
             return NextResponse.json({ error: msg }, { status: 500 });
         }
 
-        // ── 2. Generate cover image via Pollinations.ai (free, no key) ───────
+        // ── 2. Select a curated healthcare image (100% Reliable & Free) ──────
         let mainImageAsset = null;
         try {
-            const seed = Math.floor(Math.random() * 1000000);
-            const encodedPrompt = encodeURIComponent(
-                aiContent.imagePrompt ?? `Professional corporate healthcare technology looking at data, minimalist: ${cleanTopic}`
-            );
-            // Added explicit seed and model=flux to increase reliability and quality of image generation
-            const imgUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=1200&height=675&nologo=true&seed=${seed}&model=flux`;
+            const curatedImages = [
+                "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&q=80&w=1200&h=675", // Hospital hallway
+                "https://images.unsplash.com/photo-1516549655169-df83a0774514?auto=format&fit=crop&q=80&w=1200&h=675", // Medical research
+                "https://images.unsplash.com/photo-1505751172177-51ad18610432?auto=format&fit=crop&q=80&w=1200&h=675", // Doctor desk
+                "https://images.unsplash.com/photo-1532938911079-1b06ac7ceec7?auto=format&fit=crop&q=80&w=1200&h=675", // Stethoscope
+                "https://images.unsplash.com/photo-1576091160550-2173bdd99602?auto=format&fit=crop&q=80&w=1200&h=675", // Doctors consulting
+                "https://images.unsplash.com/photo-1581595220892-b0739db3ba8c?auto=format&fit=crop&q=80&w=1200&h=675", // Medical tech
+                "https://images.unsplash.com/photo-1551076805-e1869033e561?auto=format&fit=crop&q=80&w=1200&h=675", // Lab work
+                "https://images.unsplash.com/photo-1579684385127-1ef15d508118?auto=format&fit=crop&q=80&w=1200&h=675", // Modern clinic
+                "https://images.unsplash.com/photo-1530497610245-94d3c16cda28?auto=format&fit=crop&q=80&w=1200&h=675", // Healthcare digital
+                "https://images.unsplash.com/photo-1586773860418-d37222d8fce2?auto=format&fit=crop&q=80&w=1200&h=675", // Surgery room
+                "https://images.unsplash.com/photo-1527613426441-4da17471b66d?auto=format&fit=crop&q=80&w=1200&h=675", // Nursing care
+                "https://images.unsplash.com/photo-1584362924245-483a345954f9?auto=format&fit=crop&q=80&w=1200&h=675", // Medicine bottles
+                "https://images.unsplash.com/photo-1576091160399-112ba8d25d1d?auto=format&fit=crop&q=80&w=1200&h=675", // Blood pressure
+                "https://images.unsplash.com/photo-1631217816660-ad442ad56830?auto=format&fit=crop&q=80&w=1200&h=675", // Telemedicine
+                "https://images.unsplash.com/photo-1666214280557-f1b002271df0?auto=format&fit=crop&q=80&w=1200&h=675", // Healthcare AI visualization
+                "https://images.unsplash.com/photo-1629909613654-28e377c37b09?auto=format&fit=crop&q=80&w=1200&h=675", // High-tech scanner
+                "https://images.unsplash.com/photo-1504813184591-01592fd03cfd?auto=format&fit=crop&q=80&w=1200&h=675", // Hospital patient care
+                "https://images.unsplash.com/photo-1551601651-2a8555f1a136?auto=format&fit=crop&q=80&w=1200&h=675", // Futuristic operating room
+                "https://images.unsplash.com/photo-1559757175-5700dde675bc?auto=format&fit=crop&q=80&w=1200&h=675", // DNA/Genomics
+                "https://images.unsplash.com/photo-1511174511562-5f7f18b874f8?auto=format&fit=crop&q=80&w=1200&h=675", // Microscope/Research
+            ];
 
-            console.log("Fetching image from:", imgUrl);
-            const imgFetch = await fetch(imgUrl, { signal: AbortSignal.timeout(30000) });
+            // Stable hashing to pick the same image for the same topic
+            let hash = 0;
+            for (let i = 0; i < cleanTopic.length; i++) {
+                hash = ((hash << 5) - hash) + cleanTopic.charCodeAt(i);
+                hash |= 0; 
+            }
+            const index = Math.abs(hash) % curatedImages.length;
+            const imgUrl = curatedImages[index];
+
+            console.log("Using curated healthcare image for topic:", cleanTopic, "URL:", imgUrl);
+            const imgFetch = await fetch(imgUrl, { signal: AbortSignal.timeout(10000) });
 
             if (imgFetch.ok) {
                 const blob = await imgFetch.blob();
-                console.log("Image fetched, uploading to Sanity... Size:", blob.size);
+                console.log("Curated image fetched, uploading to Sanity... Size:", blob.size);
                 mainImageAsset = await writeClient.assets.upload('image', blob, {
                     filename: `${cleanTopic.replace(/[^a-z0-9]/gi, '_').toLowerCase()}_cover.jpg`,
                 });
-                console.log("Image uploaded successfully with ID:", mainImageAsset._id);
+                console.log("Curated image uploaded successfully with ID:", mainImageAsset._id);
             } else {
-                console.error("Pollinations.ai failed with status:", imgFetch.status, await imgFetch.text());
+                console.error("Failed to fetch curated image from Unsplash:", imgFetch.status);
             }
         } catch (imgErr: unknown) {
-            console.error('Image generation/upload completely failed:', imgErr);
+            console.error('Curated image generation/upload failed:', imgErr);
         }
 
         // ── 3. Parse and Sanitize the Portable Text ───────────────────────────
@@ -145,43 +170,28 @@ Return ONLY a valid JSON object — no markdown fences, no extra text — matchi
             }
         }
 
-        // ── 4. Look up existing Author & Category ─────────────────────────────
-        const author = await writeClient.fetch(`*[_type=="author"][0]{_id}`);
-        const category = await writeClient.fetch(`*[_type=="category"][0]{_id}`);
+        // ── 4. Fetch Authors & Categories for Metadata Review ────────────────
+        const authors = await writeClient.fetch(`*[_type=="author"]{_id, name} | order(name asc)`);
+        const categories = await writeClient.fetch(`*[_type=="category"]{_id, title} | order(title asc)`);
 
-        // ── 5. Build & save Sanity document ───────────────────────────────────
-        const slug = (aiContent.title ?? cleanTopic)
-            .toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, '');
-
-        const doc = {
-            _type: 'post',
-            title: aiContent.title,
-            seoTitle: aiContent.seoTitle,
-            seoDescription: aiContent.seoDescription,
-            slug: { _type: 'slug', current: slug },
-            publishedAt: new Date().toISOString(),
-            excerpt: aiContent.excerpt,
-            readTime: aiContent.readTime,
-            tags: aiContent.tags,
-            body: finalBodyBlocks,
-            ...(mainImageAsset && {
-                mainImage: {
-                    _type: 'image',
-                    asset: { _type: 'reference', _ref: mainImageAsset._id },
-                    alt: aiContent.title,
-                },
-            }),
-            ...(author && { author: { _type: 'reference', _ref: author._id } }),
-            ...(category && { categories: [{ _key: crypto.randomUUID(), _type: 'reference', _ref: category._id }] }),
-        };
-
-        const created = await writeClient.create(doc);
-
-        // Instantly clear the cache for the blog page so the new post shows up immediately
-        revalidatePath('/blog');
-        revalidatePath('/');
-
-        return NextResponse.json({ success: true, post: created });
+        // ── 5. Prepare the draft response ──────────────────────────────────
+        console.log("Returning draft for topic:", cleanTopic, "Authors found:", authors.length);
+        return NextResponse.json({ 
+            success: true, 
+            draft: {
+                title: aiContent.title,
+                seoTitle: aiContent.seoTitle,
+                seoDescription: aiContent.seoDescription,
+                excerpt: aiContent.excerpt,
+                readTime: aiContent.readTime,
+                tags: aiContent.tags,
+                body: finalBodyBlocks,
+                mainImageAssetId: mainImageAsset?._id,
+                mainImageUrl: mainImageAsset?.url,
+            },
+            authors,
+            categories
+        });
 
     } catch (error: unknown) {
         console.error('Agent API Error:', error);

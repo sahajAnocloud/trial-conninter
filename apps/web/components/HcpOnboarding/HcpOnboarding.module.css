@@ -1,5 +1,5 @@
 .container {
-    padding: 2rem;
+    padding: 100px 2rem 2rem;
     max-width: 600px;
     margin: 0 auto;
 }
@@ -25,8 +25,10 @@
 .field select {
     padding: 0.75rem;
     border: 1px solid #ccc;
-    border-radius: 4px;
+    border-radius: 6px;
     font-size: 0.95rem;
+    width: 100%;
+    box-sizing: border-box;
 }
 
 .field input:focus,
@@ -38,7 +40,7 @@
 
 .message {
     padding: 1rem;
-    border-radius: 4px;
+    border-radius: 6px;
     margin-top: 1rem;
 }
 
@@ -52,4 +54,24 @@
     background-color: #f8d7da;
     color: #721c24;
     border: 1px solid #f5c6cb;
+}
+
+/* ── Responsive ── */
+@media (max-width: 768px) {
+    .container {
+        padding: 88px 1.25rem 2rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 80px 1rem 2rem;
+        max-width: 100%;
+    }
+
+    .field input,
+    .field select {
+        padding: 0.7rem;
+        font-size: 0.9rem;
+    }
 }

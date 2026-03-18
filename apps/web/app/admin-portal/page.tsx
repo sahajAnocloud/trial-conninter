@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { 
     Users, 
     Calendar, 
@@ -8,8 +8,7 @@ import {
     Mail, 
     RefreshCw, 
     Search, 
-    LayoutDashboard,
-    FileText
+    LayoutDashboard
 } from 'lucide-react';
 import Navbar from '@/components/Navbar/Navbar';
 import styles from './page.module.css';
@@ -73,7 +72,7 @@ export default function AdminPortal() {
 
     const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
 
-    const fetchData = async () => {
+    const fetchData = useCallback(async () => {
         setLoading(true);
         try {
             const [leadsRes, meetingsRes, bookingsRes, newsRes] = await Promise.all([
@@ -101,11 +100,11 @@ export default function AdminPortal() {
         } finally {
             setLoading(false);
         }
-    };
+    }, [BACKEND_URL]);
 
     useEffect(() => {
         fetchData();
-    }, []);
+    }, [fetchData]);
 
     const tabs: { type: TabType; icon: any }[] = [
         { type: 'Leads', icon: <Users size={18} /> },

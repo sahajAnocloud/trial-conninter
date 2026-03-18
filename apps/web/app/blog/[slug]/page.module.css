@@ -11,9 +11,11 @@
 
 /* ---- Article wrapper ---- */
 .article {
-    max-width: 860px;
+    max-width: 720px;
     margin: 0 auto;
+    width: 100%;
     padding: 0 var(--space-6);
+    position: relative;
 }
 
 /* ---- Back link ---- */
@@ -122,13 +124,16 @@
     border-radius: var(--radius-lg);
     overflow: hidden;
     box-shadow: var(--shadow-md);
+    position: relative;
+    aspect-ratio: 16 / 9;
+    background: var(--neutral-50);
 }
 
 .coverImage {
-    width: 100%;
-    height: 400px;
     object-fit: cover;
-    display: block;
+    object-position: center;
+    transform: scale(1.02);
+    transform-origin: top left;
 }
 
 @media (max-width: 768px) {
@@ -149,34 +154,88 @@
 }
 
 .content :global(p) {
-    margin-bottom: 1.5em;
+    font-size: 1.05rem;
+    line-height: 1.8;
+    color: #2d2d3a;
+    margin-bottom: 1.25rem;
 }
 
 .content :global(h2) {
-    font-size: 26px;
+    font-size: clamp(1.2rem, 2.5vw, 1.5rem);
     font-weight: 700;
-    color: var(--neutral-900);
-    margin-top: 2em;
-    margin-bottom: 0.75em;
-    letter-spacing: -0.5px;
+    color: #0a0a1a;
+    margin-top: 3rem;
+    margin-bottom: 0.875rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eef0f5;
+    line-height: 1.3;
 }
 
 .content :global(h3) {
-    font-size: 21px;
-    font-weight: 600;
-    color: var(--neutral-900);
-    margin-top: 1.5em;
-    margin-bottom: 0.75em;
+    font-size: clamp(1rem, 2vw, 1.2rem);
+    font-weight: 700;
+    color: #1a1a2e;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    line-height: 1.35;
 }
 
 .content :global(ul),
 .content :global(ol) {
-    margin-bottom: 1.5em;
-    padding-left: 2em;
+    padding-left: 1.5rem;
+    margin-bottom: 1.25rem;
 }
 
 .content :global(li) {
-    margin-bottom: 0.5em;
+    margin-bottom: 0.4rem;
+    font-size: 1rem;
+    line-height: 1.7;
+    color: #2d2d3a;
+}
+
+/* ---- Key Takeaways ---- */
+.keyTakeaways {
+    background: #f0f4ff;
+    border-left: 4px solid #0039FF;
+    border-radius: 0 12px 12px 0;
+    padding: 1.5rem 2rem;
+    margin: 2rem 0;
+}
+
+.keyTakeawaysLabel {
+    font-size: 0.85rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #0039FF;
+    margin-bottom: 0.75rem;
+}
+
+.keyTakeaways ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 !important;
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+}
+
+.keyTakeaways li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.6rem;
+    font-size: 0.95rem;
+    color: #1a1a2e;
+    line-height: 1.5;
+    margin-bottom: 0 !important;
+}
+
+.keyTakeaways li::before {
+    content: '✓';
+    color: #0039FF;
+    font-weight: 700;
+    flex-shrink: 0;
+    margin-top: 1px;
 }
 
 .content :global(blockquote) {
@@ -254,9 +313,9 @@
 }
 
 .relatedGrid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
 }
 
 @media (max-width: 768px) {
@@ -267,69 +326,120 @@
 
 .relatedCard {
     display: flex;
-    flex-direction: column;
-    background: white;
-    border: 1px solid var(--neutral-200);
-    border-radius: 14px;
-    overflow: hidden;
+    flex-direction: row;
+    gap: 1rem;
+    align-items: flex-start;
+    padding: 1rem;
+    border-radius: 12px;
+    border: 1px solid #eef0f5;
+    background: #fff;
+    transition: box-shadow 250ms ease, transform 250ms ease;
     text-decoration: none;
-    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    color: inherit;
 }
 
 .relatedCard:hover {
-    transform: translateY(-5px);
-    box-shadow: 0 14px 40px rgba(0, 51, 153, 0.1);
+    box-shadow: 0 4px 20px rgba(0, 57, 255, 0.08);
+    transform: translateY(-3px);
 }
 
 .relatedImageWrap {
-    width: 100%;
-    aspect-ratio: 16 / 9;
+    position: relative;
+    width: 120px;
+    min-width: 120px;
+    height: 90px;
+    border-radius: 8px;
     overflow: hidden;
-    background: var(--neutral-100);
+    background: #e8edf5;
+    flex-shrink: 0;
 }
 
 .relatedImage {
+    object-fit: cover;
     width: 100%;
     height: 100%;
-    object-fit: cover;
-    transition: transform 0.4s ease;
 }
 
-.relatedCard:hover .relatedImage {
-    transform: scale(1.05);
+.imagePlaceholder {
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(135deg, #e8edf5, #d0d9f0);
 }
 
 .relatedContent {
-    padding: 14px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+    padding: 0;
 }
 
 .relatedAuthor {
-    font-size: 12px;
+    font-size: 0.75rem;
+    color: #0039FF;
     font-weight: 600;
-    color: var(--brand-primary);
-    margin-bottom: 6px;
 }
 
 .relatedPostTitle {
-    font-size: 15px;
+    font-size: 0.9rem;
     font-weight: 700;
-    color: var(--neutral-900);
+    color: #1a1a2e;
+    line-height: 1.35;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+    margin-bottom: 0;
+}
+
+.relatedExcerpt {
+    font-size: 0.8rem;
+    color: #666;
     line-height: 1.4;
     display: -webkit-box;
     -webkit-line-clamp: 2;
     line-clamp: 2;
     -webkit-box-orient: vertical;
     overflow: hidden;
-    margin-bottom: 6px;
 }
 
-.relatedExcerpt {
-    font-size: 13px;
-    color: var(--neutral-500);
-    line-height: 1.6;
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    line-clamp: 2;
-    -webkit-box-orient: vertical;
-    overflow: hidden;
+/* ---- Like Button ---- */
+.likeButton {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.6rem 1.25rem;
+    border-radius: 999px;
+    border: 1.5px solid #e0e0e0;
+    background: #fff;
+    color: #555;
+    font-size: 0.9rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 250ms ease;
+    user-select: none;
+}
+
+.likeButton:hover {
+    border-color: #ff4d6d;
+    color: #ff4d6d;
+    background: #fff5f7;
+}
+
+.likeButton.liked {
+    border-color: #ff4d6d;
+    background: #ff4d6d;
+    color: #fff;
+}
+
+.likeButton.liked .heartIcon {
+    animation: heartPop 300ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    @keyframes heartPop {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.4); }
+        100% { transform: scale(1); }
+    }
 }

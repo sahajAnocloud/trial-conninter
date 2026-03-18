@@ -1,60 +1,244 @@
 'use client';
 
-import { useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { useState, useRef, useEffect } from 'react';
 import Link from 'next/link';
+import Image from 'next/image';
 import styles from './page.module.css';
+import { useIntersectionObserver } from '../../hooks/useIntersectionObserver';
+
+export interface Post {
+    title: string;
+    slug: string;
+    author?: string;
+    category?: string;
+    mainImage?: string;
+    publishedAt?: string;
+    excerpt?: string;
+    readTime?: string;
+    tags?: string[];
+    views?: number;
+    isFeatured?: boolean;
+}
 
 interface BlogListClientProps {
-    // eslint-disable-next-line @typescript-eslint/no-explicit-any
-    posts: any[];
+    posts: Post[];
     categories: string[];
 }
 
-// Social icons SVG components
+const ITEMS_PER_PAGE = 6;
+
+// SVG Components
 const FacebookIcon = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z" />
     </svg>
 );
-
 const LinkedinIcon = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
         <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6zM2 9h4v12H2z" />
         <circle cx="4" cy="4" r="2" />
     </svg>
 );
-
 const TwitterIcon = () => (
     <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M23.953 4.57a10 10 0 01-2.825.775 4.958 4.958 0 002.163-2.723c-.951.555-2.005.959-3.127 1.184a4.92 4.92 0 00-8.384 4.482C7.69 8.095 4.067 6.13 1.64 3.162a4.822 4.822 0 00-.666 2.475c0 1.71.87 3.213 2.188 4.096a4.904 4.904 0 01-2.228-.616v.06a4.923 4.923 0 003.946 4.827 4.996 4.996 0 01-2.212.085 4.936 4.936 0 004.604 3.417 9.867 9.867 0 01-6.102 2.105c-.39 0-.779-.023-1.17-.067a13.995 13.995 0 007.557 2.209c9.053 0 13.998-7.496 13.998-13.985 0-.21 0-.42-.015-.63A9.935 9.935 0 0024 4.59z"/>
+        <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
     </svg>
 );
-
-const WhatsAppIcon = () => (
-    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
-        <path d="M11.996 0A12.043 12.043 0 00.375 16.32L0 24l7.989-2.093a12.016 12.016 0 004.007.697h.005c6.64 0 12.043-5.395 12.043-12.035C24 3.793 20.84 0 11.996 0zm0 20.24h-.005a9.98 9.98 0 01-5.088-1.385l-.365-.217-3.784.991.998-3.687-.238-.38a9.96 9.96 0 01-1.531-5.322c0-5.503 4.485-9.982 9.996-9.982 2.668 0 5.176 1.04 7.058 2.923A9.988 9.988 0 0122.023 10.24c0 5.498-4.484 9.999-10.027 10zM17.48 14.15c-.299-.15-1.782-.88-2.062-.98-.28-.1-.482-.15-.684.15-.201.299-.785.98-.96 1.18-.176.2-.353.224-.652.074-1.637-.822-2.73-1.523-3.79-3.26-.176-.298-.016-.459.133-.61.134-.134.3-.3.45-.45.151-.15.201-.25.301-.4.1-.15.051-.282-.025-.432-.075-.15-.685-1.65-.938-2.26-.245-.595-.494-.515-.685-.525-.176-.01-.377-.01-.58-.01-.2 0-.528.075-.803.375-.276.3-.1055 1.15-.1055 1.15s1.254 2.45 2.862 4.595c1.176 1.571 3.238 4.248 5.485 5.567.9.528 1.62.83 2.185 1.05.91.36 1.735.31 2.38.19.72-.135 2.215-.906 2.53-1.78.315-.875.315-1.625.215-1.78-.1-.15-.35-.24-.65-.39z" />
+const StarIcon = () => (
+    <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" style={{ verticalAlign: 'middle' }}>
+        <path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z" />
     </svg>
 );
-
 const EyeIcon = () => (
     <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
         <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z" />
         <circle cx="12" cy="12" r="3" />
     </svg>
 );
-
 const SearchIconSVG = () => (
-    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
         <circle cx="11" cy="11" r="8" />
         <line x1="21" y1="21" x2="16.65" y2="16.65" />
     </svg>
 );
+const ArrowRightIcon = () => (
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+        <line x1="5" y1="12" x2="19" y2="12" />
+        <polyline points="12 5 19 12 12 19" />
+    </svg>
+);
 
-// eslint-disable-next-line @typescript-eslint/no-explicit-any
+// Helper for scroll reveal
+const RevealWrapper = ({ children, delayClass = '' }: { children: React.ReactNode, delayClass?: string }) => {
+    const ref = useRef<HTMLDivElement>(null);
+    const inView = useIntersectionObserver(ref, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+    return (
+        <div ref={ref} className={`${styles.reveal} ${inView ? styles.inView : ''} ${delayClass ? styles[delayClass] : ''}`}>
+            {children}
+        </div>
+    );
+};
+
+// Mapping categories to specific solid colors
+const getCategoryClass = (cat?: string, s?: Record<string, string>) => {
+    const c = cat || 'Updates';
+    const st = s ?? {};
+    if (c.includes('Trends')) return st.catTrends ?? '';
+    if (c.includes('Case')) return st.catCase ?? '';
+    if (c.includes('Product')) return st.catProduct ?? '';
+    if (c.includes('News')) return st.catNews ?? '';
+    return st.catDefault ?? '';
+};
+
+// Featured editorial card — full-width horizontal layout
+const FeaturedCard = ({ post }: { post: Post }) => {
+    const formatDate = (d?: string) =>
+        d ? new Date(d).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+
+    return (
+        <div className={styles.featuredCard}>
+            {/* Decorative background number */}
+            <span className={styles.decorativeNumber} aria-hidden="true">01</span>
+
+            <div className={styles.featuredTextCol}>
+                {/* Category badge */}
+                <div className={styles.featuredBadgeRow}>
+                    <span className={`${styles.catBadgeFilled} ${getCategoryClass(post.category, styles)}`}>
+                        <StarIcon /> {post.category || 'Featured'}
+                    </span>
+                </div>
+
+                <h2 className={styles.featuredTitle}>{post.title}</h2>
+
+                {post.excerpt && (
+                    <p className={styles.featuredExcerpt}>{post.excerpt}</p>
+                )}
+
+                <div className={styles.featuredAuthorRow}>
+                    <span>{post.author || 'Conninter Team'}</span>
+                    {post.publishedAt && (
+                        <><span className={styles.featuredDot}>·</span><span>{formatDate(post.publishedAt)}</span></>
+                    )}
+                    {post.readTime && (
+                        <><span className={styles.featuredDot}>·</span><span>{post.readTime}</span></>
+                    )}
+                </div>
+
+                <Link
+                    href={`/blog/${post.slug}`}
+                    className={styles.featuredCta}
+                >
+                    Read Article <span className={styles.featuredCtaArrow}>→</span>
+                </Link>
+            </div>
+
+            <div className={styles.featuredImageCol}>
+                {post.mainImage ? (
+                    <Image
+                        src={post.mainImage}
+                        alt={post.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 60vw"
+                        className={styles.featuredImage}
+                        priority
+                    />
+                ) : (
+                    <div className={styles.imagePlaceholder}>
+                        <div className={styles.placeholderPattern}></div>
+                    </div>
+                )}
+            </div>
+        </div>
+    );
+};
+
+// Reusable Card Component for uniform size
+const BlogCard = ({ post, formatViews }: { post: Post, formatViews: (v: number | null | undefined) => string }) => {
+    return (
+        <div className={styles.gridCard}>
+            <Link href={`/blog/${post.slug}`} className={styles.stretchedLink}>
+                {post.title}
+            </Link>
+            <div className={styles.gridCardImageContainer}>
+                {post.mainImage ? (
+                    <Image src={post.mainImage} alt={post.title} fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw" className={styles.gridCardImage} />
+                ) : (
+                    <div className={styles.imagePlaceholder}>
+                        <div className={styles.placeholderPattern}></div>
+                    </div>
+                )}
+                <div className={styles.gridCardBadge}>
+                    <span className={`${styles.catBadgeFilled} ${getCategoryClass(post.category, styles)}`}>
+                        {post.category || 'Updates'}
+                    </span>
+                </div>
+            </div>
+
+            <div className={styles.gridCardContent}>
+                <h3 className={styles.gridCardTitle}>{post.title}</h3>
+                <p className={styles.gridCardExcerpt}>
+                    {post.excerpt}
+                </p>
+
+                <Link href={`/blog/${post.slug}`} className={styles.readMoreLink} onClick={(e) => {
+                    e.stopPropagation();
+                }}>
+                    Read Article <span className={styles.readMoreIcon}><ArrowRightIcon /></span>
+                </Link>
+
+                <div className={styles.gridCardFooter}>
+                    <div className={styles.metaRow} style={{ marginBottom: 0, fontSize: '13px' }}>
+                        <span className={styles.authorName}>{post.author || 'Conninter Team'}</span>
+                    </div>
+                    {/* FIX 2: Only show views when > 0 */}
+                    {(post.views ?? 0) > 0 && (
+                        <div className={styles.viewCount}>
+                            <span className={styles.readTimeIcon}><EyeIcon /></span>
+                            <span>{formatViews(post.views)}</span>
+                        </div>
+                    )}
+
+                    <div className={styles.socialShareReveal}>
+                        <a className={styles.socialIconBtn} aria-label="Share on Facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://conninter.com/blog/${post.slug}`)}`} target="_blank" rel="noopener noreferrer">
+                            <FacebookIcon />
+                        </a>
+                        <a className={styles.socialIconBtn} aria-label="Share on LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://conninter.com/blog/${post.slug}`)}`} target="_blank" rel="noopener noreferrer">
+                            <LinkedinIcon />
+                        </a>
+                        <a className={styles.socialIconBtn} aria-label="Share on Twitter" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://conninter.com/blog/${post.slug}`)}&text=${encodeURIComponent(post.title)}`} target="_blank" rel="noopener noreferrer">
+                            <TwitterIcon />
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    );
+};
+
 export default function BlogListClient({ posts, categories }: BlogListClientProps) {
     const [activeCategory, setActiveCategory] = useState('All');
     const [searchQuery, setSearchQuery] = useState('');
+    const [visibleCount, setVisibleCount] = useState(ITEMS_PER_PAGE);
+    const [isFiltering, setIsFiltering] = useState(false);
+    const [isLoadingMore, setIsLoadingMore] = useState(false);
+
+    // Simulated filtering delay for premium shimmer feel
+    useEffect(() => {
+        setIsFiltering(true);
+        const timer = setTimeout(() => {
+            setIsFiltering(false);
+            setVisibleCount(ITEMS_PER_PAGE); // Reset count on filter change
+        }, 400);
+        return () => clearTimeout(timer);
+    }, [activeCategory, searchQuery]);
+
+    const handleLoadMore = () => {
+        setIsLoadingMore(true);
+        setTimeout(() => {
+            setVisibleCount(prev => prev + ITEMS_PER_PAGE);
+            setIsLoadingMore(false);
+        }, 600);
+    };
 
     const filteredPosts = posts.filter(post => {
         const matchesCategory = activeCategory === 'All' || post.category === activeCategory;
@@ -65,122 +249,123 @@ export default function BlogListClient({ posts, categories }: BlogListClientProp
         return matchesCategory && matchesSearch;
     });
 
-    const containerVariants = {
-        hidden: { opacity: 0 },
-        visible: {
-            opacity: 1,
-            transition: { staggerChildren: 0.07 },
-        },
+    const isAllFilter = activeCategory === 'All' && !searchQuery;
+
+    const formatViews = (views: number | null | undefined) => {
+        const v = views ?? 0;
+        if (v >= 1000) return (v / 1000).toFixed(1) + 'k Views';
+        return v + (v === 1 ? ' View' : ' Views');
     };
 
-    const itemVariants = {
-        hidden: { opacity: 0, y: 24 },
-        visible: { opacity: 1, y: 0, transition: { duration: 0.4 } },
-    };
-
-    // Format view count for display
-    const formatViews = (views: number = 0) => {
-        if (views >= 1000) return (views / 1000).toFixed(1) + 'k Views';
-        return views + (views === 1 ? ' View' : ' Views');
-    };
+    const hasMore = filteredPosts.length > visibleCount;
 
     return (
         <>
-            <div className={styles.searchContainer}>
-                <div className={styles.searchIcon}>
-                    <SearchIconSVG />
+            {/* HERO SECTION */}
+            <section className={styles.heroSection}>
+                <div className={styles.heroGradientMesh}></div>
+                <div className={styles.heroContent}>
+                    <h1 className={styles.heroTitle}>Conninter Blog</h1>
+                    <p className={styles.heroSubtitle}>
+                        Clinical updates, medical knowledge, and career guidance for healthcare professionals.
+                    </p>
+                    
+                    <div className={styles.searchGlassContainer}>
+                        <div className={styles.searchIconGlass}>
+                            <SearchIconSVG />
+                        </div>
+                        <input
+                            type="text"
+                            className={styles.searchGlassInput}
+                            placeholder="Search articles by title, excerpt, or author..."
+                            value={searchQuery}
+                            onChange={(e) => setSearchQuery(e.target.value)}
+                        />
+                    </div>
                 </div>
-                <input
-                    type="text"
-                    className={styles.searchInput}
-                    placeholder="Search articles by title, excerpt, or author..."
-                    value={searchQuery}
-                    onChange={(e) => setSearchQuery(e.target.value)}
-                />
+            </section>
+
+            {/* STICKY CATEGORY BAR */}
+            <div className={styles.stickyCatWrapper}>
+                <div className={styles.catRow}>
+                    {categories.map((c) => (
+                        <button
+                            key={c}
+                            onClick={() => setActiveCategory(c)}
+                            className={`${styles.catPill} ${c === activeCategory ? styles.catPillActive : ''}`}
+                        >
+                            {c}
+                        </button>
+                    ))}
+                </div>
             </div>
 
-            <div className={styles.catRow}>
-                {categories.map((c) => (
-                    <button
-                        key={c}
-                        onClick={() => setActiveCategory(c)}
-                        className={`${styles.cat} ${c === activeCategory ? styles.catActive : ''}`}
-                    >
-                        {c}
-                    </button>
-                ))}
-            </div>
-
-            {filteredPosts.length === 0 ? (
-                <div style={{ color: 'var(--neutral-400)', textAlign: 'center', padding: '80px 0' }}>
-                    <div style={{ fontSize: '48px', marginBottom: '16px' }}>🔍</div>
-                    <p>No articles found in <strong>{activeCategory}</strong>.</p>
-                </div>
-            ) : (
-                <AnimatePresence mode="wait">
-                    <motion.div
-                        key={activeCategory}
-                        className={styles.postGrid}
-                        variants={containerVariants}
-                        initial="hidden"
-                        animate="visible"
-                    >
-                        {filteredPosts.map((p: any) => (
-                            <motion.div key={p.slug} variants={itemVariants} className={styles.cardWrapper}>
-                                <div className={styles.postCard}>
-                                    {/* Image */}
-                                    <div className={styles.postImageContainer}>
-                                        {p.mainImage ? (
-                                            // eslint-disable-next-line @next/next/no-img-element
-                                            <img src={p.mainImage} alt={p.title} className={styles.postImage} />
-                                        ) : (
-                                            <div className={styles.postEmoji}>📰</div>
-                                        )}
-                                        {p.category && (
-                                            <span className={styles.categoryOverlay}>{p.category}</span>
-                                        )}
-                                    </div>
-
-                                    {/* Card Body */}
-                                    <div className={styles.postContent}>
-                                        <h3 className={styles.postTitle}>{p.title}</h3>
-                                        {p.author && (
-                                            <p className={styles.postAuthor}>By: {p.author}</p>
-                                        )}
-                                        <p className={styles.postExcerpt}>{p.excerpt || 'Read the full article to learn more about the latest in healthcare.'}</p>
-
-                                        <Link href={`/blog/${p.slug}`} className={styles.continueBtn}>
-                                            Continue reading
-                                        </Link>
-                                    </div>
-
-                                    {/* Card Footer */}
-                                    <div className={styles.postFooter}>
-                                        <div className={styles.socialIcons}>
-                                            <a aria-label="Share on Facebook" href={`https://www.facebook.com/sharer/sharer.php?u=${encodeURIComponent(`https://conninter.com/blog/${p.slug}`)}`} target="_blank" rel="noopener noreferrer">
-                                                <FacebookIcon />
-                                            </a>
-                                            <a aria-label="Share on LinkedIn" href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(`https://conninter.com/blog/${p.slug}`)}`} target="_blank" rel="noopener noreferrer">
-                                                <LinkedinIcon />
-                                            </a>
-                                            <a aria-label="Share on Twitter" href={`https://twitter.com/intent/tweet?url=${encodeURIComponent(`https://conninter.com/blog/${p.slug}`)}&text=${encodeURIComponent(p.title)}`} target="_blank" rel="noopener noreferrer">
-                                                <TwitterIcon />
-                                            </a>
-                                            <a aria-label="Share on WhatsApp" href={`https://api.whatsapp.com/send?text=${encodeURIComponent(p.title + ' https://conninter.com/blog/' + p.slug)}`} target="_blank" rel="noopener noreferrer">
-                                                <WhatsAppIcon />
-                                            </a>
-                                        </div>
-                                        <div className={styles.viewCount}>
-                                            <EyeIcon />
-                                            <span>{formatViews(p.views)}</span>
-                                        </div>
-                                    </div>
+            <div className={styles.contentContainer}>
+                {isFiltering ? (
+                    /* SKELETON LOADING STATE */
+                    <div className={styles.mainGrid}>
+                        {[...Array(ITEMS_PER_PAGE)].map((_, i) => (
+                            <div key={`shimmer-${i}`} className={styles.shimmerCard}>
+                                <div className={`${styles.shimmerBlock} ${styles.shimmerImage}`}></div>
+                                <div className={styles.shimmerContent}>
+                                    <div className={`${styles.shimmerBlock} ${styles.shimmerTitle}`}></div>
+                                    <div className={`${styles.shimmerBlock} ${styles.shimmerLine}`}></div>
+                                    <div className={`${styles.shimmerBlock} ${styles.shimmerLine}`}></div>
                                 </div>
-                            </motion.div>
+                            </div>
                         ))}
-                    </motion.div>
-                </AnimatePresence>
-            )}
+                    </div>
+                ) : filteredPosts.length === 0 ? (
+                    /* EMPTY STATE */
+                    <div className={styles.emptyState}>
+                        <svg className={styles.emptyStateIcon} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1" strokeLinecap="round" strokeLinejoin="round">
+                            <circle cx="11" cy="11" r="8"></circle>
+                            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                        </svg>
+                        <h3 className={styles.emptyStateText}>No articles found</h3>
+                        <p>We couldn't find any articles matching "{searchQuery || activeCategory}".</p>
+                    </div>
+                ) : (
+                    <>
+                        {/* FEATURED SECTION — full-width editorial card (FIX 1) */}
+                        {isAllFilter && filteredPosts.some(p => p.isFeatured) && (
+                            <div className={styles.featuredSection}>
+                                <h2 className={styles.sectionHeading}>Featured Insights</h2>
+                                {/* Render only the first featured post as the editorial hero */}
+                                <RevealWrapper>
+                                    <FeaturedCard post={filteredPosts.find(p => p.isFeatured)!} />
+                                </RevealWrapper>
+                            </div>
+                        )}
+
+                        {/* LATEST SECTION */}
+                        {isAllFilter && filteredPosts.some(p => p.isFeatured) && (
+                            <h2 className={styles.sectionHeading} style={{ marginTop: '3rem' }}>Latest Updates</h2>
+                        )}
+
+                        <div className={styles.mainGrid}>
+                            {(isAllFilter ? filteredPosts.filter(p => !p.isFeatured) : filteredPosts).slice(0, visibleCount).map((post, idx) => (
+                                <RevealWrapper key={`grid-${post.slug}`} delayClass={`delay${(idx % 3) + 1}`}>
+                                    <BlogCard post={post} formatViews={formatViews} />
+                                </RevealWrapper>
+                            ))}
+                        </div>
+
+                        {/* LOAD MORE BUTTON */}
+                        {hasMore && (
+                            <div className={styles.loadMoreWrapper}>
+                                <button onClick={handleLoadMore} className={styles.loadMoreBtn} disabled={isLoadingMore}>
+                                    {isLoadingMore ? (
+                                        <><span className={styles.loadMoreSpinner}></span> Loading...</>
+                                    ) : (
+                                        'Load More Articles'
+                                    )}
+                                </button>
+                            </div>
+                        )}
+                    </>
+                )}
+            </div>
         </>
     );
 }

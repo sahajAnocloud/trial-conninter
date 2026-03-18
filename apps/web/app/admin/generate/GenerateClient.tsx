@@ -10,6 +10,12 @@ interface GeneratedPost {
   imageUrl: string;
   slug: string;
   excerpt: string;
+  seoTitle?: string;
+  seoDescription?: string;
+  body?: unknown;
+  mainImageAssetId?: string;
+  tags?: string[];
+  readTime?: string;
 }
 
 export default function GenerateClient() {
@@ -19,6 +25,10 @@ export default function GenerateClient() {
   const [post, setPost] = useState<GeneratedPost | null>(null);
   const [error, setError] = useState("");
   const [copied, setCopied] = useState(false);
+  const [, setAuthors] = useState<{ _id: string; name: string }[]>([]);
+  const [, setCategories] = useState<{ _id: string; title: string }[]>([]);
+  const [selectedAuthor, setSelectedAuthor] = useState("");
+  const [selectedCategory, setSelectedCategory] = useState("");
   const [publishStatus, setPublishStatus] = useState<"idle" | "publishing" | "published" | "error">("idle");
   const contentRef = useRef<HTMLDivElement>(null);
   const textareaRef = useRef<HTMLTextAreaElement>(null);
@@ -69,46 +79,77 @@ export default function GenerateClient() {
         try {
           console.log("Parsing accumulated content:", accumulated.slice(0, 100) + "...");
           const parsed = JSON.parse(accumulated);
-          
-          // 1. Extract the actual post data (handle { post: { ... } } or { success: true, post: { ... } })
-          let postData = parsed.post || (parsed.title || parsed.body ? parsed : null);
-          
-          // 2. Handle root ➝ post ➝ ID structure (keyed by ID)
-          if (postData && !postData.title && !postData.body) {
-            const keys = Object.keys(postData).filter(k => !k.startsWith('_'));
-            if (keys.length === 1 && typeof postData[keys[0]] === 'object') {
-              console.log("Detected keyed structure, extracting from key:", keys[0]);
-              postData = postData[keys[0]];
-            }
-          }
 
-          if (postData && (postData.title || postData.body || postData.content)) {
-            const title = postData.title || topic;
-            const slug = postData.slug?.current || postData.slug || (title)
-              .toLowerCase()
-              .replace(/[^a-z0-9]+/g, "-")
-              .replace(/(^-|-$)/g, "");
-            
-            const content = typeof postData.body === 'string' ? postData.body : 
-                           (postData.body ? JSON.stringify(postData.body, null, 2) : (postData.content || accumulated));
-            
-            const imageUrl =
-              postData.mainImage?.asset?.url ||
-              postData.imageUrl ||
-              `https://pollinations.ai/p/${encodeURIComponent(title)}?width=1200&height=630&seed=${Date.now()}`;
-            
+          if (parsed.success && parsed.draft) {
+            const { draft, authors: fetchedAuthors, categories: fetchedCategories } = parsed;
+
             setPost({
-              title,
-              content,
-              imageUrl,
-              slug,
-              excerpt: postData.excerpt || content.slice(0, 160).replace(/[#*]/g, ""),
+              title: draft.title,
+              content: typeof draft.body === 'string' ? draft.body : JSON.stringify(draft.body, null, 2),
+              imageUrl: draft.mainImageUrl,
+              slug: draft.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+              excerpt: draft.excerpt,
+              seoTitle: draft.seoTitle,
+              seoDescription: draft.seoDescription,
+              body: draft.body,
+              mainImageAssetId: draft.mainImageAssetId,
+              tags: draft.tags,
+              readTime: draft.readTime
             });
-            setStreamedContent(content);
-            if (parsed.success) setPublishStatus("published");
+
+            setStreamedContent(typeof draft.body === 'string' ? draft.body : JSON.stringify(draft.body, (key, value) => {
+              if (key === 'children' && Array.isArray(value)) return value.map(c => c.text).join(' ');
+              return value;
+            }, 2));
+
+            setAuthors(fetchedAuthors || []);
+            setCategories(fetchedCategories || []);
+
+            // Auto-select first if available
+            if (fetchedAuthors?.length > 0) setSelectedAuthor(fetchedAuthors[0]._id);
+            if (fetchedCategories?.length > 0) setSelectedCategory(fetchedCategories[0]._id);
+
           } else {
-            console.log("No recognizable post structure found, falling back to markdown parsing");
-            buildPostFromMarkdown(accumulated);
+            // 1. Extract the actual post data (handle { post: { ... } } or { success: true, post: { ... } })
+            let postData = parsed.post || (parsed.title || parsed.body ? parsed : null);
+
+            // 2. Handle root ➝ post ➝ ID structure (keyed by ID)
+            if (postData && !postData.title && !postData.body) {
+              const keys = Object.keys(postData).filter(k => !k.startsWith('_'));
+              if (keys.length === 1 && typeof postData[keys[0]] === 'object') {
+                console.log("Detected keyed structure, extracting from key:", keys[0]);
+                postData = postData[keys[0]];
+              }
+            }
+
+            if (postData && (postData.title || postData.body || postData.content)) {
+              const title = postData.title || topic;
+              const slug = postData.slug?.current || postData.slug || (title)
+                .toLowerCase()
+                .replace(/[^a-z0-9]+/g, "-")
+                .replace(/(^-|-$)/g, "");
+
+              const content = typeof postData.body === 'string' ? postData.body :
+                (postData.body ? JSON.stringify(postData.body, null, 2) : (postData.content || accumulated));
+
+              const imageUrl =
+                postData.mainImage?.asset?.url ||
+                postData.imageUrl ||
+                `https://pollinations.ai/p/${encodeURIComponent(title)}?width=1200&height=630&seed=${Date.now()}`;
+
+              setPost({
+                title,
+                content,
+                imageUrl,
+                slug,
+                excerpt: postData.excerpt || content.slice(0, 160).replace(/[#*]/g, ""),
+              });
+              setStreamedContent(content);
+              if (parsed.success) setPublishStatus("published");
+            } else {
+              console.log("No recognizable post structure found, falling back to markdown parsing");
+              buildPostFromMarkdown(accumulated);
+            }
           }
         } catch (e) {
           console.log("JSON parse failed, treating as markdown", e);
@@ -117,41 +158,72 @@ export default function GenerateClient() {
       } else {
         const data = await res.json();
         console.log("Received JSON response:", data);
-        
-        let postData = data.post || (data.title || data.body ? data : null);
-        
-        // Handle root ➝ post ➝ ID structure
-        if (postData && !postData.title && !postData.body) {
-          const keys = Object.keys(postData).filter(k => !k.startsWith('_'));
-          if (keys.length === 1 && typeof postData[keys[0]] === 'object') {
-             postData = postData[keys[0]];
-          }
-        }
 
-        if (postData) {
-          const title = postData.title || topic;
-          const slug = postData.slug?.current || postData.slug || (title)
-            .toLowerCase()
-            .replace(/[^a-z0-9]+/g, "-")
-            .replace(/(^-|-$)/g, "");
-          
-          const content = typeof postData.body === 'string' ? postData.body : 
-                         (postData.body ? JSON.stringify(postData.body, null, 2) : (postData.content || ""));
-          
-          const imageUrl =
-            postData.mainImage?.asset?.url ||
-            postData.imageUrl ||
-            `https://pollinations.ai/p/${encodeURIComponent(title)}?width=1200&height=630&seed=${Date.now()}`;
-          
+        if (data.success && data.draft) {
+          const { draft, authors: fetchedAuthors, categories: fetchedCategories } = data;
+
           setPost({
-            title,
-            content,
-            imageUrl,
-            slug,
-            excerpt: postData.excerpt || content.slice(0, 160).replace(/[#*]/g, ""),
+            title: draft.title,
+            content: typeof draft.body === 'string' ? draft.body : JSON.stringify(draft.body, null, 2),
+            imageUrl: draft.mainImageUrl,
+            slug: draft.title.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)+/g, ''),
+            excerpt: draft.excerpt,
+            seoTitle: draft.seoTitle,
+            seoDescription: draft.seoDescription,
+            body: draft.body,
+            mainImageAssetId: draft.mainImageAssetId,
+            tags: draft.tags,
+            readTime: draft.readTime
           });
-          setStreamedContent(content);
-          if (data.success) setPublishStatus("published");
+
+          setStreamedContent(typeof draft.body === 'string' ? draft.body : JSON.stringify(draft.body, (key, value) => {
+            if (key === 'children' && Array.isArray(value)) return value.map(c => c.text).join(' ');
+            return value;
+          }, 2));
+
+          setAuthors(fetchedAuthors || []);
+          setCategories(fetchedCategories || []);
+
+          // Auto-select first if available
+          if (fetchedAuthors?.length > 0) setSelectedAuthor(fetchedAuthors[0]._id);
+          if (fetchedCategories?.length > 0) setSelectedCategory(fetchedCategories[0]._id);
+
+        } else {
+          let postData = data.post || (data.title || data.body ? data : null);
+
+          // Handle root ➝ post ➝ ID structure
+          if (postData && !postData.title && !postData.body) {
+            const keys = Object.keys(postData).filter(k => !k.startsWith('_'));
+            if (keys.length === 1 && typeof postData[keys[0]] === 'object') {
+              postData = postData[keys[0]];
+            }
+          }
+
+          if (postData) {
+            const title = postData.title || topic;
+            const slug = postData.slug?.current || postData.slug || (title)
+              .toLowerCase()
+              .replace(/[^a-z0-9]+/g, "-")
+              .replace(/(^-|-$)/g, "");
+
+            const content = typeof postData.body === 'string' ? postData.body :
+              (postData.body ? JSON.stringify(postData.body, null, 2) : (postData.content || ""));
+
+            const imageUrl =
+              postData.mainImage?.asset?.url ||
+              postData.imageUrl ||
+              `https://pollinations.ai/p/${encodeURIComponent(title)}?width=1200&height=630&seed=${Date.now()}`;
+
+            setPost({
+              title,
+              content,
+              imageUrl,
+              slug,
+              excerpt: postData.excerpt || content.slice(0, 160).replace(/[#*]/g, ""),
+            });
+            setStreamedContent(content);
+            if (data.success) setPublishStatus("published");
+          }
         }
       }
 
@@ -188,7 +260,11 @@ export default function GenerateClient() {
       const res = await fetch("/api/blog/publish", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(post),
+        body: JSON.stringify({
+          ...post,
+          authorId: selectedAuthor,
+          categoryId: selectedCategory
+        }),
       });
       if (!res.ok) throw new Error("Publish failed");
       setPublishStatus("published");
@@ -837,10 +913,67 @@ export default function GenerateClient() {
         .gen-error p { font-size: 0.82rem; color: #fca5a5; }
 
         /* ── Responsive ── */
+        @media (max-width: 1024px) {
+          .gen-main { padding: 2.5rem 1.5rem 5rem; }
+        }
+
         @media (max-width: 768px) {
+          .gen-header { padding: 1rem 1.25rem; }
+
+          .gen-nav { gap: 1rem; }
+          .gen-nav-link { font-size: 0.78rem; }
+
+          .gen-logo-badge { display: none; }
+
           .gen-main { padding: 2rem 1.25rem 4rem; }
+
+          .gen-hero { margin-bottom: 2rem; }
+          .gen-headline { font-size: clamp(1.8rem, 6vw, 2.8rem); }
+          .gen-subline { font-size: 0.9rem; }
+
+          .gen-input-section { margin-bottom: 2rem; }
+
+          .gen-btn-primary {
+            width: 100%;
+            justify-content: center;
+            padding: 0.85rem 1.5rem;
+          }
+
+          .gen-stats-bar { flex-direction: column; }
+          .gen-stat { border-right: none; border-bottom: 1px solid var(--border); }
+          .gen-stat:last-child { border-bottom: none; }
+
           .gen-columns-split { grid-template-columns: 1fr; }
           .gen-pane-side { order: -1; }
+
+          .gen-content-scroll { max-height: 360px; }
+        }
+
+        @media (max-width: 480px) {
+          .gen-header { padding: 0.85rem 1rem; }
+          .gen-logo-text { font-size: 0.9rem; }
+
+          .gen-main { padding: 1.5rem 1rem 3rem; }
+
+          .gen-eyebrow { font-size: 0.65rem; }
+          .gen-headline { font-size: clamp(1.6rem, 8vw, 2.2rem); }
+          .gen-subline { font-size: 0.85rem; }
+
+          .gen-input-wrap { padding: 1rem; }
+          .gen-textarea { font-size: 0.95rem; }
+
+          .gen-pane-header { padding: 0.7rem 1rem; }
+          .gen-pane-title { font-size: 0.78rem; }
+
+          .gen-content-scroll { max-height: 280px; padding: 1rem; }
+          .gen-content-pre { font-size: 0.75rem; }
+
+          .gen-stat { padding: 0.65rem 1rem; }
+          .gen-stat-label { font-size: 0.6rem; }
+          .gen-stat-value { font-size: 0.82rem; }
+
+          .gen-actions { padding: 0.85rem 1rem; }
+          .gen-excerpt-block { padding: 0.85rem 1rem; }
         }
       `}</style>
     </div>

@@ -1,0 +1,10 @@
+.progressBar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #0039FF, #00aaff);
+  z-index: 9999;
+  transition: width 100ms linear;
+  pointer-events: none;
+}

@@ -30,7 +30,8 @@ const POSTS_QUERY = `*[_type == "post" && !(_id in path("drafts.**")) && defined
     excerpt,
     readTime,
     tags,
-    views
+    views,
+    isFeatured
 }`;
 
 async function getPosts() {
@@ -51,16 +52,7 @@ export default async function BlogPage() {
       <Navbar alwaysSolid />
       <main className={styles.main}>
         <div className="container">
-          <div className={`${styles.header} animate-fade-in-up`}>
-            <h1 className={styles.title}>Conninter Blog</h1>
-            <p className={styles.subtitle}>Clinical updates, medical knowledge, and career guidance for doctors and healthcare professionals</p>
-            <p className={styles.description}>
-              The Conninter Blog features expert-written articles covering the latest in medical science, treatment updates,
-              disease conditions, healthcare trends, and career advice—carefully curated to support the clinical practice, learning,
-              and professional growth of doctors and healthcare professionals.
-            </p>
-          </div>
-
+          {/* Hero and the rest of the layout is moved to BlogListClient for state coupling (search/filters) */}
           <BlogListClient posts={posts} categories={CATEGORIES} />
         </div>
       </main>
