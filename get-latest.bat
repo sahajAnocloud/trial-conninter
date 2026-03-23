@@ -1,0 +1,2 @@
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" logging read "resource.labels.service_name=conninter-backend AND severity>=ERROR" --limit=20 --format=json > d:\Conninter-Healthcare-website\backend_latest_error.json
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" builds list --limit=5 --format=json > d:\Conninter-Healthcare-website\builds_latest.json

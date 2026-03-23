@@ -1,0 +1,402 @@
+[
+  {
+    "insertId": "69c10c2000041ba6a206b164",
+    "labels": {
+      "instanceId": "00da6cd2c4004840277682e12aa77e9a05ce353651585679028b67ff9c20f84948e1305545e7b3216276ed5bdb76ea7c614de04fb6b7f282ed2d8a99767d1071c2bdced422e5382f041494b4e19872"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:47:12.281574185Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:47:12.269222Z"
+  },
+  {
+    "insertId": "69c10bf900080e07f67b4d9b",
+    "labels": {
+      "instanceId": "00da6cd2c41901551887d12ca0cf2da6696889463134322567cac1e63470778e1be9f44b24a01490143e7bf35d558b7f5d591dee447e9de4b3b8771f67498b731f6985d7034eb0013a2c3339c8055e"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:46:33.543059550Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:46:33.527879Z"
+  },
+  {
+    "insertId": "69c10bd40006fba3c582e11b",
+    "labels": {
+      "instanceId": "00da6cd2c4333900b88b9603b78bdf1c13a4df06cc1227f69cd34aac7cfa5dd157af2e3ab7af7dc69f5dc175729afbef2a67d4eba705542d63fe18e5d58b6033829df386e5d9c7f870825ca467a1f9"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:45:56.468041588Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:45:56.457635Z"
+  },
+  {
+    "insertId": "69c10baf0002131fbc407fcb",
+    "labels": {
+      "instanceId": "00da6cd2c4e854464ab0f68552bd20ff063fad83f5eec95389418749e392d5013b157b74c7d8625c807b4f52dba9e0dd3385b8211aabde2d7b2de0db7e25c3515f663933c1f6e7b90d0a6691947908"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:45:19.145472779Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:45:19.135967Z"
+  },
+  {
+    "insertId": "69c10b88000a7c1cc54bc8fa",
+    "labels": {
+      "instanceId": "00da6cd2c40e48230df93d5e692ab6889b969dbdb5ce961bf3b1b448eb9bb41bd1ec4cc94ee11eed111736d754cfc124b65c0b131ba92fcf2dbe199a6b265393fe7ff88c3a85af8f45f4be04c57f84"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:44:40.974539996Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:44:40.687132Z"
+  },
+  {
+    "insertId": "69c10b5e0003884c492cf9e4",
+    "labels": {
+      "instanceId": "00da6cd2c420929c073170373e5559a2701af47f99c8af94ab863271730d9b8ab6b007a7f18892bd1c8d8f9ec18828cb90b10789479741f93f726c59831e871971c406ea2b9262aeff7072f40451aa"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:43:58.244687856Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:43:58.231500Z"
+  },
+  {
+    "insertId": "69c10b2d0008338c1bc05d53",
+    "labels": {
+      "instanceId": "00da6cd2c47fcde9442a4bc421c379c656ee7a1c139f2b7846a4ef12ee991fb601f2cdbdc8dcee77e8b4f7286e6559401531eae168de60f4efe84920d42b641a9facb7c4da25285b40b41cb9a65318"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:43:09.549738062Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:43:09.537484Z"
+  },
+  {
+    "insertId": "69c10b050004090f27707a9b",
+    "labels": {
+      "instanceId": "00da6cd2c40598b4f5da7c0441c7309b51e549f282d3461daad132de8542093164e00099cae69edd20e15d422c7a78f0fb414e7caa737233684e45d73b6ad02fcbeb13c84a6d340cf46946348b30e3"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:42:29.274961967Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:42:29.264463Z"
+  },
+  {
+    "insertId": "69c10ada00066bc9b8b6ef2b",
+    "labels": {
+      "instanceId": "00da6cd2c40222972ac4e029ef5cd7e71c163b9f475b8c6472d21bde901537dd346bb65a9b8354ef7ec9257c1243f9dcd82d7fd47cd8a58e200f22bf8b102a049a2db32e86a750e70db60c074cb1ad"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:41:46.430240875Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:41:46.420809Z"
+  },
+  {
+    "insertId": "69c10ac5000374bc1be2b450",
+    "labels": {
+      "instanceId": "00da6cd2c40222972ac4e029ef5cd7e71c163b9f475b8c6472d21bde901537dd346bb65a9b8354ef7ec9257c1243f9dcd82d7fd47cd8a58e200f22bf8b102a049a2db32e86a750e70db60c074cb1ad"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:41:25.239093282Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Meeting request error: MongooseError: Operation `meetingrequests.insertOne()` buffering timed out after 10000ms",
+    "timestamp": "2026-03-23T09:41:25.226492Z"
+  },
+  {
+    "insertId": "69c10a9300083f4ea980407c",
+    "labels": {
+      "instanceId": "00da6cd2c427995fafd0addb33bf78617aa1fbf93737a14f3bae6c48838d25fec027a1fdb1bb0a7cd61b600335d52cef5de9f6978acfb72d9dcb55e53f360ddaea2e78a46b9d0441bd4ba1f722f1f5"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:40:35.832388151Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:40:35.540494Z"
+  },
+  {
+    "insertId": "69c10a8a000cb48f785d27d8",
+    "labels": {
+      "instanceId": "00da6cd2c427995fafd0addb33bf78617aa1fbf93737a14f3bae6c48838d25fec027a1fdb1bb0a7cd61b600335d52cef5de9f6978acfb72d9dcb55e53f360ddaea2e78a46b9d0441bd4ba1f722f1f5"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:40:26.843755530Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Booking error: MongooseError: Operation `bookings.insertOne()` buffering timed out after 10000ms",
+    "timestamp": "2026-03-23T09:40:26.832655Z"
+  },
+  {
+    "insertId": "69c10a7c0000fee01f37936f",
+    "labels": {
+      "instanceId": "00da6cd2c427995fafd0addb33bf78617aa1fbf93737a14f3bae6c48838d25fec027a1fdb1bb0a7cd61b600335d52cef5de9f6978acfb72d9dcb55e53f360ddaea2e78a46b9d0441bd4ba1f722f1f5"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:40:12.079457961Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Booking error: MongooseError: Operation `bookings.insertOne()` buffering timed out after 10000ms",
+    "timestamp": "2026-03-23T09:40:12.065248Z"
+  },
+  {
+    "insertId": "69c1091800035fc604417b83",
+    "labels": {
+      "instanceId": "00da6cd2c4c90bd08db0c214c9f904f4b297007ae57e8b4cd2249e9ca3bd73472ae324b024a6cef3f8a7726c3cfbbea80fd681dbc3c8e1b95e9c7841617609a73938868a17e19fbd09afed04b5ebe0"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:34:16.233816978Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:34:16.221126Z"
+  },
+  {
+    "insertId": "69c1090100035378be79e8f5",
+    "labels": {
+      "instanceId": "00da6cd2c4c90bd08db0c214c9f904f4b297007ae57e8b4cd2249e9ca3bd73472ae324b024a6cef3f8a7726c3cfbbea80fd681dbc3c8e1b95e9c7841617609a73938868a17e19fbd09afed04b5ebe0"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:33:53.227683073Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Meeting request error: MongooseError: Operation `meetingrequests.insertOne()` buffering timed out after 10000ms",
+    "timestamp": "2026-03-23T09:33:53.217976Z"
+  },
+  {
+    "insertId": "69c108dd0008892018fb92a4",
+    "labels": {
+      "instanceId": "00da6cd2c423bcd53763bbc7679eeebe2124bd25934485713b5a0959805e323f798ea8eaaff2000d64d7ff2bede35b6226f5bd5eb5a774780278ba8b10c22e28a59b718b386ece563594d34649f40e"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:33:17.570109750Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T09:33:17.559392Z"
+  },
+  {
+    "insertId": "69c108c7000a526c56c86eec",
+    "labels": {
+      "instanceId": "00da6cd2c423bcd53763bbc7679eeebe2124bd25934485713b5a0959805e323f798ea8eaaff2000d64d7ff2bede35b6226f5bd5eb5a774780278ba8b10c22e28a59b718b386ece563594d34649f40e"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T09:32:55.684414427Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "Signup error: MongooseError: Operation `users.findOne()` buffering timed out after 10000ms",
+    "timestamp": "2026-03-23T09:32:55.676460Z"
+  },
+  {
+    "insertId": "69c0fd6f000bf016c32edfde",
+    "labels": {
+      "instanceId": "00da6cd2c408bb7d34d1fb5a97d48bd9290533b9f675b312af6c188f6144d78c6dfb2913c538fa446578375b24d9e14478c1a8ce2d41bdacfcfdd052f43b0d06b8880a9bb6be245ca2eb77698bede5"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T08:44:31.791041129Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00005-g2l",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T08:44:31.782358Z"
+  },
+  {
+    "insertId": "69c0f9ad000b3ce730874aa3",
+    "labels": {
+      "instanceId": "00da6cd2c4d5223c4b4d81cd640bf1d5de5a0476f846e3d516141a64e8c44eab8e7ee546fa6d349cf49174af2fa6855e1358c30887a1130621c9a58c2744091db7bf3f12342bf4d38ab8760c2fbdb4"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T08:28:29.743350590Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00004-vkr",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T08:28:29.736487Z"
+  },
+  {
+    "insertId": "69c0f81500077359ebbd22cc",
+    "labels": {
+      "instanceId": "00da6cd2c47215d0483c835f6889746bb7c77eeb7e596770f615656502cd8991cc386f8bc18fd9c394759144e59a5d093b027312715bb3ef62626257848cb45b6e2f7a4d65e7e3762841c334844e88"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T08:21:41.499633293Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00003-pdt",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T08:21:41.488281Z"
+  }
+]

@@ -1,0 +1,1 @@
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" logging read "resource.labels.revision_name=conninter-backend-00007-jvp AND logName=\"projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr\"" --limit=20 --format=json > rev7_logs.json

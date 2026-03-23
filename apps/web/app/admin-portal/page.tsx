@@ -70,16 +70,16 @@ export default function AdminPortal() {
     });
     const [loading, setLoading] = useState(true);
 
-    const BACKEND_URL = process.env.NEXT_PUBLIC_BACKEND_URL || 'http://localhost:5000';
+    const API_BASE = '/api';
 
     const fetchData = useCallback(async () => {
         setLoading(true);
         try {
             const [leadsRes, meetingsRes, bookingsRes, newsRes] = await Promise.all([
-                fetch(`${BACKEND_URL}/api/leads`),
-                fetch(`${BACKEND_URL}/api/meeting-requests`),
-                fetch(`${BACKEND_URL}/api/booking`),
-                fetch(`${BACKEND_URL}/api/newsletter`),
+                fetch(`${API_BASE}/leads`),
+                fetch(`${API_BASE}/meeting-requests`),
+                fetch(`${API_BASE}/booking`),
+                fetch(`${API_BASE}/newsletter`),
             ]);
 
             const [leads, meetings, bookings, subscribers] = await Promise.all([
@@ -100,7 +100,7 @@ export default function AdminPortal() {
         } finally {
             setLoading(false);
         }
-    }, [BACKEND_URL]);
+    }, []);
 
     useEffect(() => {
         fetchData();

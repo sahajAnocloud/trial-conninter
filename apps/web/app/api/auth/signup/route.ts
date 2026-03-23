@@ -20,7 +20,8 @@ export async function POST(request: Request) {
         }
 
         // Forward to the Node.js backend
-        const backendRes = await fetch('http://localhost:5000/api/auth/signup', {
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL || 'http://localhost:5000';
+        const backendRes = await fetch(`${backendUrl}/api/auth/signup`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify({ name, email, phone, password }),

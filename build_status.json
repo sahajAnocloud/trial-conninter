@@ -1,0 +1,846 @@
+[
+  {
+    "artifacts": {
+      "images": [
+        "gcr.io/internal-project-experiments/conninter-backend"
+      ]
+    },
+    "createTime": "2026-03-23T10:13:42.163150629Z",
+    "finishTime": "2026-03-23T10:15:55.738417Z",
+    "id": "3faa976b-a258-4157-8ae3-311c3172620b",
+    "images": [
+      "gcr.io/internal-project-experiments/conninter-backend"
+    ],
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/3faa976b-a258-4157-8ae3-311c3172620b?project=1075577764185",
+    "logsBucket": "gs://1075577764185.cloudbuild-logs.googleusercontent.com",
+    "name": "projects/1075577764185/locations/global/builds/3faa976b-a258-4157-8ae3-311c3172620b",
+    "options": {
+      "logging": "LEGACY",
+      "pool": {}
+    },
+    "projectId": "internal-project-experiments",
+    "queueTtl": "3600s",
+    "results": {
+      "buildStepImages": [
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:4ef666089da759809acccd05150295025063923d9df45c4937c38a7b66feabb8"
+      ],
+      "buildStepOutputs": [
+        "",
+        "",
+        ""
+      ],
+      "images": [
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-backend/versions/sha256:17722853169346cda9982211c6cda3cc6166e0b2df9e6fbc8719165e516bdcf3",
+          "digest": "sha256:17722853169346cda9982211c6cda3cc6166e0b2df9e6fbc8719165e516bdcf3",
+          "name": "gcr.io/internal-project-experiments/conninter-backend",
+          "pushTiming": {
+            "endTime": "2026-03-23T10:15:54.974823928Z",
+            "startTime": "2026-03-23T10:15:52.558962387Z"
+          }
+        },
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-backend/versions/sha256:17722853169346cda9982211c6cda3cc6166e0b2df9e6fbc8719165e516bdcf3",
+          "digest": "sha256:17722853169346cda9982211c6cda3cc6166e0b2df9e6fbc8719165e516bdcf3",
+          "name": "gcr.io/internal-project-experiments/conninter-backend:latest",
+          "pushTiming": {
+            "endTime": "2026-03-23T10:15:54.974823928Z",
+            "startTime": "2026-03-23T10:15:52.558962387Z"
+          }
+        }
+      ]
+    },
+    "serviceAccount": "projects/internal-project-experiments/serviceAccounts/1075577764185-compute@developer.gserviceaccount.com",
+    "source": {
+      "storageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774260820666494",
+        "object": "source/1774260816.953771-c5255ea0f9ed4ae4985e4fab53589804.tgz"
+      }
+    },
+    "sourceProvenance": {
+      "fileHashes": {
+        "gs://internal-project-experiments_cloudbuild/source/1774260816.953771-c5255ea0f9ed4ae4985e4fab53589804.tgz#1774260820666494": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "1jU82F3OusIyCRfEfmuZbQ=="
+            },
+            {
+              "type": "SHA256",
+              "value": "05ICggz3uwCKt_FetG-y9wExuM8SpfLlglu1UpV5ExE="
+            }
+          ]
+        }
+      },
+      "resolvedStorageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774260820666494",
+        "object": "source/1774260816.953771-c5255ea0f9ed4ae4985e4fab53589804.tgz"
+      }
+    },
+    "startTime": "2026-03-23T10:13:43.279356396Z",
+    "status": "SUCCESS",
+    "steps": [
+      {
+        "args": [
+          "build",
+          "-t",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "."
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:13:49.900815865Z",
+          "startTime": "2026-03-23T10:13:49.893662973Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T10:14:07.074752427Z",
+          "startTime": "2026-03-23T10:13:49.893662973Z"
+        }
+      },
+      {
+        "args": [
+          "push",
+          "gcr.io/internal-project-experiments/conninter-backend"
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:14:07.076687362Z",
+          "startTime": "2026-03-23T10:14:07.074847542Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T10:14:13.693323888Z",
+          "startTime": "2026-03-23T10:14:07.074847542Z"
+        }
+      },
+      {
+        "args": [
+          "run",
+          "deploy",
+          "conninter-backend",
+          "--image",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "--region",
+          "us-central1",
+          "--platform",
+          "managed",
+          "--allow-unauthenticated",
+          "--set-env-vars",
+          "^@^MONGODB_URI=mongodb://Conninter:EacwRRVslEClgmfc@ac-ysxjsvl-shard-00-00.aicogxn.mongodb.net:27017,ac-ysxjsvl-shard-00-01.aicogxn.mongodb.net:27017,ac-ysxjsvl-shard-00-02.aicogxn.mongodb.net:27017/conninter?authSource=admin&replicaSet=atlas-3qn7q0-shard-0&retryWrites=true&w=majority&tls=true@JWT_SECRET=conninter_super_secret_jwt_key_change_this_in_production@FRONTEND_URL=https://conninter-web-1075577764185.us-central1.run.app"
+        ],
+        "entrypoint": "gcloud",
+        "name": "gcr.io/google.com/cloudsdktool/cloud-sdk",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:15:39.717885043Z",
+          "startTime": "2026-03-23T10:14:13.693627101Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T10:15:52.523919508Z",
+          "startTime": "2026-03-23T10:14:13.693627101Z"
+        }
+      }
+    ],
+    "timeout": "3600s",
+    "timing": {
+      "BUILD": {
+        "endTime": "2026-03-23T10:15:52.558873193Z",
+        "startTime": "2026-03-23T10:13:49.214361556Z"
+      },
+      "FETCHSOURCE": {
+        "endTime": "2026-03-23T10:13:49.214266608Z",
+        "startTime": "2026-03-23T10:13:46.277467294Z"
+      },
+      "PUSH": {
+        "endTime": "2026-03-23T10:15:54.976087935Z",
+        "startTime": "2026-03-23T10:15:52.558960572Z"
+      },
+      "STORAGE_SOURCE": {
+        "endTime": "2026-03-23T10:13:49.214266608Z",
+        "startTime": "2026-03-23T10:13:46.277467294Z"
+      }
+    }
+  },
+  {
+    "artifacts": {
+      "images": [
+        "gcr.io/internal-project-experiments/conninter-backend"
+      ]
+    },
+    "createTime": "2026-03-23T10:09:10.195585359Z",
+    "failureInfo": {
+      "detail": "Build step failure: build step 2 \"gcr.io/google.com/cloudsdktool/cloud-sdk\" failed: step exited with non-zero status: 2",
+      "type": "USER_BUILD_STEP"
+    },
+    "finishTime": "2026-03-23T10:11:19.585479Z",
+    "id": "e263cec6-98b5-4c5f-841e-c1de32486f39",
+    "images": [
+      "gcr.io/internal-project-experiments/conninter-backend"
+    ],
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/e263cec6-98b5-4c5f-841e-c1de32486f39?project=1075577764185",
+    "logsBucket": "gs://1075577764185.cloudbuild-logs.googleusercontent.com",
+    "name": "projects/1075577764185/locations/global/builds/e263cec6-98b5-4c5f-841e-c1de32486f39",
+    "options": {
+      "logging": "LEGACY",
+      "pool": {}
+    },
+    "projectId": "internal-project-experiments",
+    "queueTtl": "3600s",
+    "results": {
+      "buildStepImages": [
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:4ef666089da759809acccd05150295025063923d9df45c4937c38a7b66feabb8"
+      ],
+      "buildStepOutputs": [
+        "",
+        "",
+        ""
+      ]
+    },
+    "serviceAccount": "projects/internal-project-experiments/serviceAccounts/1075577764185-compute@developer.gserviceaccount.com",
+    "source": {
+      "storageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774260548604333",
+        "object": "source/1774260545.160371-bb4acf644d9a4ebd9416afd84e05a056.tgz"
+      }
+    },
+    "sourceProvenance": {
+      "fileHashes": {
+        "gs://internal-project-experiments_cloudbuild/source/1774260545.160371-bb4acf644d9a4ebd9416afd84e05a056.tgz#1774260548604333": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "jRC1cai15dB8NRMs2K0M5g=="
+            },
+            {
+              "type": "SHA256",
+              "value": "uSbDMqgBGA8yznB16kOi3hoYpVGSKowLN33wGAVQSKo="
+            }
+          ]
+        }
+      },
+      "resolvedStorageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774260548604333",
+        "object": "source/1774260545.160371-bb4acf644d9a4ebd9416afd84e05a056.tgz"
+      }
+    },
+    "startTime": "2026-03-23T10:09:10.992855852Z",
+    "status": "FAILURE",
+    "steps": [
+      {
+        "args": [
+          "build",
+          "-t",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "."
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:09:17.247673813Z",
+          "startTime": "2026-03-23T10:09:17.240788579Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T10:09:33.884337618Z",
+          "startTime": "2026-03-23T10:09:17.240788579Z"
+        }
+      },
+      {
+        "args": [
+          "push",
+          "gcr.io/internal-project-experiments/conninter-backend"
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:09:33.886674674Z",
+          "startTime": "2026-03-23T10:09:33.884502796Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T10:09:40.469231570Z",
+          "startTime": "2026-03-23T10:09:33.884502796Z"
+        }
+      },
+      {
+        "args": [
+          "run",
+          "deploy",
+          "conninter-backend",
+          "--image",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "--region",
+          "us-central1",
+          "--platform",
+          "managed",
+          "--allow-unauthenticated",
+          "--set-env-vars",
+          "MONGODB_URI=mongodb://Conninter:EacwRRVslEClgmfc@ac-ysxjsvl-shard-00-00.aicogxn.mongodb.net:27017,ac-ysxjsvl-shard-00-01.aicogxn.mongodb.net:27017,ac-ysxjsvl-shard-00-02.aicogxn.mongodb.net:27017/conninter?authSource=admin&replicaSet=atlas-3qn7q0-shard-0&retryWrites=true&w=majority&tls=true,JWT_SECRET=conninter_super_secret_jwt_key_change_this_in_production,FRONTEND_URL=https://conninter-web-1075577764185.us-central1.run.app"
+        ],
+        "entrypoint": "gcloud",
+        "exitCode": 2,
+        "name": "gcr.io/google.com/cloudsdktool/cloud-sdk",
+        "pullTiming": {
+          "endTime": "2026-03-23T10:11:05.490664701Z",
+          "startTime": "2026-03-23T10:09:40.469336139Z"
+        },
+        "status": "FAILURE",
+        "timing": {
+          "endTime": "2026-03-23T10:11:08.002193417Z",
+          "startTime": "2026-03-23T10:09:40.469336139Z"
+        }
+      }
+    ],
+    "timeout": "3600s",
+    "timing": {
+      "BUILD": {
+        "endTime": "2026-03-23T10:11:08.002290674Z",
+        "startTime": "2026-03-23T10:09:16.590191905Z"
+      },
+      "FETCHSOURCE": {
+        "endTime": "2026-03-23T10:09:16.590102380Z",
+        "startTime": "2026-03-23T10:09:13.762665138Z"
+      },
+      "STORAGE_SOURCE": {
+        "endTime": "2026-03-23T10:09:16.590102380Z",
+        "startTime": "2026-03-23T10:09:13.762665138Z"
+      }
+    }
+  },
+  {
+    "artifacts": {
+      "images": [
+        "gcr.io/internal-project-experiments/conninter-backend"
+      ]
+    },
+    "createTime": "2026-03-23T09:54:14.537270706Z",
+    "finishTime": "2026-03-23T09:56:32.320861Z",
+    "id": "a6825623-cdbd-47d0-bbe4-dbebee9b8f81",
+    "images": [
+      "gcr.io/internal-project-experiments/conninter-backend"
+    ],
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/a6825623-cdbd-47d0-bbe4-dbebee9b8f81?project=1075577764185",
+    "logsBucket": "gs://1075577764185.cloudbuild-logs.googleusercontent.com",
+    "name": "projects/1075577764185/locations/global/builds/a6825623-cdbd-47d0-bbe4-dbebee9b8f81",
+    "options": {
+      "logging": "LEGACY",
+      "pool": {}
+    },
+    "projectId": "internal-project-experiments",
+    "queueTtl": "3600s",
+    "results": {
+      "buildStepImages": [
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:4ef666089da759809acccd05150295025063923d9df45c4937c38a7b66feabb8"
+      ],
+      "buildStepOutputs": [
+        "",
+        "",
+        ""
+      ],
+      "images": [
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-backend/versions/sha256:c1046b5af4b5a935d72f8cbe0d95aaf84f682cb7b8fffce159259b293ddf0bb0",
+          "digest": "sha256:c1046b5af4b5a935d72f8cbe0d95aaf84f682cb7b8fffce159259b293ddf0bb0",
+          "name": "gcr.io/internal-project-experiments/conninter-backend",
+          "pushTiming": {
+            "endTime": "2026-03-23T09:56:31.514307695Z",
+            "startTime": "2026-03-23T09:56:29.906589348Z"
+          }
+        },
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-backend/versions/sha256:c1046b5af4b5a935d72f8cbe0d95aaf84f682cb7b8fffce159259b293ddf0bb0",
+          "digest": "sha256:c1046b5af4b5a935d72f8cbe0d95aaf84f682cb7b8fffce159259b293ddf0bb0",
+          "name": "gcr.io/internal-project-experiments/conninter-backend:latest",
+          "pushTiming": {
+            "endTime": "2026-03-23T09:56:31.514307695Z",
+            "startTime": "2026-03-23T09:56:29.906589348Z"
+          }
+        }
+      ]
+    },
+    "serviceAccount": "projects/internal-project-experiments/serviceAccounts/1075577764185-compute@developer.gserviceaccount.com",
+    "source": {
+      "storageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774259653790004",
+        "object": "source/1774259649.936612-5776e40f161c4e6ba0070c05835511fe.tgz"
+      }
+    },
+    "sourceProvenance": {
+      "fileHashes": {
+        "gs://internal-project-experiments_cloudbuild/source/1774259649.936612-5776e40f161c4e6ba0070c05835511fe.tgz#1774259653790004": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "HBgbW49aRaGpLQ4OhAT-FA=="
+            },
+            {
+              "type": "SHA256",
+              "value": "iXJdoy91-iAG4sd7gAGkZQdIrPnbNJy3o-B9bYmxzD0="
+            }
+          ]
+        }
+      },
+      "resolvedStorageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774259653790004",
+        "object": "source/1774259649.936612-5776e40f161c4e6ba0070c05835511fe.tgz"
+      }
+    },
+    "startTime": "2026-03-23T09:54:15.486316203Z",
+    "status": "SUCCESS",
+    "steps": [
+      {
+        "args": [
+          "build",
+          "-t",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "."
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:54:20.665720280Z",
+          "startTime": "2026-03-23T09:54:20.658057965Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:54:38.485303921Z",
+          "startTime": "2026-03-23T09:54:20.658057965Z"
+        }
+      },
+      {
+        "args": [
+          "push",
+          "gcr.io/internal-project-experiments/conninter-backend"
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:54:38.486868486Z",
+          "startTime": "2026-03-23T09:54:38.485384109Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:54:43.172164312Z",
+          "startTime": "2026-03-23T09:54:38.485384109Z"
+        }
+      },
+      {
+        "args": [
+          "run",
+          "deploy",
+          "conninter-backend",
+          "--image",
+          "gcr.io/internal-project-experiments/conninter-backend",
+          "--region",
+          "us-central1",
+          "--platform",
+          "managed",
+          "--allow-unauthenticated",
+          "--set-env-vars",
+          "MONGODB_URI=mongodb+srv://Conninter:EacwRRVslEClgmfc@cluster0.aicogxn.mongodb.net/conninter?retryWrites=true&w=majority,JWT_SECRET=conninter_super_secret_jwt_key_change_this_in_production,FRONTEND_URL=https://conninter-web-1075577764185.us-central1.run.app"
+        ],
+        "entrypoint": "gcloud",
+        "name": "gcr.io/google.com/cloudsdktool/cloud-sdk",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:56:06.371531342Z",
+          "startTime": "2026-03-23T09:54:43.172289951Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:56:29.886710148Z",
+          "startTime": "2026-03-23T09:54:43.172289951Z"
+        }
+      }
+    ],
+    "timeout": "3600s",
+    "timing": {
+      "BUILD": {
+        "endTime": "2026-03-23T09:56:29.906524298Z",
+        "startTime": "2026-03-23T09:54:20.018755137Z"
+      },
+      "FETCHSOURCE": {
+        "endTime": "2026-03-23T09:54:20.018522077Z",
+        "startTime": "2026-03-23T09:54:16.970067116Z"
+      },
+      "PUSH": {
+        "endTime": "2026-03-23T09:56:31.515325312Z",
+        "startTime": "2026-03-23T09:56:29.906587860Z"
+      },
+      "STORAGE_SOURCE": {
+        "endTime": "2026-03-23T09:54:20.018522077Z",
+        "startTime": "2026-03-23T09:54:16.970067116Z"
+      }
+    }
+  },
+  {
+    "artifacts": {
+      "images": [
+        "gcr.io/internal-project-experiments/conninter-web"
+      ]
+    },
+    "createTime": "2026-03-23T09:21:16.112361820Z",
+    "finishTime": "2026-03-23T09:30:56.023121Z",
+    "id": "30f5160e-77f0-4dfd-8ba9-1d80f7e5e0dd",
+    "images": [
+      "gcr.io/internal-project-experiments/conninter-web"
+    ],
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/30f5160e-77f0-4dfd-8ba9-1d80f7e5e0dd?project=1075577764185",
+    "logsBucket": "gs://1075577764185.cloudbuild-logs.googleusercontent.com",
+    "name": "projects/1075577764185/locations/global/builds/30f5160e-77f0-4dfd-8ba9-1d80f7e5e0dd",
+    "options": {
+      "logging": "LEGACY",
+      "pool": {}
+    },
+    "projectId": "internal-project-experiments",
+    "queueTtl": "3600s",
+    "results": {
+      "buildStepImages": [
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:4ef666089da759809acccd05150295025063923d9df45c4937c38a7b66feabb8"
+      ],
+      "buildStepOutputs": [
+        "",
+        "",
+        ""
+      ],
+      "images": [
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-web/versions/sha256:cfb18096f34816a4be3611e4ee0f40f250af91334a458faabfab5a72ca26c545",
+          "digest": "sha256:cfb18096f34816a4be3611e4ee0f40f250af91334a458faabfab5a72ca26c545",
+          "name": "gcr.io/internal-project-experiments/conninter-web",
+          "pushTiming": {
+            "endTime": "2026-03-23T09:30:55.161312119Z",
+            "startTime": "2026-03-23T09:30:53.944546358Z"
+          }
+        },
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-web/versions/sha256:cfb18096f34816a4be3611e4ee0f40f250af91334a458faabfab5a72ca26c545",
+          "digest": "sha256:cfb18096f34816a4be3611e4ee0f40f250af91334a458faabfab5a72ca26c545",
+          "name": "gcr.io/internal-project-experiments/conninter-web:latest",
+          "pushTiming": {
+            "endTime": "2026-03-23T09:30:55.161312119Z",
+            "startTime": "2026-03-23T09:30:53.944546358Z"
+          }
+        }
+      ]
+    },
+    "serviceAccount": "projects/internal-project-experiments/serviceAccounts/1075577764185-compute@developer.gserviceaccount.com",
+    "source": {
+      "storageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774257674475901",
+        "object": "source/1774257473.757331-ecd99d5f5b4d4861bcf90c5964a9bf11.tgz"
+      }
+    },
+    "sourceProvenance": {
+      "fileHashes": {
+        "gs://internal-project-experiments_cloudbuild/source/1774257473.757331-ecd99d5f5b4d4861bcf90c5964a9bf11.tgz#1774257674475901": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "52_P6ys5gyLZcfKFx-Bh5Q=="
+            },
+            {
+              "type": "SHA256",
+              "value": "6AD7D9T1Ne8Qu1IQl9Jla9p18QW60Exiixqajb7P19o="
+            }
+          ]
+        }
+      },
+      "resolvedStorageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774257674475901",
+        "object": "source/1774257473.757331-ecd99d5f5b4d4861bcf90c5964a9bf11.tgz"
+      }
+    },
+    "startTime": "2026-03-23T09:21:17.761374342Z",
+    "status": "SUCCESS",
+    "steps": [
+      {
+        "args": [
+          "build",
+          "-t",
+          "gcr.io/internal-project-experiments/conninter-web",
+          "--build-arg",
+          "NEXT_PUBLIC_SANITY_PROJECT_ID=sor7rfbm",
+          "--build-arg",
+          "NEXT_PUBLIC_SANITY_DATASET=production",
+          "--build-arg",
+          "NEXT_PUBLIC_WHATSAPP_NUMBER=919330361411",
+          "--build-arg",
+          "NEXT_PUBLIC_API_URL=https://conninter-backend-1075577764185.us-central1.run.app",
+          "."
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:21:35.292393163Z",
+          "startTime": "2026-03-23T09:21:35.282815256Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:28:49.381467654Z",
+          "startTime": "2026-03-23T09:21:35.282815256Z"
+        }
+      },
+      {
+        "args": [
+          "push",
+          "gcr.io/internal-project-experiments/conninter-web"
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:28:49.384322663Z",
+          "startTime": "2026-03-23T09:28:49.381549048Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:28:57.108539052Z",
+          "startTime": "2026-03-23T09:28:49.381549048Z"
+        }
+      },
+      {
+        "args": [
+          "run",
+          "deploy",
+          "conninter-web",
+          "--image",
+          "gcr.io/internal-project-experiments/conninter-web",
+          "--region",
+          "us-central1",
+          "--platform",
+          "managed",
+          "--allow-unauthenticated",
+          "--set-env-vars",
+          "BACKEND_URL=https://conninter-backend-1075577764185.us-central1.run.app,NEXTAUTH_URL=https://conninter-web-1075577764185.us-central1.run.app,NEXTAUTH_SECRET=secret_123_abc_xyz,ADMIN_EMAIL=sahaj@anocloud.in,ADMIN_PASSWORD=Sahaj@12345"
+        ],
+        "entrypoint": "gcloud",
+        "name": "gcr.io/google.com/cloudsdktool/cloud-sdk",
+        "pullTiming": {
+          "endTime": "2026-03-23T09:30:42.591358373Z",
+          "startTime": "2026-03-23T09:28:57.108662050Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T09:30:53.886515174Z",
+          "startTime": "2026-03-23T09:28:57.108662050Z"
+        }
+      }
+    ],
+    "substitutions": {
+      "_NEXT_PUBLIC_API_URL": "https://conninter-backend-1075577764185.us-central1.run.app",
+      "_NEXT_PUBLIC_SANITY_DATASET": "production",
+      "_NEXT_PUBLIC_SANITY_PROJECT_ID": "sor7rfbm",
+      "_NEXT_PUBLIC_WHATSAPP_NUMBER": "919330361411"
+    },
+    "timeout": "3600s",
+    "timing": {
+      "BUILD": {
+        "endTime": "2026-03-23T09:30:53.944416244Z",
+        "startTime": "2026-03-23T09:21:34.634495958Z"
+      },
+      "FETCHSOURCE": {
+        "endTime": "2026-03-23T09:21:34.634433212Z",
+        "startTime": "2026-03-23T09:21:19.053243512Z"
+      },
+      "PUSH": {
+        "endTime": "2026-03-23T09:30:55.162812402Z",
+        "startTime": "2026-03-23T09:30:53.944528713Z"
+      },
+      "STORAGE_SOURCE": {
+        "endTime": "2026-03-23T09:21:34.634433212Z",
+        "startTime": "2026-03-23T09:21:19.053243512Z"
+      }
+    }
+  },
+  {
+    "artifacts": {
+      "images": [
+        "gcr.io/internal-project-experiments/conninter-web"
+      ]
+    },
+    "createTime": "2026-03-23T08:47:19.096403382Z",
+    "finishTime": "2026-03-23T08:55:51.283901Z",
+    "id": "97226efa-859b-4604-8c6d-9d313612feb2",
+    "images": [
+      "gcr.io/internal-project-experiments/conninter-web"
+    ],
+    "logUrl": "https://console.cloud.google.com/cloud-build/builds/97226efa-859b-4604-8c6d-9d313612feb2?project=1075577764185",
+    "logsBucket": "gs://1075577764185.cloudbuild-logs.googleusercontent.com",
+    "name": "projects/1075577764185/locations/global/builds/97226efa-859b-4604-8c6d-9d313612feb2",
+    "options": {
+      "logging": "LEGACY",
+      "pool": {}
+    },
+    "projectId": "internal-project-experiments",
+    "queueTtl": "3600s",
+    "results": {
+      "buildStepImages": [
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:a4cffc2aa873ac215d44a7f4765951a202897d0aec6c89e8cb1d191dff4c6415",
+        "sha256:4ef666089da759809acccd05150295025063923d9df45c4937c38a7b66feabb8"
+      ],
+      "buildStepOutputs": [
+        "",
+        "",
+        ""
+      ],
+      "images": [
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-web/versions/sha256:38e3718d5ee0e91a9377c792d2c25f7aea221f3353fa0b8a527775c773697a9e",
+          "digest": "sha256:38e3718d5ee0e91a9377c792d2c25f7aea221f3353fa0b8a527775c773697a9e",
+          "name": "gcr.io/internal-project-experiments/conninter-web",
+          "pushTiming": {
+            "endTime": "2026-03-23T08:55:50.339728693Z",
+            "startTime": "2026-03-23T08:55:47.780158299Z"
+          }
+        },
+        {
+          "artifactRegistryPackage": "projects/internal-project-experiments/locations/us/repositories/gcr.io/packages/conninter-web/versions/sha256:38e3718d5ee0e91a9377c792d2c25f7aea221f3353fa0b8a527775c773697a9e",
+          "digest": "sha256:38e3718d5ee0e91a9377c792d2c25f7aea221f3353fa0b8a527775c773697a9e",
+          "name": "gcr.io/internal-project-experiments/conninter-web:latest",
+          "pushTiming": {
+            "endTime": "2026-03-23T08:55:50.339728693Z",
+            "startTime": "2026-03-23T08:55:47.780158299Z"
+          }
+        }
+      ]
+    },
+    "serviceAccount": "projects/internal-project-experiments/serviceAccounts/1075577764185-compute@developer.gserviceaccount.com",
+    "source": {
+      "storageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774255638507869",
+        "object": "source/1774255464.167286-098010bb1fa54b27a85ef22903a04b1d.tgz"
+      }
+    },
+    "sourceProvenance": {
+      "fileHashes": {
+        "gs://internal-project-experiments_cloudbuild/source/1774255464.167286-098010bb1fa54b27a85ef22903a04b1d.tgz#1774255638507869": {
+          "fileHash": [
+            {
+              "type": "MD5",
+              "value": "Pj4sN_lp2kBiISIWvTO7zw=="
+            },
+            {
+              "type": "SHA256",
+              "value": "i9Os1h8Vmzvdoo6FPfBl95_Do_A3uwepxiAjUPbDel4="
+            }
+          ]
+        }
+      },
+      "resolvedStorageSource": {
+        "bucket": "internal-project-experiments_cloudbuild",
+        "generation": "1774255638507869",
+        "object": "source/1774255464.167286-098010bb1fa54b27a85ef22903a04b1d.tgz"
+      }
+    },
+    "startTime": "2026-03-23T08:47:19.876559383Z",
+    "status": "SUCCESS",
+    "steps": [
+      {
+        "args": [
+          "build",
+          "-t",
+          "gcr.io/internal-project-experiments/conninter-web",
+          "--build-arg",
+          "NEXT_PUBLIC_SANITY_PROJECT_ID=sor7rfbm",
+          "--build-arg",
+          "NEXT_PUBLIC_SANITY_DATASET=production",
+          "--build-arg",
+          "NEXT_PUBLIC_WHATSAPP_NUMBER=919330361411",
+          "--build-arg",
+          "NEXT_PUBLIC_API_URL=https://conninter-backend-1075577764185.us-central1.run.app",
+          "."
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T08:47:35.746913849Z",
+          "startTime": "2026-03-23T08:47:35.741665569Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T08:54:08.699111671Z",
+          "startTime": "2026-03-23T08:47:35.741665569Z"
+        }
+      },
+      {
+        "args": [
+          "push",
+          "gcr.io/internal-project-experiments/conninter-web"
+        ],
+        "name": "gcr.io/cloud-builders/docker",
+        "pullTiming": {
+          "endTime": "2026-03-23T08:54:08.701689783Z",
+          "startTime": "2026-03-23T08:54:08.699197988Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T08:54:17.759235293Z",
+          "startTime": "2026-03-23T08:54:08.699197988Z"
+        }
+      },
+      {
+        "args": [
+          "run",
+          "deploy",
+          "conninter-web",
+          "--image",
+          "gcr.io/internal-project-experiments/conninter-web",
+          "--region",
+          "us-central1",
+          "--platform",
+          "managed",
+          "--allow-unauthenticated",
+          "--set-env-vars",
+          "BACKEND_URL=https://conninter-backend-1075577764185.us-central1.run.app,NEXTAUTH_URL=https://conninter-web-1075577764185.us-central1.run.app,NEXTAUTH_SECRET=secret_123_abc_xyz,ADMIN_EMAIL=sahaj@anocloud.in,ADMIN_PASSWORD=Sahaj@12345"
+        ],
+        "entrypoint": "gcloud",
+        "name": "gcr.io/google.com/cloudsdktool/cloud-sdk",
+        "pullTiming": {
+          "endTime": "2026-03-23T08:55:35.216892267Z",
+          "startTime": "2026-03-23T08:54:17.759302452Z"
+        },
+        "status": "SUCCESS",
+        "timing": {
+          "endTime": "2026-03-23T08:55:47.740928618Z",
+          "startTime": "2026-03-23T08:54:17.759302452Z"
+        }
+      }
+    ],
+    "substitutions": {
+      "_NEXT_PUBLIC_API_URL": "https://conninter-backend-1075577764185.us-central1.run.app",
+      "_NEXT_PUBLIC_SANITY_DATASET": "production",
+      "_NEXT_PUBLIC_SANITY_PROJECT_ID": "sor7rfbm",
+      "_NEXT_PUBLIC_WHATSAPP_NUMBER": "919330361411"
+    },
+    "timeout": "3600s",
+    "timing": {
+      "BUILD": {
+        "endTime": "2026-03-23T08:55:47.780103860Z",
+        "startTime": "2026-03-23T08:47:35.186950302Z"
+      },
+      "FETCHSOURCE": {
+        "endTime": "2026-03-23T08:47:35.186862904Z",
+        "startTime": "2026-03-23T08:47:22.145714288Z"
+      },
+      "PUSH": {
+        "endTime": "2026-03-23T08:55:50.340670360Z",
+        "startTime": "2026-03-23T08:55:47.780156867Z"
+      },
+      "STORAGE_SOURCE": {
+        "endTime": "2026-03-23T08:47:35.186862904Z",
+        "startTime": "2026-03-23T08:47:22.145714288Z"
+      }
+    }
+  }
+]

@@ -1,0 +1,27 @@
+{
+  "txts": [
+    [
+      "authSource=admin&replicaSet=atlas-4c3hgl-shard-0"
+    ]
+  ],
+  "addresses": [
+    {
+      "name": "ac-pztmdrz-shard-00-02.vturwwg.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    },
+    {
+      "name": "ac-pztmdrz-shard-00-01.vturwwg.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    },
+    {
+      "name": "ac-pztmdrz-shard-00-00.vturwwg.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    }
+  ]
+}

@@ -1,0 +1,1 @@
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" logging read "resource.labels.service_name=conninter-backend AND logName=\"projects/internal-project-experiments/logs/run.googleapis.com%%2Fstderr\"" --limit=10 --freshness=10m --format=json > backend_stderr_now.json

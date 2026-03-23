@@ -1,8 +1,14 @@
 const mongoose = require('mongoose');
 
+// Direct replica-set URI — CORRECT cluster (vturwwg), bypasses SRV DNS broken on Cloud Run
+const DIRECT_URI = "mongodb://Conninter:EacwRRVslEClgmfc@ac-pztmdrz-shard-00-00.vturwwg.mongodb.net:27017,ac-pztmdrz-shard-00-01.vturwwg.mongodb.net:27017,ac-pztmdrz-shard-00-02.vturwwg.mongodb.net:27017/conninter?authSource=admin&replicaSet=atlas-4c3hgl-shard-0&retryWrites=true&w=majority&tls=true";
+
 const connectDB = async () => {
   try {
-    const conn = await mongoose.connect(process.env.MONGODB_URI);
+    const conn = await mongoose.connect(DIRECT_URI, {
+      serverSelectionTimeoutMS: 30000,
+      family: 4
+    });
     console.log(`✅ MongoDB Connected: ${conn.connection.host}`);
   } catch (error) {
     console.error(`❌ MongoDB Connection Error: ${error.message}`);
@@ -11,3 +17,4 @@ const connectDB = async () => {
 };
 
 module.exports = connectDB;
+

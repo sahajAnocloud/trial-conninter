@@ -1,0 +1,27 @@
+{
+  "txts": [
+    [
+      "authSource=admin&replicaSet=atlas-3qn7q0-shard-0"
+    ]
+  ],
+  "addresses": [
+    {
+      "name": "ac-ysxjsvl-shard-00-01.aicogxn.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    },
+    {
+      "name": "ac-ysxjsvl-shard-00-02.aicogxn.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    },
+    {
+      "name": "ac-ysxjsvl-shard-00-00.aicogxn.mongodb.net",
+      "port": 27017,
+      "priority": 0,
+      "weight": 0
+    }
+  ]
+}

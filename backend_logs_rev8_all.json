@@ -1,0 +1,376 @@
+[
+  {
+    "insertId": "69c1159000049a6d9404ffb5",
+    "labels": {
+      "instanceId": "00da6cd2c46248c7690e4945c40dd1c870c3ec7f7aee0fd7a971a385fd5955b0cf089ef898861edaaed405f349fa810f14ae8669ace06fd44972ab2b09ba8e088f98aa12b2342fc785e7fb09861d9a"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T10:27:28.315503464Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T10:27:28.301677Z"
+  },
+  {
+    "insertId": "69c115860004abd8d7dc595b",
+    "labels": {
+      "instanceId": "00da6cd2c46248c7690e4945c40dd1c870c3ec7f7aee0fd7a971a385fd5955b0cf089ef898861edaaed405f349fa810f14ae8669ace06fd44972ab2b09ba8e088f98aa12b2342fc785e7fb09861d9a"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T10:27:18.405184798Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"conninter-backend-1\" on port 8080.",
+    "timestamp": "2026-03-23T10:27:18.306136Z"
+  },
+  {
+    "insertId": "69c115860004a6d74f65ae31",
+    "labels": {
+      "instanceId": "00da6cd2c46248c7690e4945c40dd1c870c3ec7f7aee0fd7a971a385fd5955b0cf089ef898861edaaed405f349fa810f14ae8669ace06fd44972ab2b09ba8e088f98aa12b2342fc785e7fb09861d9a"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-23T10:27:18.315271780Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? Server running on http://localhost:8080",
+    "timestamp": "2026-03-23T10:27:18.304855Z"
+  },
+  {
+    "insertId": "69c115850000f126c6506fc1",
+    "labels": {
+      "instanceId": "00da6cd2c46248c7690e4945c40dd1c870c3ec7f7aee0fd7a971a385fd5955b0cf089ef898861edaaed405f349fa810f14ae8669ace06fd44972ab2b09ba8e088f98aa12b2342fc785e7fb09861d9a",
+      "scaling_reason": "AUTOSCALING"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T10:27:17.075013415Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: AUTOSCALING - Instance started due to configured scaling factors (e.g. CPU utilization, request throughput, etc.) or no existing capacity for current traffic.",
+    "timestamp": "2026-03-23T10:27:17.061734Z"
+  },
+  {
+    "httpRequest": {
+      "latency": "10.983007058s",
+      "protocol": "HTTP/1.1",
+      "remoteIp": "2600:1900:0:2d03::3100",
+      "requestMethod": "POST",
+      "requestSize": "541",
+      "requestUrl": "https://conninter-backend-1075577764185.us-central1.run.app/api/booking",
+      "responseSize": "67",
+      "serverIp": "2600:1900:4241:200::",
+      "status": 503,
+      "userAgent": "node"
+    },
+    "insertId": "69c115900004c28298b4e411",
+    "labels": {
+      "instanceId": "00da6cd2c46248c7690e4945c40dd1c870c3ec7f7aee0fd7a971a385fd5955b0cf089ef898861edaaed405f349fa810f14ae8669ace06fd44972ab2b09ba8e088f98aa12b2342fc785e7fb09861d9a"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Frequests",
+    "receiveTimestamp": "2026-03-23T10:27:28.325511770Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "ERROR",
+    "spanId": "d616fcb8f8f41428",
+    "textPayload": "The request failed because either the HTTP response was malformed or connection to the instance had an error. Additional troubleshooting documentation can be found at: https://cloud.google.com/run/docs/troubleshooting#malformed-response-or-connection-error",
+    "timestamp": "2026-03-23T10:27:17.059092Z",
+    "trace": "projects/internal-project-experiments/traces/37b8db6fefd48f94696b4d86d461aff8",
+    "traceSampled": true
+  },
+  {
+    "insertId": "69c1153e000d8a2a025475be",
+    "labels": {
+      "container_name": "conninter-backend-1",
+      "instanceId": "00da6cd2c4a37bd9f745ebf1da78660a1288a9f559faba3b60b1648b1d15c325bcf706357232cda15ca28cca7785e85d26df131946638fd37654a53c1339124e1c3d492493d43607ea62b6be19876c"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T10:26:06.895959238Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "WARNING",
+    "textPayload": "Container called exit(1).",
+    "timestamp": "2026-03-23T10:26:06.887285902Z"
+  },
+  {
+    "insertId": "69c1153d0007e153bb83307d",
+    "labels": {
+      "instanceId": "00da6cd2c4a37bd9f745ebf1da78660a1288a9f559faba3b60b1648b1d15c325bcf706357232cda15ca28cca7785e85d26df131946638fd37654a53c1339124e1c3d492493d43607ea62b6be19876c"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstderr",
+    "receiveTimestamp": "2026-03-23T10:26:05.524936528Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connection Error: Could not connect to any servers in your MongoDB Atlas cluster. One common reason is that you're trying to access the database from an IP that isn't whitelisted. Make sure your current IP address is on your Atlas cluster's IP whitelist: https://www.mongodb.com/docs/atlas/security-whitelist/",
+    "timestamp": "2026-03-23T10:26:05.516435Z"
+  },
+  {
+    "insertId": "-hr07epd9eu8",
+    "logName": "projects/internal-project-experiments/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/internal-project-experiments/revisions/conninter-backend-00008-7l7",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "20",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "335b36e4-af8f-4f58-ab1f-81de7a71603a",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "1075577764185-compute@developer.gserviceaccount.com"
+          },
+          "creationTimestamp": "2026-03-23T10:25:44.929447Z",
+          "generation": 1,
+          "labels": {
+            "client.knative.dev/nonce": "ddtfzdvecs",
+            "cloud.googleapis.com/location": "us-central1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "conninter-backend",
+            "serving.knative.dev/configurationGeneration": "8",
+            "serving.knative.dev/route": "conninter-backend",
+            "serving.knative.dev/service": "conninter-backend",
+            "serving.knative.dev/serviceUid": "4c26d058-d0c7-4b3a-98ff-43813bb1b9c4"
+          },
+          "name": "conninter-backend-00008-7l7",
+          "namespace": "1075577764185",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "conninter-backend",
+              "uid": "979378cb-0534-46d1-bf29-0284858e0430"
+            }
+          ],
+          "resourceVersion": "AAZNrnWNPhA",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/1075577764185/revisions/conninter-backend-00008-7l7",
+          "uid": "0ba97968-1779-4297-bb7a-936001e99071"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "MONGODB_URI",
+                  "value": "mongodb+srv://Conninter:EacwRRVslEClgmfc@cluster0.aicogxn.mongodb.net/conninter?retryWrites=true&w=majority"
+                },
+                {
+                  "name": "JWT_SECRET",
+                  "value": "conninter_super_secret_jwt_key_change_this_in_production"
+                },
+                {
+                  "name": "FRONTEND_URL",
+                  "value": "https://conninter-web-1075577764185.us-central1.run.app"
+                }
+              ],
+              "image": "gcr.io/internal-project-experiments/conninter-backend@sha256:e76566a62bc7e696e3a6a11ede1397cf4a1b412c74986a684a49011cad802c99",
+              "name": "conninter-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "1075577764185-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-23T10:25:52.102928Z",
+              "message": "Deploying revision succeeded in 7.17s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T10:25:52.059862Z",
+              "message": "Containers became healthy in 2.18s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T10:25:48.203126Z",
+              "message": "Container image import completed in 2.35s.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T10:25:49.669844Z",
+              "message": "Provisioning imported containers completed in 1.47s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "gcr.io/internal-project-experiments/conninter-backend@sha256:e76566a62bc7e696e3a6a11ede1397cf4a1b412c74986a684a49011cad802c99",
+              "name": "conninter-backend-1"
+            }
+          ],
+          "imageDigest": "gcr.io/internal-project-experiments/conninter-backend@sha256:e76566a62bc7e696e3a6a11ede1397cf4a1b412c74986a684a49011cad802c99",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=internal-project-experiments&resource=cloud_run_revision/service_name/conninter-backend/revision_name/conninter-backend-00008-7l7&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22conninter-backend%22%0Aresource.labels.revision_name%3D%22conninter-backend-00008-7l7%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision conninter-backend-00008-7l7 with message: Deploying revision succeeded in 7.17s."
+      }
+    },
+    "receiveTimestamp": "2026-03-23T10:25:52.964708189Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-23T10:25:52.111241Z"
+  },
+  {
+    "insertId": "69c115300000c6f7ce0b024f",
+    "labels": {
+      "instanceId": "00da6cd2c4a37bd9f745ebf1da78660a1288a9f559faba3b60b1648b1d15c325bcf706357232cda15ca28cca7785e85d26df131946638fd37654a53c1339124e1c3d492493d43607ea62b6be19876c"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T10:25:52.113135106Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"conninter-backend-1\" on port 8080.",
+    "timestamp": "2026-03-23T10:25:52.050935Z"
+  },
+  {
+    "insertId": "69c115300000c3614bd17e56",
+    "labels": {
+      "instanceId": "00da6cd2c4a37bd9f745ebf1da78660a1288a9f559faba3b60b1648b1d15c325bcf706357232cda15ca28cca7785e85d26df131946638fd37654a53c1339124e1c3d492493d43607ea62b6be19876c"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-23T10:25:52.058026622Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? Server running on http://localhost:8080",
+    "timestamp": "2026-03-23T10:25:52.050017Z"
+  },
+  {
+    "insertId": "69c1152d000bd5324ae0e2e4",
+    "labels": {
+      "instanceId": "00da6cd2c4a37bd9f745ebf1da78660a1288a9f559faba3b60b1648b1d15c325bcf706357232cda15ca28cca7785e85d26df131946638fd37654a53c1339124e1c3d492493d43607ea62b6be19876c",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T10:25:49.782393977Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00008-7l7",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-23T10:25:49.775474Z"
+  }
+]

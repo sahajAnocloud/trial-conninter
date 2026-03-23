@@ -1,0 +1,46 @@
+steps:
+# Build the container image
+- name: 'gcr.io/cloud-builders/docker'
+  args: 
+  - 'build'
+  - '-t'
+  - 'gcr.io/$PROJECT_ID/conninter-web'
+  - '--build-arg'
+  - 'NEXT_PUBLIC_SANITY_PROJECT_ID=$_NEXT_PUBLIC_SANITY_PROJECT_ID'
+  - '--build-arg'
+  - 'NEXT_PUBLIC_SANITY_DATASET=$_NEXT_PUBLIC_SANITY_DATASET'
+  - '--build-arg'
+  - 'NEXT_PUBLIC_WHATSAPP_NUMBER=$_NEXT_PUBLIC_WHATSAPP_NUMBER'
+  - '--build-arg'
+  - 'NEXT_PUBLIC_API_URL=$_NEXT_PUBLIC_API_URL'
+  - '.'
+
+# Push the container image to Container Registry
+- name: 'gcr.io/cloud-builders/docker'
+  args: ['push', 'gcr.io/$PROJECT_ID/conninter-web']
+
+# Deploy container image to Cloud Run
+- name: 'gcr.io/google.com/cloudsdktool/cloud-sdk'
+  entrypoint: gcloud
+  args:
+  - 'run'
+  - 'deploy'
+  - 'conninter-web'
+  - '--image'
+  - 'gcr.io/$PROJECT_ID/conninter-web'
+  - '--region'
+  - 'us-central1'
+  - '--platform'
+  - 'managed'
+  - '--allow-unauthenticated'
+  - '--set-env-vars'
+  - 'BACKEND_URL=https://conninter-backend-1075577764185.us-central1.run.app,NEXTAUTH_URL=https://conninter-web-1075577764185.us-central1.run.app,NEXTAUTH_SECRET=secret_123_abc_xyz,ADMIN_EMAIL=sahaj@anocloud.in,ADMIN_PASSWORD=Sahaj@12345'
+
+images:
+- 'gcr.io/$PROJECT_ID/conninter-web'
+
+substitutions:
+  _NEXT_PUBLIC_SANITY_PROJECT_ID: 'sor7rfbm'
+  _NEXT_PUBLIC_SANITY_DATASET: 'production'
+  _NEXT_PUBLIC_WHATSAPP_NUMBER: '919330361411'
+  _NEXT_PUBLIC_API_URL: 'https://conninter-backend-1075577764185.us-central1.run.app'

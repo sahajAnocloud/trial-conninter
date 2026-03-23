@@ -1,0 +1,556 @@
+[
+  {
+    "insertId": "69c11d6d00098743836a40f7",
+    "labels": {
+      "instanceId": "00da6cd2c40f0acdef4521b04f041845223cfbdcb7db542279c17112e00acc29a29880962a48e21018017b63ea17328a36bbd748fcc9713f35a214faf4fdf84e97230f57977d6acce9ea234fcacf10"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-23T11:01:01.633421620Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00011-4zm",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? MongoDB Connected: ac-pztmdrz-shard-00-00.vturwwg.mongodb.net",
+    "timestamp": "2026-03-23T11:01:01.624451Z"
+  },
+  {
+    "insertId": "-j3kmr2d7oqa",
+    "logName": "projects/internal-project-experiments/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/internal-project-experiments/services/conninter-backend",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Service",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Service",
+        "metadata": {
+          "annotations": {
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/ingress": "all",
+            "run.googleapis.com/ingress-status": "all",
+            "run.googleapis.com/invoker-iam-disabled": "true",
+            "run.googleapis.com/maxScale": "20",
+            "run.googleapis.com/operation-id": "22e3f267-e956-4251-ae4c-09ded8f3829b",
+            "run.googleapis.com/urls": "[\"https://conninter-backend-1075577764185.us-central1.run.app\",\"https://conninter-backend-f3kwhbalea-uc.a.run.app\"]",
+            "serving.knative.dev/creator": "1075577764185-compute@developer.gserviceaccount.com",
+            "serving.knative.dev/lastModifier": "1075577764185-compute@developer.gserviceaccount.com"
+          },
+          "creationTimestamp": "2026-03-20T10:25:14.803403Z",
+          "generation": 13,
+          "labels": {
+            "cloud.googleapis.com/location": "us-central1"
+          },
+          "name": "conninter-backend",
+          "namespace": "1075577764185",
+          "resourceVersion": "AAZNrvHWTck",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/1075577764185/services/conninter-backend",
+          "uid": "4c26d058-d0c7-4b3a-98ff-43813bb1b9c4"
+        },
+        "spec": {
+          "template": {
+            "metadata": {
+              "annotations": {
+                "autoscaling.knative.dev/maxScale": "20",
+                "run.googleapis.com/client-name": "gcloud",
+                "run.googleapis.com/client-version": "561.0.0",
+                "run.googleapis.com/startup-cpu-boost": "true"
+              },
+              "labels": {
+                "client.knative.dev/nonce": "gvignihrfu",
+                "run.googleapis.com/startupProbeType": "Default"
+              }
+            },
+            "spec": {
+              "containerConcurrency": 80,
+              "containers": [
+                {
+                  "env": [
+                    {
+                      "name": "MONGODB_URI",
+                      "value": "mongodb+srv://Conninter:EacwRRVslEClgmfc@cluster0.aicogxn.mongodb.net/conninter?retryWrites=true&w=majority"
+                    },
+                    {
+                      "name": "JWT_SECRET",
+                      "value": "conninter_super_secret_jwt_key_change_this_in_production"
+                    },
+                    {
+                      "name": "FRONTEND_URL",
+                      "value": "https://conninter-web-1075577764185.us-central1.run.app"
+                    }
+                  ],
+                  "image": "gcr.io/internal-project-experiments/conninter-backend",
+                  "name": "conninter-backend-1",
+                  "ports": [
+                    {
+                      "containerPort": 8080,
+                      "name": "http1"
+                    }
+                  ],
+                  "resources": {
+                    "limits": {
+                      "cpu": "1000m",
+                      "memory": "512Mi"
+                    }
+                  },
+                  "startupProbe": {
+                    "failureThreshold": 1,
+                    "periodSeconds": 240,
+                    "tcpSocket": {
+                      "port": 8080
+                    },
+                    "timeoutSeconds": 240
+                  }
+                }
+              ],
+              "serviceAccountName": "1075577764185-compute@developer.gserviceaccount.com",
+              "timeoutSeconds": 300
+            }
+          },
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100
+            }
+          ]
+        },
+        "status": {
+          "address": {
+            "url": "https://conninter-backend-f3kwhbalea-uc.a.run.app"
+          },
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-23T11:00:37.265865Z",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T11:00:28.820447Z",
+              "status": "True",
+              "type": "ConfigurationsReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T11:00:37.222665Z",
+              "status": "True",
+              "type": "RoutesReady"
+            }
+          ],
+          "latestCreatedRevisionName": "conninter-backend-00011-4zm",
+          "latestReadyRevisionName": "conninter-backend-00011-4zm",
+          "observedGeneration": 13,
+          "traffic": [
+            {
+              "latestRevision": true,
+              "percent": 100,
+              "revisionName": "conninter-backend-00011-4zm"
+            }
+          ],
+          "url": "https://conninter-backend-f3kwhbalea-uc.a.run.app"
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Service conninter-backend."
+      }
+    },
+    "receiveTimestamp": "2026-03-23T11:00:37.573405979Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-23T11:00:37.280793Z"
+  },
+  {
+    "insertId": "lzh4ohde3jo",
+    "logName": "projects/internal-project-experiments/logs/cloudaudit.googleapis.com%2Fsystem_event",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "methodName": "/Services.ReplaceService",
+      "resourceName": "namespaces/internal-project-experiments/revisions/conninter-backend-00011-4zm",
+      "response": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.Revision",
+        "apiVersion": "serving.knative.dev/v1",
+        "kind": "Revision",
+        "metadata": {
+          "annotations": {
+            "autoscaling.knative.dev/maxScale": "20",
+            "run.googleapis.com/client-name": "gcloud",
+            "run.googleapis.com/client-version": "561.0.0",
+            "run.googleapis.com/operation-id": "22e3f267-e956-4251-ae4c-09ded8f3829b",
+            "run.googleapis.com/startup-cpu-boost": "true",
+            "serving.knative.dev/creator": "1075577764185-compute@developer.gserviceaccount.com"
+          },
+          "creationTimestamp": "2026-03-23T11:00:26.837651Z",
+          "generation": 1,
+          "labels": {
+            "client.knative.dev/nonce": "gvignihrfu",
+            "cloud.googleapis.com/location": "us-central1",
+            "run.googleapis.com/startupProbeType": "Default",
+            "serving.knative.dev/configuration": "conninter-backend",
+            "serving.knative.dev/configurationGeneration": "11",
+            "serving.knative.dev/route": "conninter-backend",
+            "serving.knative.dev/service": "conninter-backend",
+            "serving.knative.dev/serviceUid": "4c26d058-d0c7-4b3a-98ff-43813bb1b9c4"
+          },
+          "name": "conninter-backend-00011-4zm",
+          "namespace": "1075577764185",
+          "ownerReferences": [
+            {
+              "apiVersion": "serving.knative.dev/v1",
+              "blockOwnerDeletion": true,
+              "controller": true,
+              "kind": "Configuration",
+              "name": "conninter-backend",
+              "uid": "979378cb-0534-46d1-bf29-0284858e0430"
+            }
+          ],
+          "resourceVersion": "AAZNrvGwDoE",
+          "selfLink": "/apis/serving.knative.dev/v1/namespaces/1075577764185/revisions/conninter-backend-00011-4zm",
+          "uid": "1790cd42-2114-4f79-97a7-30f6d21bc984"
+        },
+        "spec": {
+          "containerConcurrency": 80,
+          "containers": [
+            {
+              "env": [
+                {
+                  "name": "MONGODB_URI",
+                  "value": "mongodb+srv://Conninter:EacwRRVslEClgmfc@cluster0.aicogxn.mongodb.net/conninter?retryWrites=true&w=majority"
+                },
+                {
+                  "name": "JWT_SECRET",
+                  "value": "conninter_super_secret_jwt_key_change_this_in_production"
+                },
+                {
+                  "name": "FRONTEND_URL",
+                  "value": "https://conninter-web-1075577764185.us-central1.run.app"
+                }
+              ],
+              "image": "gcr.io/internal-project-experiments/conninter-backend@sha256:545441069db1cc64b4d2e479b827650fbc629fb3abe8e9bd231a2071040929ec",
+              "name": "conninter-backend-1",
+              "ports": [
+                {
+                  "containerPort": 8080,
+                  "name": "http1"
+                }
+              ],
+              "resources": {
+                "limits": {
+                  "cpu": "1000m",
+                  "memory": "512Mi"
+                }
+              },
+              "startupProbe": {
+                "failureThreshold": 1,
+                "periodSeconds": 240,
+                "tcpSocket": {
+                  "port": 8080
+                },
+                "timeoutSeconds": 240
+              }
+            }
+          ],
+          "serviceAccountName": "1075577764185-compute@developer.gserviceaccount.com",
+          "timeoutSeconds": 300
+        },
+        "status": {
+          "conditions": [
+            {
+              "lastTransitionTime": "2026-03-23T11:00:34.759297Z",
+              "message": "Deploying revision succeeded in 7.92s.",
+              "status": "True",
+              "type": "Ready"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T11:00:34.712203Z",
+              "message": "Containers became healthy in 2.01s.",
+              "status": "True",
+              "type": "ContainerHealthy"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T11:00:28.734408Z",
+              "message": "Container image import completed in 1.15s.",
+              "status": "True",
+              "type": "ContainerReady"
+            },
+            {
+              "lastTransitionTime": "2026-03-23T11:00:32.465403Z",
+              "message": "Provisioning imported containers completed in 3.73s. Checking container health. This will wait for up to 4m for the configured startup probe, including an initial delay of 0s.",
+              "status": "True",
+              "type": "ResourcesAvailable"
+            }
+          ],
+          "containerStatuses": [
+            {
+              "imageDigest": "gcr.io/internal-project-experiments/conninter-backend@sha256:545441069db1cc64b4d2e479b827650fbc629fb3abe8e9bd231a2071040929ec",
+              "name": "conninter-backend-1"
+            }
+          ],
+          "imageDigest": "gcr.io/internal-project-experiments/conninter-backend@sha256:545441069db1cc64b4d2e479b827650fbc629fb3abe8e9bd231a2071040929ec",
+          "logUrl": "https://console.cloud.google.com/logs/viewer?project=internal-project-experiments&resource=cloud_run_revision/service_name/conninter-backend/revision_name/conninter-backend-00011-4zm&advancedFilter=resource.type%3D%22cloud_run_revision%22%0Aresource.labels.service_name%3D%22conninter-backend%22%0Aresource.labels.revision_name%3D%22conninter-backend-00011-4zm%22",
+          "observedGeneration": 1
+        }
+      },
+      "serviceName": "run.googleapis.com",
+      "status": {
+        "message": "Ready condition status changed to True for Revision conninter-backend-00011-4zm with message: Deploying revision succeeded in 7.92s."
+      }
+    },
+    "receiveTimestamp": "2026-03-23T11:00:35.672060148Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00011-4zm",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "timestamp": "2026-03-23T11:00:34.769396Z"
+  },
+  {
+    "insertId": "69c11d52000ab7ee94a92734",
+    "labels": {
+      "instanceId": "00da6cd2c40f0acdef4521b04f041845223cfbdcb7db542279c17112e00acc29a29880962a48e21018017b63ea17328a36bbd748fcc9713f35a214faf4fdf84e97230f57977d6acce9ea234fcacf10"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T11:00:34.916673303Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00011-4zm",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Default STARTUP TCP probe succeeded after 1 attempt for container \"conninter-backend-1\" on port 8080.",
+    "timestamp": "2026-03-23T11:00:34.702446Z"
+  },
+  {
+    "insertId": "69c11d52000ab583dd7741e3",
+    "labels": {
+      "instanceId": "00da6cd2c40f0acdef4521b04f041845223cfbdcb7db542279c17112e00acc29a29880962a48e21018017b63ea17328a36bbd748fcc9713f35a214faf4fdf84e97230f57977d6acce9ea234fcacf10"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fstdout",
+    "receiveTimestamp": "2026-03-23T11:00:34.708492594Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00011-4zm",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "textPayload": "? Server running on http://localhost:8080",
+    "timestamp": "2026-03-23T11:00:34.701827Z"
+  },
+  {
+    "insertId": "69c11d500008d64494700583",
+    "labels": {
+      "instanceId": "00da6cd2c40f0acdef4521b04f041845223cfbdcb7db542279c17112e00acc29a29880962a48e21018017b63ea17328a36bbd748fcc9713f35a214faf4fdf84e97230f57977d6acce9ea234fcacf10",
+      "scaling_reason": "DEPLOYMENT_ROLLOUT"
+    },
+    "logName": "projects/internal-project-experiments/logs/run.googleapis.com%2Fvarlog%2Fsystem",
+    "receiveTimestamp": "2026-03-23T11:00:32.589118083Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "conninter-backend",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "conninter-backend-00011-4zm",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "INFO",
+    "textPayload": "Starting new instance. Reason: DEPLOYMENT_ROLLOUT - Instance started due to traffic shifting between revisions due to deployment, traffic split adjustment, or deployment health check.",
+    "timestamp": "2026-03-23T11:00:32.579140Z"
+  },
+  {
+    "insertId": "1ioircrd7ii9",
+    "logName": "projects/internal-project-experiments/logs/cloudaudit.googleapis.com%2Factivity",
+    "protoPayload": {
+      "@type": "type.googleapis.com/google.cloud.audit.AuditLog",
+      "authenticationInfo": {
+        "oauthInfo": {
+          "oauthClientId": "109143784440522938753"
+        },
+        "principalEmail": "1075577764185-compute@developer.gserviceaccount.com",
+        "principalSubject": "serviceAccount:1075577764185-compute@developer.gserviceaccount.com"
+      },
+      "authorizationInfo": [
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/internal-project-experiments/services/conninter-backend",
+          "resourceAttributes": {}
+        },
+        {
+          "granted": true,
+          "permission": "run.services.update",
+          "permissionType": "ADMIN_WRITE",
+          "resource": "namespaces/internal-project-experiments/services/conninter-backend",
+          "resourceAttributes": {
+            "name": "namespaces/internal-project-experiments/services/conninter-backend",
+            "service": "run.googleapis.com/",
+            "type": "run.googleapis.com/Service"
+          }
+        }
+      ],
+      "methodName": "google.cloud.run.v1.Services.ReplaceService",
+      "request": {
+        "@type": "type.googleapis.com/google.cloud.run.v1.ReplaceServiceRequest",
+        "name": "namespaces/internal-project-experiments/services/conninter-backend",
+        "service": {
+          "apiVersion": "serving.knative.dev/v1",
+          "kind": "Service",
+          "metadata": {
+            "annotations": {
+              "run.googleapis.com/client-name": "gcloud",
+              "run.googleapis.com/client-version": "561.0.0",
+              "run.googleapis.com/ingress": "all",
+              "run.googleapis.com/ingress-status": "all",
+              "run.googleapis.com/invoker-iam-disabled": "true",
+              "run.googleapis.com/maxScale": "20",
+              "run.googleapis.com/operation-id": "25ab4e4c-0c6a-4faf-87a6-cab989f3f217",
+              "run.googleapis.com/urls": "[\"https://conninter-backend-1075577764185.us-central1.run.app\",\"https://conninter-backend-f3kwhbalea-uc.a.run.app\"]",
+              "serving.knative.dev/creator": "1075577764185-compute@developer.gserviceaccount.com",
+              "serving.knative.dev/lastModifier": "1075577764185-compute@developer.gserviceaccount.com"
+            },
+            "creationTimestamp": "2026-03-20T10:25:14.803403Z",
+            "generation": 12,
+            "labels": {
+              "cloud.googleapis.com/location": "us-central1"
+            },
+            "name": "conninter-backend",
+            "namespace": "1075577764185",
+            "resourceVersion": "AAZNrsZ0MsY",
+            "selfLink": "/apis/serving.knative.dev/v1/namespaces/1075577764185/services/conninter-backend",
+            "uid": "4c26d058-d0c7-4b3a-98ff-43813bb1b9c4"
+          },
+          "spec": {
+            "template": {
+              "metadata": {
+                "annotations": {
+                  "autoscaling.knative.dev/maxScale": "20",
+                  "run.googleapis.com/client-name": "gcloud",
+                  "run.googleapis.com/client-version": "561.0.0",
+                  "run.googleapis.com/startup-cpu-boost": "true"
+                },
+                "labels": {
+                  "client.knative.dev/nonce": "gvignihrfu",
+                  "run.googleapis.com/startupProbeType": "Default"
+                }
+              },
+              "spec": {
+                "containerConcurrency": 80,
+                "containers": [
+                  {
+                    "image": "gcr.io/internal-project-experiments/conninter-backend",
+                    "name": "conninter-backend-1",
+                    "resources": {
+                      "limits": {
+                        "cpu": "1000m",
+                        "memory": "512Mi"
+                      }
+                    }
+                  }
+                ],
+                "serviceAccountName": "1075577764185-compute@developer.gserviceaccount.com",
+                "timeoutSeconds": 300
+              }
+            },
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100
+              }
+            ]
+          },
+          "status": {
+            "conditions": [
+              {
+                "lastTransitionTime": "2026-03-23T10:48:29.416134Z",
+                "status": "True",
+                "type": "Ready"
+              },
+              {
+                "lastTransitionTime": "2026-03-23T10:48:24.164242Z",
+                "status": "True",
+                "type": "ConfigurationsReady"
+              },
+              {
+                "lastTransitionTime": "2026-03-23T10:48:29.392456Z",
+                "status": "True",
+                "type": "RoutesReady"
+              }
+            ],
+            "latestCreatedRevisionName": "conninter-backend-00010-zxp",
+            "latestReadyRevisionName": "conninter-backend-00010-zxp",
+            "observedGeneration": 12,
+            "traffic": [
+              {
+                "latestRevision": true,
+                "percent": 100,
+                "revisionName": "conninter-backend-00010-zxp"
+              }
+            ],
+            "url": "https://conninter-backend-f3kwhbalea-uc.a.run.app"
+          }
+        }
+      },
+      "requestMetadata": {
+        "callerIp": "35.193.255.89",
+        "callerSuppliedUserAgent": "google-cloud-sdk gcloud/561.0.0 command/gcloud.run.deploy invocation-id/ccddc875e47f4630b5dbe9d88355d6a0 environment/GCE environment-version/None client-os/LINUX client-os-ver/5.10.0 client-pltf-arch/x86_64 interactive/False from-script/False python/3.13.10 term/  (Linux 5.10.0-32-cloud-amd64),gzip(gfe)",
+        "destinationAttributes": {},
+        "requestAttributes": {
+          "auth": {},
+          "time": "2026-03-23T11:00:26.793311Z"
+        }
+      },
+      "resourceLocation": {
+        "currentLocations": [
+          "us-central1"
+        ]
+      },
+      "resourceName": "namespaces/internal-project-experiments/services/conninter-backend",
+      "serviceName": "run.googleapis.com",
+      "status": {}
+    },
+    "receiveTimestamp": "2026-03-23T11:00:27.695208305Z",
+    "resource": {
+      "labels": {
+        "configuration_name": "",
+        "location": "us-central1",
+        "project_id": "internal-project-experiments",
+        "revision_name": "",
+        "service_name": "conninter-backend"
+      },
+      "type": "cloud_run_revision"
+    },
+    "severity": "NOTICE",
+    "timestamp": "2026-03-23T11:00:26.629491Z"
+  }
+]

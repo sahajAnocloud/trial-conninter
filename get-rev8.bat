@@ -1,0 +1,1 @@
+"C:\Program Files (x86)\Google\Cloud SDK\google-cloud-sdk\bin\gcloud.cmd" logging read "resource.labels.service_name=conninter-backend AND resource.labels.revision_name=conninter-backend-00008-7l7" --limit=50 --format=json > backend_logs_rev8_all.json

@@ -4,7 +4,7 @@ export async function POST(request: Request) {
     try {
         const body = await request.json();
         
-        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL || 'http://localhost:5000';
         const res = await fetch(`${backendUrl}/api/newsletter`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },

@@ -42,7 +42,7 @@ export default function BookingForm({ hospitalName, onClose }: BookingFormProps)
         setError(null);
 
         try {
-            const res = await fetch('http://localhost:5000/api/booking', {
+            const res = await fetch('/api/booking', {
                 method: 'POST',
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({

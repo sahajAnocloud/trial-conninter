@@ -4,7 +4,7 @@ export async function POST(request: Request) {
     try {
         const body = await request.json();
         
-        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL || 'http://localhost:5000';
         const res = await fetch(`${backendUrl}/api/hcp-availability`, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
@@ -26,7 +26,7 @@ export async function POST(request: Request) {
 
 export async function GET() {
     try {
-        const backendUrl = process.env.BACKEND_URL || 'http://localhost:5000';
+        const backendUrl = process.env.NEXT_PUBLIC_API_URL || process.env.BACKEND_URL || 'http://localhost:5000';
         const res = await fetch(`${backendUrl}/api/hcp-availability`);
 
         const data = await res.json();
