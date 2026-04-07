@@ -1,20 +1,23 @@
 import { Metadata } from 'next';
 import Navbar from '@/components/Navbar/Navbar';
-import HeroSlider from '@/components/HeroSlider/HeroSlider';
+import SplitHero from '@/components/SplitHero/SplitHero';
 import StatsBar from '@/components/StatsBar/StatsBar';
 import Departments from '@/components/Departments/Departments';
 import FeaturedServices from '@/components/FeaturedServices/FeaturedServices';
 import DoctorsDirectory from '@/components/DoctorsDirectory/DoctorsDirectory';
 import WhyChooseUs from '@/components/WhyChooseUs/WhyChooseUs';
 import HospitalRibbon from '@/components/HospitalRibbon/HospitalRibbon';
-import EmergencyCTA from '@/components/EmergencyCTA/EmergencyCTA';
+import BottomHeroCTA from '@/components/BottomHeroCTA/BottomHeroCTA';
+import PricingSection from '@/components/PricingSection/PricingSection';
 import NewsletterStrip from '@/components/NewsletterStrip/NewsletterStrip';
 import AppBanner from '@/components/AppBanner/AppBanner';
 import Footer from '@/components/Footer/Footer';
-import ChooseGateway from '@/components/ChooseGateway/ChooseGateway';
 import BlogInsightsSection from '@/components/BlogInsightsSection/BlogInsightsSection';
 import BackToTop from '@/components/BackToTop/BackToTop';
 import PartnersSection from '@/components/PartnersSection/PartnersSection';
+import SchedulingFlow from '@/components/SchedulingFlow/SchedulingFlow';
+import HospitalExplorer from '@/components/HospitalExplorer/HospitalExplorer';
+import UserPersonalitySection from '@/components/UserPersonalitySection/UserPersonalitySection';
 
 export const metadata: Metadata = {
     title: 'Conninter – Clinic & Hospital Management Platform',
@@ -33,13 +36,19 @@ export default function HomePage() {
             <Navbar />
             <main>
                 {/* 1. Hero */}
-                <HeroSlider />
+                <SplitHero />
 
                 {/* 2. Stats strip with count-up animation on scroll */}
                 <StatsBar />
 
-                {/* 3. Choose Your Gateway */}
-                <ChooseGateway />
+                {/* 3. Hospital Explorer – Find hospital slots (Meeting/Delivery) */}
+                <HospitalExplorer />
+
+                {/* 4. User Personalities – Hospital, Sales Rep, Vendor flipping cards */}
+                <UserPersonalitySection />
+
+                {/* 5. Pricing Section */}
+                <PricingSection />
 
                 {/* 5. Departments – VMS, DMS, Emergency, Directory, Pro Network, Analytics */}
                 <Departments />
@@ -53,11 +62,11 @@ export default function HomePage() {
                 {/* 7. Why Choose Us – Dark left panel + testimonial + 6-feature grid */}
                 <WhyChooseUs />
 
-                {/* 8. Hospital Ribbon – Trusted partner hospitals */}
-                <HospitalRibbon />
+                {/* 7.5 Hierarchical Flow / How it Works */}
+                <SchedulingFlow />
 
-                {/* 9. Emergency CTA – Full-width blue gradient, two-column */}
-                <EmergencyCTA />
+                {/* 10. Bottom Hero CTA */}
+                <BottomHeroCTA />
                 
                 {/* 9.5 Strategic Partners & Mentors */}
                 <PartnersSection />

@@ -6,7 +6,13 @@ let db: Database.Database | null = null;
 
 export function getDb(): Database.Database {
     if (!db) {
-        const file = path.join(process.cwd(), 'apps', 'web', 'data', 'leads.db');
+        let file = path.join(process.cwd(), 'data', 'leads.db');
+        
+        // Use /tmp/ on Vercel as the standard filesystem is read-only
+        if (process.env.VERCEL) {
+            file = path.join('/tmp', 'leads.db');
+        }
+
         // ensure directory exists
         const dir = path.dirname(file);
         if (!fs.existsSync(dir)) {

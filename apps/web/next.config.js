@@ -37,6 +37,7 @@ const nextConfig = {
         // !! WARN !!
         ignoreBuildErrors: true,
     },
+    staticPageGenerationTimeout: 300,
     webpack: (config) => {
         config.module.rules.push({
             test: /\.m?js$/,

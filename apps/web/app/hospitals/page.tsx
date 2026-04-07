@@ -18,15 +18,18 @@ interface Hospital {
     rating: number;
     beds: number;
     nextSlot: string;
+    meetingSlots: number;
+    deliverySlots: number;
+    distance: string;
     tier: 'Premium' | 'Partner' | 'Upcoming';
     status: 'Active' | 'Coming Soon' | 'Onboarding' | 'Revealed Shortly';
     image: string;
 }
 
-const CITIES = ['All', 'Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hyderabad', 'Pune'];
+const CITIES = ['All Cities', 'Bengaluru', 'Mumbai', 'Delhi', 'Chennai', 'Hyderabad', 'Pune', 'Kolkata'];
 
 const UN_IMG = 'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=80';
-const featuredHospitals: Hospital[] = [
+const hospitalsData: Hospital[] = [
     {
         id: '1',
         name: 'Apollo Hospitals',
@@ -39,6 +42,9 @@ const featuredHospitals: Hospital[] = [
         rating: 4.8,
         beds: 710,
         nextSlot: 'Today, 2:30 PM',
+        meetingSlots: 5,
+        deliverySlots: 2,
+        distance: '80.4 KM',
         tier: 'Premium',
         status: 'Active',
         image: UN_IMG,
@@ -55,9 +61,12 @@ const featuredHospitals: Hospital[] = [
         rating: 4.7,
         beds: 340,
         nextSlot: 'Today, 4:00 PM',
+        meetingSlots: 3,
+        deliverySlots: 1,
+        distance: '12.5 KM',
         tier: 'Premium',
         status: 'Active',
-        image: UN_IMG,
+        image: 'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?w=600&q=80',
     },
     {
         id: '3',
@@ -71,9 +80,12 @@ const featuredHospitals: Hospital[] = [
         rating: 4.5,
         beds: 600,
         nextSlot: 'Tomorrow, 11:30 AM',
+        meetingSlots: 8,
+        deliverySlots: 4,
+        distance: '15.2 KM',
         tier: 'Partner',
         status: 'Active',
-        image: UN_IMG,
+        image: 'https://images.unsplash.com/photo-1581056771107-24ca5f033442?w=600&q=80',
     },
     {
         id: '4',
@@ -87,15 +99,13 @@ const featuredHospitals: Hospital[] = [
         rating: 4.6,
         beds: 500,
         nextSlot: 'Tomorrow, 10:00 AM',
+        meetingSlots: 6,
+        deliverySlots: 0,
+        distance: '24.1 KM',
         tier: 'Premium',
         status: 'Active',
-        image: UN_IMG,
+        image: 'https://images.unsplash.com/photo-1512678080530-7760d81faba6?w=600&q=80',
     },
-];
-
-// All hospitals for search page
-const hospitals = [
-    ...featuredHospitals,
     {
         id: '5',
         name: 'Narayana Health',
@@ -108,9 +118,12 @@ const hospitals = [
         rating: 4.6,
         beds: 1400,
         nextSlot: 'Mar 18, 9:00 AM',
-        tier: 'Partner' as const,
-        status: 'Active' as const,
-        image: UN_IMG,
+        meetingSlots: 12,
+        deliverySlots: 5,
+        distance: '18.7 KM',
+        tier: 'Partner',
+        status: 'Active',
+        image: 'https://images.unsplash.com/photo-1551076805-e1869033e561?w=600&q=80',
     },
     {
         id: '6',
@@ -124,9 +137,12 @@ const hospitals = [
         rating: 4.4,
         beds: 450,
         nextSlot: 'Mar 19, 3:00 PM',
-        tier: 'Partner' as const,
-        status: 'Active' as const,
-        image: UN_IMG,
+        meetingSlots: 4,
+        deliverySlots: 2,
+        distance: '31.2 KM',
+        tier: 'Partner',
+        status: 'Active',
+        image: 'https://images.unsplash.com/photo-1516549655169-df83a0774514?w=600&q=80',
     },
 ];
 
@@ -139,7 +155,7 @@ function StarRating({ rating }: { rating: number }) {
                 const filled = s <= full;
                 const isHalf = !filled && s === full + 1 && half;
                 return (
-                    <svg key={s} width="13" height="13" viewBox="0 0 24 24"
+                    <svg key={s} width="14" height="14" viewBox="0 0 24 24"
                         fill={filled ? '#FBBF24' : isHalf ? 'url(#h)' : 'none'}
                         stroke="#FBBF24" strokeWidth="1.5">
                         <defs>
@@ -174,259 +190,165 @@ function StatusBadge({ status }: { status: string }) {
     );
 }
 
-function FeaturedHospitalCard({ h, onBook }: { h: Hospital; onBook: () => void }) {
+function UnifiedHospitalCard({ h, onBook }: { h: Hospital; onBook: () => void }) {
     return (
-        <div className={styles.featuredCard} onClick={onBook}>
-            {/* Background Image */}
-            <div className={styles.cardImageContainer}>
+        <div className={styles.unifiedCard} onClick={onBook}>
+            {/* Image Section */}
+            <div className={styles.cardImageWrapper}>
                 <img
                     src={h.image}
                     alt={h.name}
                     className={styles.cardImage}
-                    onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                            'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=600&q=80';
-                    }}
                 />
-                <div className={styles.cardOverlay} />
-                <div className={styles.trustBar}>
-                    <div className={styles.trustItem}>🏥 {h.beds}+ Beds</div>
-                    <div className={styles.trustItem}>⏱️ {h.experience}</div>
+                
+                {/* Overlays */}
+                <div className={styles.imageOverlay} />
+                
+                {/* Top Initial Badge */}
+                <div className={styles.floatingInitial}>
+                    {h.name.charAt(0)}
+                </div>
+
+                {/* Slots Info Overlay */}
+                <div className={styles.slotsOverlay}>
+                    {h.meetingSlots > 0 && (
+                        <div className={styles.slotBadge}>
+                            <span className={styles.slotDot} />
+                            {h.meetingSlots} Slots Today
+                        </div>
+                    )}
+                    {h.deliverySlots > 0 && (
+                        <div className={`${styles.slotBadge} ${styles.deliverySlot}`}>
+                            <span className={styles.deliveryDot} />
+                            {h.deliverySlots} Deliveries Today
+                        </div>
+                    )}
+                </div>
+
+                {/* Distance Badge */}
+                <div className={styles.distanceBadge}>
+                    {h.distance}
                 </div>
             </div>
 
-            {/* Content */}
-            <div className={styles.featuredCardContent}>
-                <div className={styles.hospitalInitial}>{h.name.charAt(0)}</div>
-
-                <div className={styles.cardHeader}>
-                    <div className={styles.topLeftInfo}>
-                        <div /> {/* Spacer for floating initial */}
-                        <div className={styles.slotInfo}>
-                            <span className={styles.lightningIcon}>⚡</span> {h.nextSlot}
-                        </div>
-                    </div>
-                    <div className={styles.badgeStack}>
-                        <StatusBadge status={h.status} />
-                        <div className={styles.tierBadge}>{h.tier}</div>
+            {/* Content Section */}
+            <div className={styles.cardContent}>
+                <div className={styles.cardHeaderRow}>
+                    <div>
+                        <h3 className={styles.hospitalName}>{h.name}</h3>
+                        <p className={styles.hospitalCity}>{h.city.toUpperCase()}</p>
                     </div>
                 </div>
 
-                <div className={styles.accreditations}>
-                    <span className={styles.accPill}>NABH Accredited</span>
-                    <span className={styles.accPill}>JCI Gold</span>
-                </div>
-
-                <div style={{ marginTop: 4 }}>
-                    <h3 className={styles.featuredHospitalName}>{h.name}</h3>
-                    <p className={styles.hospitalLocation}>{h.city}</p>
-                </div>
-
-                <p className={styles.hospitalServices}>
-                    <strong>Specialties:</strong> {h.specialities.slice(0, 3).join(' • ')}
+                <p className={styles.specialtiesText}>
+                    {h.specialities.slice(0, 3).join(' • ')}
                 </p>
 
                 <div className={styles.cardFooter}>
-                    <button className={styles.learnMoreBtn}>
-                        Learn More About Us →
-                    </button>
-                    <div className={styles.rating}>
+                    <div className={styles.footerLeft}>
                         <StarRating rating={h.rating} />
+                        <span className={styles.bedsCount}>{h.beds}+ Beds</span>
                     </div>
+                    <button className={styles.bookNowBtn} onClick={(e) => {
+                        e.stopPropagation();
+                        onBook();
+                    }}>
+                        Book Now
+                    </button>
                 </div>
-            </div>
-        </div>
-    );
-}
-
-function AllHospitalsCard({ h, onBook }: { h: Hospital; onBook: () => void }) {
-    return (
-        <div className={styles.card}>
-            {/* Left text content */}
-            <div className={styles.cardContent}>
-                <div>
-                    <h2 className={styles.hosName}>{h.name}</h2>
-                    <p className={styles.hosType}>{h.type}</p>
-                    <p className={styles.hosDomain}>{h.domain}</p>
-                </div>
-
-                <p className={styles.tagline}>{h.tagline}</p>
-
-                <div className={styles.pills}>
-                    {h.specialities.map((s) => (
-                        <span key={s} className={styles.pill}>{s}</span>
-                    ))}
-                </div>
-
-                <div className={styles.statsRow}>
-                    <span className={styles.stat}>
-                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                            <circle cx="12" cy="12" r="10" /><polyline points="12 6 12 12 16 14" />
-                        </svg>
-                        {h.experience}
-                    </span>
-                    <StarRating rating={h.rating} />
-                </div>
-
-                <button className={styles.bookBtn} onClick={onBook}>
-                    Book Now →
-                </button>
-            </div>
-
-            {/* Right blurred photo */}
-            <div className={styles.cardPhoto}>
-                <img
-                    src={h.image}
-                    alt={h.name}
-                    className={styles.photo}
-                    onError={(e) => {
-                        (e.target as HTMLImageElement).src =
-                            'https://images.unsplash.com/photo-1586773860418-d37222d8fce3?w=400&q=60';
-                    }}
-                />
-                <div className={styles.photoFade} />
             </div>
         </div>
     );
 }
 
 export default function HospitalsPage() {
-    const [city, setCity] = useState('All');
+    const [city, setCity] = useState('All Cities');
     const [query, setQuery] = useState('');
     const [bookingHospital, setBookingHospital] = useState<string | null>(null);
-    const [showFeatured, setShowFeatured] = useState(true);
 
-    const filtered = hospitals.filter(
+    const filtered = hospitalsData.filter(
         (h) =>
-            (city === 'All' || h.city === city) &&
-            h.name.toLowerCase().includes(query.toLowerCase()),
+            (city === 'All Cities' || h.city === city) &&
+            (h.name.toLowerCase().includes(query.toLowerCase()) || 
+             h.city.toLowerCase().includes(query.toLowerCase()) ||
+             h.domain.toLowerCase().includes(query.toLowerCase()))
     );
-
-    // duplicate for seamless marquee (only for all hospitals view)
-    const shouldScroll = filtered.length >= 2 && !showFeatured;
-    const marqueeItems = shouldScroll ? [...filtered, ...filtered] : filtered;
 
     return (
         <>
             <Navbar alwaysSolid />
             <main className={styles.main}>
-                {showFeatured ? (
-                    // FEATURED HOSPITALS SECTION
-                    <>
-                        <div className="container">
-                            <div className={styles.featuredHeader}>
-                                <div className="badge badge-blue" style={{ marginBottom: 12 }}>
-                                    Our Trusted Hospital Partners
-                                </div>
-                                <h1 className={styles.featuredTitle}>
-                                    Partner Hospitals
-                                </h1>
-                                <p className={styles.featuredSubtitle}>
-                                    Trusted by India's leading hospitals. Find the perfect healthcare partner near you.
-                                </p>
+                <div className="container">
+                    {/* Header Section */}
+                    <header className={styles.pageHeader}>
+                        <div className={styles.headerBadge}>TRUSTED NETWORK</div>
+                        <h1 className={styles.pageTitle}>
+                            Partner <span>Hospitals</span>
+                        </h1>
+                        <p className={styles.pageSubtitle}>
+                            Trusted by India&apos;s leading hospitals. Search by city to find slots near you.
+                        </p>
+
+                        {/* Search Bar */}
+                        <div className={styles.searchWrapper}>
+                            <div className={styles.searchBar}>
+                                <svg className={styles.searchIcon} width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                                    <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
+                                </svg>
+                                <input
+                                    type="text"
+                                    placeholder="Search by name, group, or specialty (e.g. Cardiology)..."
+                                    value={query}
+                                    onChange={(e) => setQuery(e.target.value)}
+                                    className={styles.searchInput}
+                                />
                             </div>
                         </div>
 
-                        {/* Featured Grid */}
-                        <div className={styles.featuredGridContainer}>
-                            <div className={styles.featuredGrid}>
-                                {featuredHospitals.map((h) => (
-                                    <FeaturedHospitalCard
-                                        key={h.id}
-                                        h={h}
-                                        onBook={() => setBookingHospital(h.name)}
-                                    />
-                                ))}
-                            </div>
-                        </div>
-
-                        {/* CTA Section */}
-                        <div className="container">
-                            <div className={styles.ctaSection}>
-                                <h3 className={styles.ctaTitle}>Ready to find the perfect healthcare partner?</h3>
-                                <button
-                                    className={styles.ctaButton}
-                                    onClick={() => setShowFeatured(false)}
-                                >
-                                    Explore All Hospitals
-                                </button>
-                            </div>
-                        </div>
-                    </>
-                ) : (
-                    // ALL HOSPITALS SECTION
-                    <div className="container">
-                        {/* Header */}
-                        <div className={styles.header}>
-                            <div className="badge badge-blue" style={{ marginBottom: 12 }}>
-                                Hospital Directory
-                            </div>
-                            <h1 className={styles.title}>
-                                Find <span className="gradient-text">Provider Hospitals</span>
-                            </h1>
-                            <p className={styles.subtitle}>
-                                Search and book slots at 120+ verified partner hospitals across India.
-                            </p>
-                        </div>
-
-                        {/* Search bar */}
-                        <div className={styles.search}>
-                            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                                <circle cx="11" cy="11" r="8" /><path d="m21 21-4.35-4.35" />
-                            </svg>
-                            <input
-                                placeholder="Search by hospital name…"
-                                value={query}
-                                onChange={(e) => setQuery(e.target.value)}
-                            />
-                        </div>
-
-                        {/* City filter */}
-                        <div className={styles.cityRow}>
+                        {/* City Filter Row */}
+                        <div className={styles.cityFilterRow}>
                             {CITIES.map((c) => (
                                 <button
                                     key={c}
-                                    className={`${styles.chip} ${city === c ? styles.chipActive : ''}`}
+                                    className={`${styles.cityChip} ${city === c ? styles.cityChipActive : ''}`}
                                     onClick={() => setCity(c)}
                                 >
                                     {c}
                                 </button>
                             ))}
                         </div>
+                    </header>
 
-                        <p className={styles.count}>{filtered.length} hospitals found</p>
-                    </div>
-                )}
-
-                {/* Marquee / Static strip (only shown in all hospitals view) */}
-                {!showFeatured && (
-                    <div className={shouldScroll ? styles.marqueeOuter : styles.staticOuter}>
-                        <div
-                            className={shouldScroll ? styles.marqueeTrack : styles.staticTrack}
-                            style={shouldScroll ? ({ '--card-count': filtered.length } as React.CSSProperties) : undefined}
-                        >
-                            {marqueeItems.map((h, i) => (
-                                <AllHospitalsCard
-                                    key={`${h.id}-${i}`}
-                                    h={h}
-                                    onBook={() => setBookingHospital(h.name)}
-                                />
-                            ))}
+                    {/* Hospital Grid */}
+                    <section className={styles.hospitalsSection}>
+                        <div className={styles.sectionHeader}>
+                            <h2 className={styles.sectionTitle}>Explore Our Partner Hospitals</h2>
+                            <p className={styles.sectionSubtitle}>
+                                Discover top-rated hospitals with real-time availability for your next visit.
+                            </p>
                         </div>
-                    </div>
-                )}
 
-                {/* Back to Featured Button (only in all hospitals view) */}
-                {!showFeatured && (
-                    <div className="container" style={{ textAlign: 'center', marginTop: '40px' }}>
-                        <button
-                            className={styles.backButton}
-                            onClick={() => setShowFeatured(true)}
-                        >
-                            ← Back to Featured Hospitals
-                        </button>
-                    </div>
-                )}
+                        <div className={styles.hospitalsGrid}>
+                            {filtered.length > 0 ? (
+                                filtered.map((h) => (
+                                    <UnifiedHospitalCard
+                                        key={h.id}
+                                        h={h}
+                                        onBook={() => setBookingHospital(h.name)}
+                                    />
+                                ))
+                            ) : (
+                                <div className={styles.noResults}>
+                                    <h3>No hospitals found</h3>
+                                    <p>Try adjusting your search or filters.</p>
+                                    <button onClick={() => { setCity('All Cities'); setQuery(''); }} className={styles.resetBtn}>
+                                        Reset Filters
+                                    </button>
+                                </div>
+                            )}
+                        </div>
+                    </section>
+                </div>
             </main>
 
             {bookingHospital && (

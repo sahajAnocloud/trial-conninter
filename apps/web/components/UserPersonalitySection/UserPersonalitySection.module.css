@@ -1,0 +1,205 @@
+.section {
+    padding: 100px 0;
+    background: #f8fafc;
+    position: relative;
+    overflow: hidden;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 70px;
+}
+
+.eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    color: #3b82f6;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.heading {
+    font-size: 42px;
+    font-weight: 800;
+    color: #0f172a;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.sub {
+    font-size: 18px;
+    color: #64748b;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Card Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 40px;
+}
+
+/* 3D Flip Card Logic */
+.cardContainer {
+    perspective: 2000px;
+    width: 100%;
+    height: 520px;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+.cardContainer:hover {
+    z-index: 10;
+}
+
+.cardInner {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    transform-style: preserve-3d;
+}
+
+.cardContainer:hover .cardInner {
+    transform: rotateY(180deg);
+}
+
+.cardFront, .cardBack {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+}
+
+/* Front Side */
+.cardFront {
+    background: white;
+    display: flex;
+    flex-direction: column;
+}
+
+.imageWrap {
+    flex: 1;
+    position: relative;
+    overflow: hidden;
+}
+
+.image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.labelArea {
+    padding: 24px;
+    background: white;
+    border-top: 1px solid #f1f5f9;
+}
+
+.title {
+    font-size: 24px;
+    font-weight: 800;
+    margin-bottom: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+
+.learnMoreBtn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    background: #0f172a;
+    color: white;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    transition: background 0.2s;
+}
+
+/* Back Side (Details) */
+.cardBack {
+    background: #0f172a;
+    color: white;
+    transform: rotateY(180deg);
+    padding: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    text-align: left;
+    border: 2px solid var(--persona-color);
+}
+
+.backHeader {
+    margin-bottom: 30px;
+}
+
+.backIcon {
+    width: 50px;
+    height: 50px;
+    background: var(--persona-color-bg);
+    color: var(--persona-color);
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.backTitle {
+    font-size: 28px;
+    font-weight: 800;
+    margin-bottom: 10px;
+}
+
+.backDesc {
+    font-size: 16px;
+    color: #94a3b8;
+    line-height: 1.6;
+    margin-bottom: 30px;
+}
+
+.featureList {
+    list-style: none;
+    padding: 0;
+}
+
+.featureList li {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 16px;
+    font-size: 15px;
+    color: #cbd5e1;
+}
+
+.checkIcon {
+    color: var(--persona-color);
+}
+
+@media (max-width: 768px) {
+    .heading {
+        font-size: 32px;
+    }
+    
+    .cardContainer {
+        height: 420px;
+    }
+}

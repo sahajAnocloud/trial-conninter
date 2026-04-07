@@ -6,3 +6,4 @@ dist
 .turbo
 # local sqlite database
 apps/web/data
+.vercel

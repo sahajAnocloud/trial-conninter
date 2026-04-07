@@ -1,0 +1,370 @@
+.section {
+    padding: 100px 0;
+    background-color: #f8fafc;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 24px;
+}
+
+.header {
+    text-align: center;
+    margin-bottom: 60px;
+}
+
+.eyebrow {
+    color: #3182ce;
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.1em;
+    display: block;
+    margin-bottom: 12px;
+}
+
+.title {
+    font-size: 42px;
+    font-weight: 800;
+    color: #1a365d;
+    line-height: 1.2;
+    margin-bottom: 24px;
+}
+
+.gradientText {
+    color: #3182ce;
+}
+
+.subtitle {
+    font-size: 18px;
+    color: #4a5568;
+    max-width: 700px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Search Bar */
+.searchBar {
+    background: white;
+    padding: 8px;
+    border-radius: 99px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    max-width: 900px;
+    margin: 0 auto 40px;
+    border: 1px solid #e2e8f0;
+}
+
+.locationInput, .searchInput {
+    display: flex;
+    align-items: center;
+    padding: 0 20px;
+    flex: 1;
+}
+
+.icon {
+    color: #a0aec0;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.searchBar input {
+    border: none;
+    outline: none;
+    width: 100%;
+    font-size: 16px;
+    color: #2d3748;
+    background: transparent;
+}
+
+.divider {
+    width: 1px;
+    height: 32px;
+    background: #e2e8f0;
+}
+
+.searchButton {
+    background: #3182ce;
+    color: white;
+    border: none;
+    padding: 14px 32px;
+    border-radius: 99px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+/* Filter Row */
+.filterRow {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 60px;
+}
+
+.filterChip {
+    padding: 10px 24px;
+    border-radius: 99px;
+    background: white;
+    border: 1px solid #e2e8f0;
+    color: #4a5568;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.activeChip {
+    background: #3182ce;
+    color: white;
+    border-color: #3182ce;
+}
+
+/* Hospital Grid */
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 32px;
+    margin-bottom: 60px;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    border: 1px solid #edf2f7;
+    display: flex;
+    flex-direction: column;
+    height: 100%; /* Ensure cards fill grid row height */
+}
+
+.imageWrapper {
+    position: relative;
+    height: 220px;
+    width: 100%;
+}
+
+.image {
+    object-fit: cover;
+}
+
+.overlayTop {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    z-index: 2;
+}
+
+.statPill {
+    background: rgba(255, 255, 255, 0.9);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 12px;
+    font-weight: 700;
+    color: #2d3748;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    backdrop-filter: blur(4px);
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+.letterCircle {
+    position: absolute;
+    bottom: 20px;
+    left: 20px;
+    width: 44px;
+    height: 44px;
+    background: #3182ce;
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 20px;
+    font-weight: 800;
+    border: 3px solid white;
+    z-index: 2;
+}
+
+.cardContent {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1; /* Match height of peer cards */
+}
+
+.statusPill {
+    align-self: flex-start;
+    background: #f0fff4;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 700;
+    color: #2f855a;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 16px;
+}
+
+.statusDot {
+    width: 8px;
+    height: 8px;
+    background: #48bb78;
+    border-radius: 50%;
+}
+
+.chevron {
+    color: #48bb78;
+    margin-left: 4px;
+}
+
+.badges {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    min-height: 52px; /* Fixed height for badge container to prevent layout shift */
+}
+
+.badgeSolid {
+    background: #38b2ac;
+    color: white;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 6px;
+}
+
+.badgeOutline {
+    border: 1px solid #3182ce;
+    color: #3182ce;
+    font-size: 10px;
+    font-weight: 800;
+    padding: 3px 10px;
+    border-radius: 6px;
+}
+
+.badgeSmall {
+    border: 1px solid #e2e8f0;
+    color: #718096;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 10px;
+    border-radius: 6px;
+    text-transform: uppercase;
+}
+
+.hospitalName {
+    font-size: 22px;
+    font-weight: 800;
+    color: #1a365d;
+    margin-bottom: 4px;
+    line-height: 1.2;
+}
+
+.cityName {
+    font-size: 13px;
+    font-weight: 700;
+    color: #3182ce;
+    letter-spacing: 0.05em;
+    margin-bottom: 16px;
+}
+
+.specialtiesText {
+    font-size: 14px;
+    color: #718096;
+    margin-bottom: 20px;
+    line-height: 1.5;
+    flex-grow: 1; /* Pushes the rating and button to the bottom */
+}
+
+.ratingRow {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 24px;
+}
+
+.stars {
+    display: flex;
+    gap: 2px;
+}
+
+.ratingValue {
+    font-size: 15px;
+    font-weight: 800;
+    color: #1a365d;
+}
+
+.bookButton {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    width: 100%;
+    padding: 16px;
+    background: #002e73; /* Dark navy as per image */
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+    cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
+    margin-top: auto; /* Final push to bottom */
+}
+
+.bookButton:hover {
+    background: #001f4d;
+    transform: scale(1.02);
+}
+
+/* View All */
+.viewAll {
+    text-align: center;
+}
+
+.allLink {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 18px;
+    font-weight: 700;
+    color: #3182ce;
+    text-decoration: none;
+}
+
+@media (max-width: 768px) {
+    .grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .searchBar {
+        flex-direction: column;
+        border-radius: 20px;
+        padding: 16px;
+    }
+    
+    .divider {
+        display: none;
+    }
+    
+    .locationInput, .searchInput {
+        width: 100%;
+        padding: 12px 0;
+    }
+    
+    .searchButton {
+        width: 100%;
+        margin-top: 10px;
+    }
+}

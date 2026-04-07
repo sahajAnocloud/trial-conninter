@@ -89,7 +89,7 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                     <ul className={styles.links}>
                         <li><Link href="/hospitals">Hospitals</Link></li>
                         <li><Link href="/#how-it-works">How It Works</Link></li>
-                        <li><Link href="/blog">Blog</Link></li>
+                        <li><Link href="/#pricing">Pricing</Link></li>
                         <li><Link href="/partners">Partners</Link></li>
                     </ul>
 
@@ -156,6 +156,10 @@ export default function Navbar({ alwaysSolid = false }: { alwaysSolid?: boolean 
                         </Link>
                         <Link href="/#how-it-works" onClick={() => setMenuOpen(false)}>
                             <span>How It Works</span>
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}><polyline points="9 18 15 12 9 6"></polyline></svg>
+                        </Link>
+                        <Link href="/#pricing" onClick={() => setMenuOpen(false)}>
+                            <span>Pricing</span>
                             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" style={{ opacity: 0.4 }}><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </Link>
                         <Link href="/blog" onClick={() => setMenuOpen(false)}>

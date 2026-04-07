@@ -1,96 +1,122 @@
 'use client';
 
+import React from 'react';
 import styles from './StatsBar.module.css';
 import { useCountUp } from '@/hooks/useScrollAnimation';
 
 type StatItemProps = {
-    value: number;
-    suffix: string;
-    label: string;
-    icon: React.ReactNode;
-    iconBg: string;
-    iconColor: string;
+    dotColor: string;
+    value?: React.ReactNode;
+    label?: string;
+    subLabel?: string;
+    isLive?: boolean;
+    useCountUpValue?: number;
+    countUpSuffix?: string;
 };
 
-function StatItem({ value, suffix, label, icon, iconBg, iconColor }: StatItemProps) {
-    const numRef = useCountUp(value, 1800);
-    return (
-        <div className={styles.stat}>
-            <div className={styles.iconWrap} style={{ background: iconBg, color: iconColor }}>
-                {icon}
+function StatItem({ dotColor, value, label, subLabel, isLive, useCountUpValue, countUpSuffix }: StatItemProps) {
+    const numRef = useCountUpValue ? useCountUp(useCountUpValue, 1800) : null;
+
+    if (isLive) {
+        return (
+            <div className={styles.liveIndicator}>
+                <span className={styles.dot} style={{ backgroundColor: dotColor }} />
+                <span>LIVE</span>
             </div>
-            <div className={styles.textGroup}>
-                <span className={styles.value}>
-                    <span ref={numRef}>0</span>{suffix}
-                </span>
+        );
+    }
+
+    return (
+        <div className={styles.statItem}>
+            <div className={styles.dot} style={{ backgroundColor: dotColor, opacity: 0.8 }} />
+
+            <div className={styles.valueWrap}>
+                <div className={styles.value}>
+                    {useCountUpValue !== undefined ? (
+                        <>
+                            <span ref={numRef}>0</span>{countUpSuffix}
+                        </>
+                    ) : (
+                        value
+                    )}
+                </div>
+            </div>
+
+            <div className={styles.textStack}>
                 <span className={styles.label}>{label}</span>
+                <span className={styles.subLabel}>{subLabel}</span>
             </div>
         </div>
     );
 }
 
 export default function StatsBar() {
+    // Content to be duplicated for marquee
+    const ribbonContent = (
+        <>
+            <StatItem
+                dotColor="#22C55E"
+                isLive={true}
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#9CA3AF"
+                useCountUpValue={247}
+                countUpSuffix="+"
+                label="PARTNER HOSPITALS"
+                subLabel="+12 this month"
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#22C55E"
+                useCountUpValue={49424}
+                countUpSuffix=""
+                label="APPOINTMENTS BOOKED"
+                subLabel="↑ 18% vs last month"
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#A855F7"
+                useCountUpValue={2847}
+                countUpSuffix=""
+                label="ACTIVE MEDICAL REPS"
+                subLabel="across 40+ cities"
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#F97316"
+                useCountUpValue={47}
+                countUpSuffix=" sec"
+                label="AVG. BOOKING TIME"
+                subLabel="↓ from 3.2 min"
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#22C55E"
+                value={<>99.4<span className={styles.valueSmall}>%</span></>}
+                label="CONFIRMATION RATE"
+                subLabel="real-time sync"
+            />
+            <div className={styles.divider} />
+            <StatItem
+                dotColor="#3B82F6"
+                useCountUpValue={43}
+                countUpSuffix=""
+                label="CITIES COVERED"
+                subLabel="+5 new this quarter"
+            />
+            <div className={styles.divider} />
+        </>
+    );
+
     return (
         <section className={styles.statsBar}>
-            <div className={styles.inner}>
-                <StatItem
-                    value={50}
-                    suffix="+"
-                    label="Hospitals Network"
-                    iconBg="rgba(0, 51, 153, 0.08)"
-                    iconColor="#003399"
-                    icon={
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z" />
-                            <circle cx="12" cy="10" r="3" />
-                        </svg>
-                    }
-                />
-                <div className={styles.divider} />
-                <StatItem
-                    value={1000000}
-                    suffix="+"
-                    label="Visits Managed"
-                    iconBg="rgba(164, 214, 94, 0.12)"
-                    iconColor="#5a9e1a"
-                    icon={
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M16 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                            <circle cx="8.5" cy="7" r="4" />
-                            <polyline points="17 11 19 13 23 9" />
-                        </svg>
-                    }
-                />
-                <div className={styles.divider} />
-                <StatItem
-                    value={10000}
-                    suffix="+"
-                    label="HCP Network"
-                    iconBg="rgba(10, 132, 255, 0.08)"
-                    iconColor="#0a84ff"
-                    icon={
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2" />
-                            <circle cx="9" cy="7" r="4" />
-                            <path d="M23 21v-2a4 4 0 00-3-3.87" />
-                            <path d="M16 3.13a4 4 0 010 7.75" />
-                        </svg>
-                    }
-                />
-                <div className={styles.divider} />
-                <StatItem
-                    value={98}
-                    suffix="%"
-                    label="Efficiency Gained"
-                    iconBg="rgba(244, 161, 0, 0.10)"
-                    iconColor="#d48a00"
-                    icon={
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M22 11.08V12a10 10 0 11-5.93-9.14" />
-                            <polyline points="22 4 12 14.01 9 11.01" />
-                        </svg>
-                    }
-                />
+            <div className={styles.marqueeContainer}>
+                <div className={styles.marqueeContent}>
+                    {ribbonContent}
+                    {ribbonContent}
+                    {ribbonContent}
+                </div>
             </div>
         </section>
     );

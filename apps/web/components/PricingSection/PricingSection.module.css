@@ -1,0 +1,360 @@
+.section {
+    padding: 0 0 100px 0;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+}
+
+.heroBg {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 480px;
+    background: #002159; /* Matching the dark blue in the image */
+    clip-path: ellipse(100% 70% at 50% 30%);
+    z-index: 1;
+}
+
+.container {
+    max-width: 1240px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 2;
+}
+
+.heroHeader {
+    text-align: center;
+    padding: 80px 0 60px;
+    color: white;
+}
+
+.eyebrow {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    opacity: 0.8;
+    margin-bottom: 16px;
+    display: block;
+}
+
+.heading {
+    font-size: 48px;
+    font-weight: 800;
+    margin-bottom: 20px;
+    letter-spacing: -0.02em;
+}
+
+.subheading {
+    font-size: 18px;
+    opacity: 0.9;
+    max-width: 600px;
+    margin: 0 auto;
+    line-height: 1.6;
+}
+
+/* Cards */
+.cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 24px;
+    margin-bottom: 60px;
+}
+
+.card {
+    background: white;
+    border-radius: 24px;
+    padding: 40px 32px;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.04);
+    border: 1px solid #f1f5f9;
+    position: relative;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.08);
+}
+
+.popularCard {
+    border: 2px solid #3b82f6;
+    transform: scale(1.02);
+}
+
+.popularCard:hover {
+    transform: scale(1.02) translateY(-8px);
+}
+
+.popularBadge {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: #3b82f6;
+    color: white;
+    padding: 6px 16px;
+    border-radius: 99px;
+    font-size: 12px;
+    font-weight: 800;
+    letter-spacing: 0.05em;
+    white-space: nowrap;
+}
+
+.cardIcon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 24px;
+}
+
+.planName {
+    font-size: 24px;
+    font-weight: 800;
+    color: #1e293b;
+    margin-bottom: 8px;
+}
+
+.planSubtitle {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 24px;
+}
+
+.priceBlock {
+    margin-bottom: 32px;
+}
+
+.priceRow {
+    display: flex;
+    align-items: baseline;
+    gap: 4px;
+}
+
+.price {
+    font-size: 40px;
+    font-weight: 800;
+    color: #0f172a;
+}
+
+.priceSuffix {
+    font-size: 16px;
+    color: #64748b;
+    font-weight: 600;
+}
+
+.ctaBtn {
+    display: block;
+    width: 100%;
+    padding: 16px;
+    border-radius: 12px;
+    text-align: center;
+    font-weight: 700;
+    font-size: 16px;
+    transition: all 0.2s;
+    border: 1px solid #e2e8f0;
+    color: #3b82f6;
+}
+
+.ctaBtnPopular {
+    background: #002159;
+    color: white;
+    border: none;
+}
+
+.ctaBtn:hover {
+    background: #f8fafc;
+}
+
+.ctaBtnPopular:hover {
+    background: #001a47;
+}
+
+.cardDivider {
+    height: 1px;
+    background: #f1f5f9;
+    margin: 32px 0;
+}
+
+.planFeatures {
+    flex: 1;
+}
+
+.planStats {
+    font-size: 14px;
+    color: #64748b;
+    margin-bottom: 20px;
+    font-weight: 500;
+}
+
+.plusLabel {
+    font-size: 13px;
+    color: #94a3b8;
+    font-style: italic;
+    margin-bottom: 16px;
+}
+
+.featureList {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.featureList li {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    font-size: 15px;
+    color: #334155;
+    margin-bottom: 14px;
+    line-height: 1.4;
+}
+
+.disabled {
+    opacity: 0.5;
+}
+
+.newBadge {
+    background: #3b82f6;
+    color: white;
+    font-size: 9px;
+    font-weight: 800;
+    padding: 2px 6px;
+    border-radius: 4px;
+    margin-left: 4px;
+    vertical-align: middle;
+}
+
+/* Comparison Toggle */
+.comparisonToggleWrap {
+    text-align: center;
+    margin-bottom: 40px;
+}
+
+.comparisonToggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px 24px;
+    border-radius: 99px;
+    background: #f1f5f9;
+    border: none;
+    color: #3b82f6;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+}
+
+.comparisonToggle:hover {
+    background: #e2e8f0;
+}
+
+/* Comparison Table */
+.tableWrap {
+    overflow: hidden;
+    max-height: 0;
+    transition: max-height 0.5s ease-in-out;
+}
+
+.tableWrapOpen {
+    max-height: 2000px;
+}
+
+.table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+}
+
+.table thead th {
+    background: #002159;
+    color: white;
+    padding: 24px 20px;
+    text-align: left;
+    font-weight: 700;
+}
+
+.featureCol {
+    width: 30%;
+}
+
+.planCol {
+    text-align: center;
+    width: 17.5%;
+}
+
+.tablePopularDot {
+    color: #10b981;
+    margin-left: 6px;
+}
+
+.categoryRow {
+    background: #f8fafc;
+}
+
+.categoryLabel {
+    padding: 16px 24px;
+    font-weight: 800;
+    font-size: 13px;
+    color: #64748b;
+    letter-spacing: 0.1em;
+}
+
+.featureRow td {
+    padding: 20px 24px;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.featureName {
+    font-weight: 600;
+    color: #334155;
+    font-size: 15px;
+}
+
+.featureVal {
+    text-align: center;
+    color: #64748b;
+    font-size: 14px;
+}
+
+.featureValPopular {
+    background: rgba(59, 130, 246, 0.03);
+}
+
+.tableFooter {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.hideBtn {
+    background: transparent;
+    border: none;
+    color: #3b82f6;
+    font-weight: 700;
+    cursor: pointer;
+    text-decoration: underline;
+}
+
+@media (max-width: 1024px) {
+    .tableWrap {
+        overflow-x: auto;
+    }
+    
+    .table {
+        min-width: 800px;
+    }
+}
+
+@media (max-width: 768px) {
+    .heading {
+        font-size: 36px;
+    }
+}
